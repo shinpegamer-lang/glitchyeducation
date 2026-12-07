@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glitchy Ads Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a faithful, working replica of TikTok Ads Manager (Dec 2026) for affiliate training
+   IDEA: the real cockpit, rebadged: same layout, labels and clicks; only brand and accent change
+   PICTURE: the app itself, live, with a coach card and tip bubbles teaching on top
+   COLOUR and TYPE: TikTok's neutral greys and black top bar; accent swapped to electric blue; Inter
+   LAYOUT: top bar, icon rail, three-column creation flow with a sticky bottom action bar */
+:root{color-scheme:light;--acc:#3355ff;--acc2:#2440e0;--accs:#eef1ff;--ink:#161823;--ink2:#545765;--ink3:#8a8b91;--line:#e3e3e4;--bg:#f2f2f3;--card:#fff;--err:#e0303b;--ok:#12a46b;--top:#121212}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+svg.i{flex:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:fixed;top:0;left:0;right:0;height:64px;background:var(--top);color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;z-index:50}
+.apps{display:flex;align-items:center;gap:8px;background:#2b2b2b;border-radius:22px;padding:4px 5px 4px 10px;color:#ddd}
+.av{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;white-space:nowrap}
+.logo{width:24px;height:24px;border-radius:6px;background:var(--acc);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.brand small{font-weight:400;font-size:16px}
+.simp{font-size:11px;font-weight:600;background:#ffffff1f;border:1px solid #ffffff40;padding:2px 8px;border-radius:10px}
+.tsrch{margin-left:auto;width:325px;height:36px;border:1px solid #4a4a4a;border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#9a9a9a;font-size:14px}
+.acct{height:36px;border:1px solid #4a4a4a;border-radius:4px;display:flex;align-items:center;gap:18px;padding:0 10px;font-size:13px;white-space:nowrap}
+.tic{position:relative;color:#ccc}
+.tic i{position:absolute;top:-7px;right:-7px;background:var(--err);color:#fff;font-style:normal;font-size:10px;border-radius:8px;padding:0 4px}
+.rail{position:fixed;top:64px;left:0;bottom:0;width:60px;background:#fff;border-right:1px solid var(--line);z-index:40;padding:8px;transition:width .15s;overflow:hidden}
+.rail:hover{width:240px;box-shadow:4px 0 18px #00000014}
+.ri{display:flex;align-items:center;gap:14px;height:44px;padding:0 10px;border-radius:8px;cursor:pointer;white-space:nowrap;margin-bottom:2px}
+.ri span{opacity:0;transition:opacity .1s;font-weight:500}.rail:hover .ri span{opacity:1}
+.ri:hover{background:#f2f2f3}.ri.on{background:var(--accs);color:var(--acc)}
+main{margin-left:60px;padding-top:64px;min-height:100vh}
+.pg{padding:24px 24px 140px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.h1{font-size:24px;font-weight:600;margin:0;display:flex;align-items:center;gap:6px}
+.sp{flex:1}
+.card{background:var(--card);border-radius:8px;padding:24px;margin-bottom:16px}
+.card h2{font-size:20px;font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.card h3{font-size:16px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.mut{color:var(--ink2);margin:0}.hlp{color:var(--ink2);font-size:13px;margin:2px 0 8px}.sm{font-size:13px}
+.lbl{display:flex;align-items:center;gap:4px;font-weight:600;margin:20px 0 4px}
+.qm{color:#a6a7ab;display:inline-grid}
+.lnk{color:var(--acc);cursor:pointer;font-weight:500;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:4px}
+.btn{height:36px;padding:0 16px;border:1px solid #d6d6d8;background:#fff;border-radius:4px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#f6f6f7}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc2)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.big{height:40px;padding:0 20px;font-size:15px}.btn.sm{height:30px;padding:0 10px;font-size:12.5px}.btn.sq{padding:0 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.inp{height:36px;border:1px solid #d6d6d8;border-radius:4px;padding:0 12px;background:#fff;width:100%;max-width:500px;font-size:14px}
+.inp:focus{border-color:var(--acc);outline:none}.inp::placeholder{color:#a6a7ab}
+.ddw{position:relative;max-width:500px}
+.dd,.msel{min-height:36px;width:100%;border:1px solid #d6d6d8;border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;cursor:pointer;text-align:left}
+.msel{padding:3px 10px 3px 6px}.mchips{display:flex;flex-wrap:wrap;flex:1}
+.dd.open,.msel.open{border-color:var(--acc)}.dd.dis{background:#f6f6f7;color:#a6a7ab;cursor:not-allowed}
+.ph0{color:#a6a7ab;padding-left:6px}
+.menu{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border-radius:6px;box-shadow:0 6px 24px #00000029;z-index:30;max-height:300px;overflow:auto;padding:4px}
+.menu.up{top:auto;bottom:calc(100% + 4px);right:auto;min-width:210px}
+.mi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:4px;cursor:pointer}
+.mi:hover{background:#f4f4f5}.mi.sel{background:var(--accs)}.mi.sel svg{color:var(--acc)}
+.mi.dis{color:#b5b6ba;cursor:not-allowed}.mi.dis:hover{background:none}
+.mt{font-weight:500}.md{font-size:12.5px;color:var(--ink2)}.mi.dis .md{color:#c4c5c8}
+.msrch{position:sticky;top:-4px;background:#fff;padding:6px 6px 8px;border-bottom:1px solid var(--line);margin:-4px -4px 4px;z-index:1}
+.has-err .inp,.has-err .dd,.has-err .msel{border-color:var(--err)}
+.emsg{color:var(--err);font-size:13px;display:flex;align-items:center;gap:6px;margin-top:6px}
+.rad{width:16px;height:16px;border-radius:50%;border:1.5px solid #c4c5c8;flex:none;background:#fff}
+.rad.on{border:5px solid var(--acc)}
+.cb{width:16px;height:16px;border-radius:3px;border:1.5px solid #c4c5c8;flex:none;display:grid;place-items:center;background:#fff}
+.cb.on{background:var(--acc);border-color:var(--acc)}
+.cb.on::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.tog{width:36px;height:20px;border-radius:10px;background:#d6d6d8;position:relative;flex:none;cursor:pointer;display:inline-block}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px #0003}
+.tog.on{background:var(--acc)}.tog.on::after{left:18px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #d6d6d8;border-radius:4px;overflow:hidden;background:#fff}
+.seg span{padding:0 12px;height:34px;display:flex;align-items:center;gap:4px;border-right:1px solid #d6d6d8;cursor:pointer;font-weight:500}
+.seg span:last-child{border-right:0}.seg span.on{background:var(--accs);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#eef0f2;border-radius:3px;padding:2px 6px;font-size:13px;margin:2px}
+.chip b{cursor:pointer;display:grid;color:var(--ink2)}
+.chip.add{background:#fff;border:1px solid #d6d6d8;cursor:pointer}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:12px;background:#e3f6ef;color:#0d8a5a;border-radius:3px;padding:1px 6px;font-weight:500}
+.newb{font-size:11px;background:#efeafd;color:#6a4fd8;border-radius:3px;padding:1px 6px;font-weight:600}
+.banner{display:flex;gap:8px;align-items:flex-start;background:#ecf4ff;border-radius:4px;padding:10px 12px;font-size:13px;margin:14px 0}
+.tipbox{display:flex;gap:10px;border-left:3px solid #7a5af5;background:#f7f6fb;padding:12px 14px;border-radius:4px;max-width:500px;font-size:13px;margin:12px 0}
+.tipbox p{margin:4px 0}
+.warnb{display:flex;gap:10px;background:#fff6e0;border-radius:6px;padding:12px;margin:10px 0 4px 26px;font-size:13px}.warnb svg{color:#c98a00}.warnb p{margin:4px 0 0}
+.hr{height:1px;background:var(--line);margin:16px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.trow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rrw{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:10px 0}.rrw .rad,.rrw .cb{margin-top:2px}.rrw p{margin:2px 0 0}
+.kv{margin:4px 0;font-size:14px}.kv b{font-weight:600}
+.sect{border-bottom:1px solid var(--line);padding:14px 0}
+.sh{display:flex;align-items:center;gap:8px;cursor:pointer}.sh b{font-size:16px}.sh .sp+svg{color:var(--ink2)}
+.sbody{padding:4px 0 0 26px}
+</style>
+<header class="top" id="top"></header>
+<nav class="rail" id="rail"></nav>
+
+<style>
+.tabs0{display:flex;gap:28px;padding-left:4px;margin-bottom:8px}
+.tabs0 span{padding:8px 0;cursor:pointer;color:var(--ink2);font-weight:500}.tabs0 span.on{color:var(--ink);border-bottom:2px solid var(--ink)}
+.objg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px}
+.og{color:var(--ink2);font-size:13px;margin:12px 0 6px;display:flex;align-items:center;gap:4px}
+.oi{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px 0 16px;background:#f6f6f7;border:1px solid transparent;border-radius:4px;margin-bottom:6px;cursor:pointer;font-weight:500}
+.oi:hover{background:#eeeef0}.oi.sel{border-color:var(--acc);background:#fff}.oi .ot{flex:1}
+.objp{border:1px solid var(--line);border-radius:8px;padding:24px;box-shadow:0 2px 10px #0000000a;align-self:start}
+.objp.empty{border:0;box-shadow:none}
+.objp.empty h3{font-size:17px;margin:12px 0 8px}.objp.empty p{color:var(--ink2);margin:0 0 10px}
+.ph2{display:flex;gap:16px;align-items:flex-start}.ph2 h3{font-size:18px;margin:0}
+.pico{width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:var(--accs);color:var(--acc);flex:none}
+.tipsb{margin-left:auto;display:flex;align-items:center;gap:4px;background:#f2effd;color:#6a4fd8;border-radius:4px;padding:4px 8px;font-size:13px;font-weight:500}
+.dc{border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:10px;cursor:pointer;background:#fafafa}
+.dc.sel{border-color:var(--acc);background:#fff}
+.dct{display:flex;align-items:center;gap:10px;font-weight:600}
+.dc>p{margin:4px 0 0 26px;color:var(--ink2);font-size:13px}
+.ckl{list-style:none;padding:0;margin:8px 0}.ckl li{display:flex;gap:10px;margin:8px 0}
+.cr{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;padding:16px 16px 0}
+.tree{position:sticky;top:80px;align-self:start;height:calc(100vh - 96px);background:#fff;border-radius:8px;padding:14px 8px}
+.ton{display:flex;align-items:center;gap:8px;padding:4px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px;font-weight:500}
+.tn{display:flex;align-items:center;gap:6px;padding:10px 8px;border-radius:4px;cursor:pointer;font-weight:600;font-size:15px}
+.tn.cur{background:var(--accs)}.tn.sub{font-size:13px;font-weight:500;padding-left:10px}.tn.sub2{font-size:13px;font-weight:500;padding-left:28px}
+.tnm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumb{width:20px;height:20px;border-radius:3px;background:#e7e7e9;flex:none}
+.terr{color:var(--err)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.flow.nr{grid-template-columns:minmax(0,1fr)}
+.fcol{min-height:calc(100vh - 80px);display:flex;flex-direction:column}.fbody{flex:1}
+.fh1{font-size:24px;font-weight:600;margin:12px 0 24px 2px}
+.bar{position:sticky;bottom:0;background:#fff;border-radius:8px 8px 0 0;box-shadow:0 -2px 10px #0000000f;height:72px;display:flex;align-items:center;gap:12px;padding:0 24px;margin-top:8px;z-index:20}
+.exitw{position:relative;display:flex}.exitw>.btn:first-child{border-radius:4px 0 0 4px}.exitw>.btn.sq{border-radius:0 4px 4px 0;border-left:0}
+.saved{color:var(--ink3);font-size:13px;display:flex;align-items:center;gap:4px}
+.ecount{color:var(--err);display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500}
+.rr{position:sticky;top:80px;display:flex;flex-direction:column;gap:16px}
+.rr .card{margin:0;padding:18px}.rr h3{font-size:17px}
+.ring{display:flex;gap:12px;align-items:center;margin:10px 0}.ring svg{flex:none}
+.ri2{list-style:none;padding:0;margin:8px 0 0}.ri2 li{display:flex;gap:8px;margin:8px 0;font-size:13px}.ri2 li b{display:block;font-size:14px;font-weight:500}
+.meter{height:6px;border-radius:3px;background:#e7e7e9;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok)}
+.al{display:inline-block;font-size:12px;font-weight:600;padding:1px 6px;border-radius:3px;background:#e3f6ef;color:#0d8a5a;margin-right:6px}
+.al.n{background:#fff1e0;color:#b86a00}
+.adg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.adr{position:sticky;top:80px}
+.brow{display:flex;gap:0;max-width:500px}.brow .ddw{width:140px;flex:none}.brow .dd{border-radius:4px 0 0 4px}
+.sfx{position:relative;flex:1}.sfx .inp{border-radius:0 4px 4px 0;border-left:0;padding-right:84px;max-width:none}
+.sfx span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink2);font-size:13px}
+.gbi{background:#f6f6f7;border-radius:6px;padding:12px 14px;max-width:500px;font-size:13px;margin-top:6px}
+.gbi ul{margin:6px 0;padding-left:18px}
+.ckr{display:flex;align-items:center;gap:10px;cursor:pointer;margin:10px 0}
+.pls{display:grid;gap:12px;max-width:500px;margin-top:8px}.pls .ckr{justify-content:space-between;margin:0}
+.thl{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.th{position:relative;width:78px;height:138px;border-radius:6px;overflow:hidden;color:#fff;font-size:10px;line-height:1.25;padding:6px;display:flex;align-items:flex-end;font-weight:600;text-shadow:0 1px 2px #0009}
+.th b{position:absolute;top:4px;right:4px;background:#000a;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;cursor:pointer}
+.fpbox{background:#f6f6f7;border-radius:6px;padding:4px 14px 14px;max-width:500px}
+.addimg{width:48px;height:48px;border:1px dashed #b5b6ba;border-radius:4px;display:grid;place-items:center;background:#fff;color:var(--ink2)}
+.fcard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:12px;max-width:500px}
+.fcard .ficon{width:36px;height:36px;border-radius:6px;background:var(--accs);color:var(--acc);display:grid;place-items:center}
+.legal{font-size:13px;color:var(--ink2)}
+</style>
+<main id="main"></main>
+
+<style>
+.phone{width:240px;height:468px;border-radius:18px;background:#111;color:#fff;position:relative;overflow:hidden;margin:10px auto 14px;font-size:11px}
+.psb{display:flex;justify-content:space-between;padding:10px 16px 0;font-weight:600}
+.pnav{display:flex;justify-content:center;gap:18px;margin-top:10px;color:#ffffffb3;position:relative}
+.pnav b{color:#fff;border-bottom:2px solid #fff;padding-bottom:3px}.pnav svg{position:absolute;right:12px;top:0}
+.pph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff80}
+.pcap{position:absolute;left:14px;right:56px;top:42%;font-weight:700;font-size:15px;line-height:1.2;text-shadow:0 1px 4px #0009;text-align:center}
+.pside{position:absolute;right:8px;bottom:92px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pside span{display:flex;flex-direction:column;align-items:center;font-size:9px;gap:2px}
+.pav{width:30px;height:30px;border-radius:50%;background:var(--acc);border:2px solid #fff}
+.pbot{position:absolute;left:10px;right:52px;bottom:46px}.pbot b{font-size:12px}.pbot p{margin:3px 0 5px;line-height:1.3}
+.padt{background:#ffffff40;padding:0 4px;border-radius:2px;font-size:9px}
+.pcta{margin-top:6px;background:var(--acc);border-radius:3px;text-align:center;padding:6px;font-weight:600;font-size:12px}
+.ptab{position:absolute;left:0;right:0;bottom:0;height:38px;background:#000;display:flex;justify-content:space-around;align-items:center;font-size:9px;color:#ccc}
+.pplus{background:#fff;color:#000;border-radius:6px;padding:0 8px;font-weight:700;font-size:13px}
+.psheet{position:absolute;left:0;right:0;bottom:0;top:70px;background:#fff;color:var(--ink);border-radius:14px 14px 0 0;padding:14px;font-size:11px;overflow:hidden}
+.psheet h4{margin:0 0 10px;font-size:14px}.psheet .pf{border:1px solid #ddd;border-radius:4px;padding:7px 8px;color:#999;margin-bottom:7px}
+.psheet .psub{background:var(--acc);color:#fff;text-align:center;border-radius:4px;padding:8px;font-weight:600;margin-top:10px}
+.prow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.prow span:first-child{color:var(--ink2)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.dt{display:flex;background:#d9d9db;border-radius:4px;padding:2px}.dt span{padding:6px 10px;border-radius:3px;font-weight:500;cursor:pointer}.dt span.on{background:#fff;color:var(--acc)}
+.pills{display:flex;gap:8px;margin:12px 0}.pill{border:1px solid #c4c5c8;border-radius:16px;padding:3px 12px;font-size:13px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.pill.on{border-color:var(--acc);color:var(--acc);background:var(--accs)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.dtile{aspect-ratio:3/4;border-radius:6px;position:relative;display:grid;place-items:center;color:#fff}
+.dtile span{position:absolute;bottom:10px;left:10px;right:10px;font-size:12px;font-weight:600;text-shadow:0 1px 3px #0008}
+.big{font-size:22px;font-weight:700}.big small{font-size:13px;font-weight:500;color:var(--ink2)}
+.agl{list-style:none;margin:8px 0 0;padding:0}.agl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.agl i{font-style:normal;font-size:12px;border-radius:10px;padding:0 7px;background:#e3f6ef;color:#0d8a5a}
+.agl i.w{background:#fff1e0;color:#b86a00}.agl i.e{background:#fdecec;color:var(--err)}
+.split{display:flex}.split .btn:first-child{border-radius:4px 0 0 4px}.split .btn.sq{border-radius:0 4px 4px 0;border-left:1px solid #ffffff55}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.fbar .srch{flex:1 1 300px;height:36px;border:1px solid #d6d6d8;border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#a6a7ab;font-size:13px}
+.fbar .fb{height:36px;border:1px solid #d6d6d8;border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;white-space:nowrap}
+.ttabs{display:flex;align-items:center;gap:6px;padding:12px 0}
+.ttabs span{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;font-weight:600;color:var(--ink2);cursor:pointer}
+.ttabs span.on{background:var(--accs);color:var(--ink)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#f6f6f7;text-align:left;font-weight:600;padding:10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.nm small{display:block;color:var(--ink3)}
+.st{display:inline-flex;align-items:center;gap:6px}.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.st.rev::before{background:#f0a020}.st.nd::before,.st.rej::before{background:var(--err)}
+.empty{display:grid;place-items:center;padding:60px 0 80px;color:var(--ink2);gap:10px}
+.sim{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.sim .btn:not(.pri){background:transparent;color:#fff;border-color:#ffffff55}
+.dbn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#ecf4ff;border-radius:8px;padding:10px 14px;margin-bottom:16px}
+</style>
+
+<style>
+.dwb{position:fixed;inset:64px 0 0 0;background:#0007;z-index:80}
+.dw{position:fixed;top:64px;right:0;bottom:0;width:min(944px,calc(100vw - 60px));background:#fff;z-index:81;display:flex;flex-direction:column}.dw.an{animation:slin .2s ease-out}
+@keyframes slin{from{transform:translateX(40px);opacity:.4}}
+.dwx{position:absolute;left:-44px;top:10px;width:32px;height:32px;border-radius:4px;background:#333;color:#fff;border:0;display:grid;place-items:center;cursor:pointer}
+.dwh{padding:20px 24px 12px;border-bottom:1px solid var(--line)}.dwh h2{margin:0 0 6px;font-size:22px}
+.dwbody{flex:1;overflow:auto;padding:20px 24px;background:#f2f2f3}.dw.white .dwbody{background:#fff}
+.dwf{height:68px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 24px;flex:none}
+.card.in{padding:20px}
+.pr{display:grid;grid-template-columns:190px 16px minmax(0,1fr) 200px;gap:8px;align-items:start;margin-top:14px}
+.pr>span{padding-top:8px;color:var(--ink2)}
+.prh{color:var(--ink2);font-weight:600;font-size:13px;margin-top:16px}
+.wmsg{font-size:12.5px;color:#9a6500;display:flex;gap:4px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.cprow{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 32px;gap:8px;align-items:center;margin-bottom:10px;max-width:640px}
+.xb{background:none;border:0;cursor:pointer;color:var(--ink2);display:grid;place-items:center;height:36px}
+.pvu{height:auto;min-height:36px;padding:8px 12px;word-break:break-all;background:#f6f6f7;max-width:none;font-size:13px}
+.tabs{display:flex;gap:24px;margin-top:10px}.tabs span{padding:8px 0;cursor:pointer;font-weight:500;color:var(--ink2)}.tabs span.on{color:var(--ink);border-bottom:2px solid var(--ink)}
+.crg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.crt{cursor:pointer}
+.crv{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#222}
+.crv .cap{position:absolute;left:10px;right:10px;bottom:34px;color:#fff;font-weight:700;text-shadow:0 1px 3px #0009;font-size:13px;text-align:center;line-height:1.25}
+.crv .cb{position:absolute;top:8px;right:8px}
+.crv .meta{position:absolute;left:6px;bottom:6px;display:flex;gap:4px}
+.crv .meta span{background:#000a;color:#fff;font-size:11px;border-radius:10px;padding:1px 6px}
+.crv .pl{position:absolute;inset:0 0 40% 0;display:grid;place-items:center;color:#ffffffd9}
+.crt.sel .crv{outline:2px solid var(--acc);outline-offset:2px}
+.crn{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px}
+.crn i{width:22px;height:22px;border-radius:50%;background:var(--acc);flex:none}
+.crn small{display:block;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tbar .srch{width:310px;max-width:100%;height:36px;border:1px solid #d6d6d8;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;color:#a6a7ab;font-size:13px;background:#fff}
+.mbg{position:fixed;inset:0;background:#0008;z-index:90}
+.mod{position:fixed;z-index:91;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:10px;padding:24px;box-shadow:0 20px 60px #0004}
+.mod.wide{width:min(880px,calc(100vw - 24px))}
+.mh{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}.mh h2{margin:0;font-size:22px;line-height:1.2}
+.mx{margin-left:auto;background:none;border:0;cursor:pointer;color:var(--ink2);padding:4px}
+.mf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.offer{display:grid;grid-template-columns:130px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;margin-top:16px}
+.offer>div{padding:10px 14px;border-bottom:1px solid var(--line)}.offer>div:nth-last-child(-n+2){border-bottom:0}
+.offer>div:nth-child(odd){color:var(--ink2);background:#fafafa}
+.cpy{display:flex;gap:6px}.cpy .inp{font-size:12.5px}
+.codes summary{margin-top:8px;cursor:pointer}.cdr{border-top:1px solid var(--line);padding:8px 0}.cdr code{display:block;font-size:11.5px;word-break:break-all;color:var(--ink2);margin-top:2px}
+.fine{font-size:12.5px;color:var(--ink3);margin:14px 0 0}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px}
+.fg .lbl:first-child{margin-top:0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0}
+.kpc{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kl{font-size:12.5px;color:var(--ink2)}.kv2{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.ks{font-size:12.5px;color:var(--ink2)}
+.kpc.pos{background:#e9f8f1;border-color:#bfe9d4}.kpc.pos .kv2{color:#0b7d50}
+.kpc.neg{background:#fdeeee;border-color:#f5c9cb}.kpc.neg .kv2{color:#c0262f}
+.ttk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);padding:10px 0 4px}.ttk b{color:var(--ink);font-variant-numeric:tabular-nums}
+.notes{list-style:none;padding:0;margin:8px 0 0}
+.notes li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.notes p{margin:2px 0 0;color:var(--ink2);font-size:13px}
+.notes li.ok svg{color:var(--ok)}.notes li.warn svg{color:#d98a00}.notes li.bad svg{color:var(--err)}
+.spin{width:36px;height:36px;border:3px solid var(--accs);border-top-color:var(--acc);border-radius:50%;animation:rot .8s linear infinite;margin:10px auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cnote{display:flex;gap:10px;background:var(--accs);border:1px solid #c9d2ff;border-radius:8px;padding:12px;margin-bottom:14px;font-size:13px}
+.cnote svg{color:var(--acc)}.cnote code{background:#fff;padding:1px 5px;border-radius:3px;font-size:12.5px}
+</style>
+<div id="ov"></div>
+
+<style>
+.coach{position:fixed;left:8px;bottom:8px;width:300px;max-height:min(62vh,560px);display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 10px 36px #00000033;border:1px solid var(--line);z-index:85;overflow:hidden}
+.chd{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--ink);color:#fff;cursor:pointer;font-size:13px;flex:none}
+.chd b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdot{width:8px;height:8px;border-radius:50%;background:#7d94ff;flex:none}
+.cn{background:#ffffff26;border-radius:10px;padding:1px 8px;font-size:12px}
+.cpb{height:3px;background:#e7e7e9;flex:none}.cpb i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.cbody{overflow:auto;padding:14px}
+.csec{font-size:12px;color:var(--acc);font-weight:600}
+.ct{font-weight:600;font-size:15px;margin:2px 0 4px}
+.cp{color:var(--ink2);font-size:13px}
+.showme{margin-top:8px;font-size:13px}
+.cl{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line)}
+.cl li{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:3px 0;color:var(--ink2)}
+.cl li.gh{font-size:12px;color:var(--ink3);margin-top:8px;justify-content:space-between}
+.cl li.d{color:var(--ink3);text-decoration:line-through}.cl li.c{color:var(--ink);font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #c4c5c8;flex:none;margin-top:2px;display:grid;place-items:center}
+li.d .dot{background:var(--ok);border-color:var(--ok);color:#fff}li.c .dot{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px #fff}
+.cft{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line);flex:none}
+body:not([data-v=create]) .coach{left:auto;right:8px}
+.coach.min .cbody,.coach.min .cft,.coach.min .cpb{display:none}
+.tip{pointer-events:none;position:fixed;z-index:70;width:290px;background:var(--ink);color:#fff;border-radius:10px;padding:12px 14px 10px;box-shadow:0 10px 30px #0004;font-size:13px}
+.tip::before{content:"";position:absolute;left:calc(var(--ax,50%) - 7px);width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+.tip[data-side=top]::before{top:-6px}.tip[data-side=bottom]::before{bottom:-6px}
+.tt{font-weight:600;font-size:14px;margin-bottom:3px}.tp{color:#d4d5da}
+.tip[data-side=right]::before{left:auto;right:-6px;top:calc(var(--ay,50%) - 7px)}.tip[data-side=left]::before{left:-6px;top:calc(var(--ay,50%) - 7px)}
+.tx{pointer-events:auto;margin-top:8px;background:none;border:0;color:#a9b8ff;font-weight:600;cursor:pointer;padding:0}
+.hl{outline:2px solid var(--acc)!important;outline-offset:3px;border-radius:6px;animation:pul 1.6s ease-out infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 #3355ff59}100%{box-shadow:0 0 0 10px #3355ff00}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;z-index:100;font-size:13.5px;max-width:min(520px,90vw);box-shadow:0 8px 24px #0003}
+#home{position:fixed;inset:0;z-index:95;background:#fff;overflow:auto}
+.hm{max-width:1140px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+.hbar{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.htitle{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:clamp(28px,5vw,56px) 0 14px;max-width:780px;text-wrap:balance}
+.hsub{font-size:17px;color:var(--ink2);max-width:640px;margin:0}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:32px 0 28px}
+.mc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.mcb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}.mcb h3{margin:0;font-size:20px}.mcb p{margin:0;color:var(--ink2)}
+.mcb .btn{align-self:flex-start;margin-top:8px}
+.mini{background:var(--bg);height:190px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.mini .mt0{position:absolute;inset:0 0 auto 0;height:22px;background:var(--top);display:flex;align-items:center;gap:6px;padding:0 10px}
+.mini .mt0 i{width:9px;height:9px;border-radius:3px;background:var(--acc)}.mini .mt0 u{width:60px;height:5px;border-radius:3px;background:#555}
+.mini .mr{position:absolute;top:22px;left:0;bottom:0;width:22px;background:#fff;border-right:1px solid var(--line)}
+.mini .mw{position:absolute;top:36px;left:38px;right:16px;bottom:-10px;background:#fff;border-radius:8px;padding:14px;display:grid;grid-template-columns:44% 1fr;gap:14px}
+.mini .ml{display:flex;flex-direction:column;gap:6px}
+.mini .ml span{height:16px;border-radius:3px;background:#f0f0f1;display:flex;align-items:center;padding-left:6px;gap:5px;font-size:9px;color:var(--ink2);font-weight:500}
+.mini .ml span::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid #bbb;background:#fff}
+.mini .ml span.on{background:#fff;outline:1.5px solid var(--acc);color:var(--ink)}.mini .ml span.on::before{border:2.5px solid var(--acc)}
+.mini .mp{border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mini .mp b{font-size:11px}.mini .mp u{height:5px;background:#ececee;border-radius:3px}.mini .mp u:nth-child(3){width:70%}
+.mini .mp em{margin-top:auto;align-self:flex-end;font-style:normal;font-size:9px;color:#fff;background:var(--acc);border-radius:3px;padding:3px 8px}
+.mini .cur{position:absolute;width:14px;height:14px;left:31%;top:58%}
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.hw div{display:flex;gap:12px;align-items:flex-start}.hw svg{color:var(--acc);margin-top:2px}.hw p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+.hmode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 30px}
+@media(max-width:1180px){.flow{grid-template-columns:minmax(0,1fr)}.rr{position:static;flex-direction:row;flex-wrap:wrap}.rr .card{flex:1 1 240px}}
+@media(max-width:1020px){.adg{grid-template-columns:minmax(0,1fr)}.adr{position:static}.objg{grid-template-columns:minmax(0,1fr)}.dg{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.cr{grid-template-columns:minmax(0,1fr);padding:12px 12px 0}.tree{display:none}.tsrch{display:none}.pr{grid-template-columns:minmax(0,1fr)}.pr>span{display:none}.acct{margin-left:auto}}
+@media(max-width:600px){.pg{padding:16px 12px 140px}.card{padding:16px}.acct,.apps .av{display:none}.coach{width:auto;right:8px}.coach .cl{display:none}body[data-v=create] .coach{bottom:80px}.bar{padding:0 12px}.offer{grid-template-columns:minmax(0,1fr)}.dwx{left:auto;right:8px;top:8px;background:#0006}.dw{width:calc(100vw - 60px)}.cprow{grid-template-columns:minmax(0,1fr) 32px}.cprow>span{display:none}}
+</style>
+
+<style>
+.ri.sub{display:none;height:38px;padding-left:46px;font-size:13.5px}.ri.sub span{opacity:1}.rail:hover .ri.sub{display:flex}
+body[data-v=phone]{background:#e6e6ea}
+body[data-v=phone] .top,body[data-v=phone] .rail{display:none}
+body[data-v=phone] main{margin-left:0;padding-top:0}
+.mwrap{min-height:100vh;display:grid;place-items:center;padding:16px 12px}
+.mph{position:relative;width:min(375px,calc(100vw - 24px));height:min(812px,calc(100vh - 32px));min-height:620px;border-radius:46px;background:#0b0b0c;padding:9px;box-shadow:0 30px 60px #00000033,inset 0 0 0 2px #2a2a2c}
+.mscr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff;color:#161823;display:flex;flex-direction:column;font-size:13px;line-height:1.35}
+.mscr.dk{background:#111;color:#fff}
+.msb{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-weight:600;font-size:14px;position:relative;z-index:4}
+.mdi{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:108px;height:30px;border-radius:16px;background:#000}
+.mnav{flex:none;height:64px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;font-size:10px;background:#000;color:#fff;position:relative;z-index:3}
+.mnav.lt{background:#fff;color:#161823;border-top:1px solid #eee}
+.mnav>span{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:48px;opacity:.75}.mnav>span.on{opacity:1;font-weight:600}
+.mplus{width:42px;height:28px;border-radius:8px;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:19px;font-style:normal;box-shadow:-3px 0 0 #8ea2ff,3px 0 0 var(--acc);margin-top:2px}
+.mnav.lt .mplus{background:#161823;color:#fff}
+.mvid{flex:1;position:relative;overflow:hidden}
+.mtabs{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:6px 40px 6px 14px;font-size:13px;color:#ffffffb3;z-index:2}
+.mtabs b{color:#fff;border-bottom:2px solid #fff;padding-bottom:3px}.mtabs svg{position:absolute;right:14px;top:6px}
+.mrail{position:absolute;right:8px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2}
+.mrail>span{display:flex;flex-direction:column;align-items:center;font-size:10.5px;gap:2px}
+.mav{width:44px;height:44px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-weight:800;font-style:normal;color:#fff;font-size:16px}
+.mdots{width:40px;height:40px;display:grid!important;place-items:center;cursor:pointer;border-radius:50%}
+.mbig{position:absolute;left:18px;right:64px;top:38%;font-size:24px;font-weight:800;line-height:1.15;text-shadow:0 2px 10px #0009}
+.mcap{position:absolute;left:12px;right:70px;bottom:94px;z-index:2}.mcap b{font-size:14px}.mcap p{margin:4px 0 0;font-size:12.5px}
+.mtpl{display:inline-flex;gap:4px;align-items:center;background:#ffffff2e;border-radius:4px;padding:3px 7px;font-size:11px;margin-bottom:8px}
+.mboost{position:absolute;left:0;right:0;bottom:44px;background:#000a;padding:9px 12px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.mviews{position:absolute;left:0;right:0;bottom:0;height:44px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;color:#ccc;z-index:2}
+.mins{border:1px solid #444;border-radius:16px;padding:4px 10px;color:#fff}
+.msrch{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:4px 12px;z-index:3}
+.msrch>div{flex:1;border:1px solid #ffffff99;border-radius:6px;height:32px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13px}
+.msrch>div b{margin-left:auto;border-left:1px solid #ffffff66;padding-left:10px}
+.mbk{cursor:pointer;display:grid;place-items:center;width:28px;height:32px}
+.mpt{display:flex;align-items:center;gap:12px;padding:4px 16px}
+.mpn{padding:8px 16px 0;display:flex;gap:10px;align-items:flex-start}.mpn h4{margin:0;font-size:24px;font-weight:800;line-height:1.1}.mpn small{color:#8a8b91;font-size:12px}
+.mpav{width:84px;height:84px;border-radius:50%;flex:none;margin-left:auto;background:linear-gradient(135deg,#8ea2ff,#3355ff);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px}
+.mstats{display:flex;gap:22px;padding:10px 16px}.mstats b{display:block;font-size:16px}.mstats span{color:#8a8b91;font-size:12px}
+.mbio{margin:0 16px;align-self:flex-start;background:#f1f1f2;border-radius:6px;padding:5px 10px;font-weight:600;font-size:12.5px}
+.mptabs{display:flex;justify-content:space-around;border-bottom:1px solid #eee;margin-top:14px;padding:8px 0;color:#8a8b91}
+.mptabs span:first-child{color:#161823;border-bottom:2px solid #161823;padding:0 10px 6px;margin-bottom:-9px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;flex:1;align-content:start}
+.mth{aspect-ratio:3/4;position:relative;cursor:pointer}.mth span{position:absolute;left:6px;bottom:4px;color:#fff;font-size:11px;display:flex;align-items:center;gap:2px;text-shadow:0 1px 2px #0008}
+.mth em{position:absolute;inset:auto 6px 22px;color:#fff;font-style:normal;font-weight:700;font-size:10px;line-height:1.2;text-shadow:0 1px 3px #0009}
+.mshade{position:absolute;inset:0;background:#0007;z-index:5}
+.msh{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#161823;border-radius:14px 14px 0 0;z-index:6;padding:12px 0 22px}
+@media (prefers-reduced-motion:no-preference){.msh.an,.msh2.an,.mmg.an{animation:mup .2s ease-out}}
+@keyframes mup{from{transform:translateY(30px);opacity:.5}}
+.mshh{display:flex;align-items:center;padding:0 14px 10px;font-size:15px}.mshh b{flex:1;text-align:center}.mshh span{cursor:pointer}
+.mrow{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}.mrow::-webkit-scrollbar{display:none}
+.mrow>span{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;text-align:center;line-height:1.2;color:#333;cursor:pointer}
+.mrow i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.mrow.hs{border-top:1px solid #f0f0f0;padding-top:12px}.mrow.hs i{background:#f1f1f2;color:#161823}
+.mhd{display:flex;align-items:center;padding:4px 14px 10px;flex:none}.mhd b{flex:1;text-align:center;font-size:16px}
+.mbody{flex:1;overflow:auto;padding:0 10px 12px}
+.mlab{color:#8a8b91;font-size:12.5px;margin:16px 6px 8px}
+.mcard{background:#fff;border-radius:10px;padding:12px}
+.mrw{display:flex;align-items:center;justify-content:space-between;gap:10px}.mrw b{font-weight:600;font-size:14px}
+.mcard p{margin:6px 0 0;color:#8a8b91;font-size:12px}.mcard .ml{color:#8a8b91;font-size:12px;margin-top:8px;display:inline-flex;align-items:center;gap:2px}
+.mcard hr{border:0;border-top:1px solid #f0f0f0;margin:12px 0}
+.mtg{width:44px;height:26px;border-radius:13px;background:#e3e3e4;position:relative;flex:none;cursor:pointer}
+.mtg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .15s}
+.mtg.on{background:var(--acc)}.mtg.on::after{left:21px}
+.mpill{background:#f1f1f2;border-radius:4px;padding:5px 10px;font-weight:600;font-size:12.5px;cursor:pointer}
+.mfoot{flex:none;padding:10px 12px 26px}
+.msave{width:100%;height:44px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.msave:disabled{background:#b9c4ff;cursor:default}
+.msh2{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px 14px 0 0;z-index:6;padding:16px 18px 26px}
+.msh2 h5{margin:0 0 10px;text-align:center;font-size:16px;font-weight:600;position:relative}.msh2 h5 span{position:absolute;right:0;top:0;cursor:pointer}
+.mopt{display:flex;justify-content:space-between;align-items:center;padding:11px 0;font-size:14.5px;cursor:pointer}
+.mrd{width:20px;height:20px;border-radius:50%;border:1.5px solid #c4c5c8}.mrd.on{border:6px solid var(--acc)}
+.mnote{color:#8a8b91;font-size:12.5px;margin:10px 0 14px}
+.mdlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:250px;background:#fff;border-radius:12px;z-index:7;text-align:center;overflow:hidden}
+.mdlg h5{margin:16px 16px 6px;font-size:16px}.mdlg p{margin:0 16px 14px;font-size:13px;color:#555}
+.mdlg div{display:flex;border-top:1px solid #eee}.mdlg div span{flex:1;padding:12px;cursor:pointer}.mdlg div span+span{border-left:1px solid #eee;font-weight:600}
+.mmg{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#f1f1f2;border-radius:14px 14px 0 0;overflow:hidden}
+.mmg div{background:#fff;text-align:center;padding:14px;font-size:15px;border-bottom:1px solid #eee;cursor:pointer}
+.mmg .t{font-size:12.5px;color:#8a8b91;cursor:default}.mmg .r{color:var(--err)}.mmg .c{margin-top:8px;border:0;padding-bottom:30px}
+.mtst{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:#000000d9;color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;z-index:8;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.mspin{width:20px;height:20px;border:2.5px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
+.mini-ph{width:150px;height:166px;border-radius:22px;background:#f1f1f2;border:5px solid #161823;padding:16px 8px;display:flex;flex-direction:column;gap:6px}
+.mini-ph .r{background:#fff;border-radius:6px;padding:7px;display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:600}
+.mini-ph i{width:20px;height:12px;border-radius:6px;background:#ddd;position:relative}.mini-ph i.on{background:var(--acc)}
+.mini-ph i::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:#fff}.mini-ph i.on::after{left:10px}
+.mini-ph em{font-style:normal;background:#eee;border-radius:3px;padding:1px 5px;font-size:8px}
+.clw{display:grid;grid-template-columns:224px minmax(0,1fr);gap:16px;padding:16px 16px 140px}
+.cln{background:#fff;border-radius:8px;padding:16px 8px;align-self:start;position:sticky;top:80px}
+.cln h3{margin:4px 8px 14px;font-size:18px}.cln .g{font-weight:600;padding:9px 8px;border-radius:4px}.cln .i{padding:9px 8px 9px 24px;border-radius:4px;cursor:pointer}
+.cln .i:hover{background:#f4f4f5}.cln .on{background:var(--accs)}.cln [data-a]{cursor:pointer}
+.clm{display:none}
+.gs{display:flex;align-items:center;gap:16px;background:#f6f6f7;border-radius:8px;padding:14px 16px;margin-top:10px}
+.gs .gi{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--acc);background:var(--accs)}
+.gs>div{flex:1}.gs b{display:block}
+.cl2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.res{display:flex;gap:8px;margin:14px 0}.res b{display:block}
+.authta{width:100%;min-height:110px;border:1px solid transparent;background:#f2f2f3;border-radius:4px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical;word-break:break-all}
+.authta:focus{outline:none;border-color:var(--acc)}.has-err .authta{border-color:var(--err)}
+.pth{width:34px;height:46px;border-radius:4px;flex:none}
+@media(max-width:1020px){.cl2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.clw{grid-template-columns:minmax(0,1fr)}.cln{display:none}.clm{display:flex}}
+@media(max-width:900px){body[data-v=phone] .coach{top:8px;bottom:auto;left:8px;right:8px;width:auto;max-height:206px}body[data-v=phone] .coach .cl{display:none}body[data-v=phone] .mwrap{place-items:start center;padding-top:222px}}
+</style>
+<div id="coach"></div>
+<div class="tip" id="tip" hidden></div>
+<div id="home" hidden></div>
+<div id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const stamp=()=>{const d=new Date();return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`};
+const stampDash=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+const fmt=(n,d=2)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fint=n=>Math.round(n||0).toLocaleString('en-US');
+const short=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':Math.max(1,Math.round(n/1e3))+'K';
+
+const IC={
+grid:'<g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></g>',
+home:'<path d="M4 10.5 12 4l8 6.5V20h-5v-5H9v5H4z"/>',
+camp:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+asset:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+report:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+bill:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+more:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m6 15 6-6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',check:'<path d="m5 12 5 5 9-10"/>',
+warn:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/>',ff:'<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z" fill="currentColor"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',cols:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M10 4v16M15 4v16"/>',
+folder:'<path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+adg:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4"/>',ad:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 10h6M9 14h4"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+shield:'<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+form:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+funnel:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" stroke="none"/>',
+cmt:'<path d="M4 5h16v11H9l-5 4z" fill="currentColor" stroke="none"/>',
+mark:'<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor" stroke="none"/>',
+share:'<path d="M14 5l7 7-7 7v-4c-5 0-8 1.5-10 5 0-6 3-10 10-11z" fill="currentColor" stroke="none"/>',
+left:'<path d="m15 6-6 6 6 6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>',adset:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7.5 15l2-6 2 6M8.2 13h2.6M14 9v6h1.3a3 3 0 0 0 0-6z"/>',inbox:'<path d="M4 5h16v11H9l-5 4z"/>',repost:'<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/>',music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',cursor:'<path d="M5 3l14 8-6 1.5L10 19z" fill="#161823" stroke="#fff" stroke-width="1.2"/>'
+};
+const ic=(n,s=18)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const Q=`<span class="qm">${ic('help',14)}</span>`;
+
+const OBJ=[{g:'Awareness',items:[{k:'reach',t:'Reach',arr:1}]},{g:'Consideration',items:[{k:'traffic',t:'Traffic',badge:'Rebate offer',arr:1},{k:'video',t:'Video views'},{k:'community',t:'Community interaction'}]},{g:'Conversion',items:[{k:'native',t:'TikTok native growth'},{k:'app',t:'App promotion',arr:1},{k:'lead',t:'Lead generation',arr:1},{k:'sales',t:'Sales',arr:1}]}];
+const OBJNAME={reach:'Reach',traffic:'Traffic',video:'Video views',community:'Community interaction',native:'TikTok native growth',app:'App promotion',lead:'Lead generation',sales:'Sales'};
+const OBJDESC={reach:'Show your ad to the maximum number of people.',traffic:'Send more people to a destination on your website or app.',video:'Get more people to watch your videos.',community:'Get more followers or profile visits.',native:'Grow your TikTok presence with native content.',app:'Get more people to install and use your app.'};
+const COUNTRIES=[['United States',150],['Canada',21],['United Kingdom',33],['Australia',15],['Germany',24],['France',22],['Spain',19],['Italy',20],['Netherlands',8],['Brazil',90],['Mexico',60],['Philippines',48]];
+const AGES=[['13-17',.10],['18-24',.27],['25-34',.29],['35-44',.18],['45-54',.10],['55+',.06]];
+const LANGS=['All','English','Spanish','French','German','Portuguese','Tagalog'];
+const INTERESTS=['Apps','Apparel & Accessories','Beauty & Personal Care','Business Services','Education','Financial Services','Food & Beverage','Games','Health','Home Improvement','News & Entertainment','Pets','Shopping','Sports & Outdoors','Tech & Electronics','Travel','Vehicles & Transportation'];
+const CTAS=['Apply now','Interested','Visit store','Watch now','Sign up','Order now','Check it out','Read more','View now','Learn more','Download','Shop now','Contact us','Book now','Play game','Get quote','Install now','Get showtimes','Listen now','Subscribe','Get tickets now','Experience now','Pre-order now','Donate now'];
+const MACROS=['__CID__','__CID_NAME__','__AID__','__AID_NAME__','__CAMPAIGN_ID__','__CAMPAIGN_NAME__','__PLACEMENT__','__CALLBACK_PARAM__','tiktok','paid'];
+const GOALN={value:'Value',conversion:'Conversion',lpv:'Landing page view',clicks:'Clicks',leads:'Leads',webeng:'Website engagements',conv:'Conversations'};
+
+const M={
+ sales:{k:'sales',obj:'sales',title:'Launch a Sales campaign',sub:'Sales objective, Website destination, optimized for Clicks. Creatives come in with Spark codes. No pixel.',time:'About 10 minutes',
+  offer:{name:'Testerup',model:'CPA',unit:'first game install',payout:7,geo:'United States',aud:'25+ is ideal, not required',agesTxt:'25+',ages:['25-34','35-44','45-54','55+'],gender:'all',cap:100,budgetTxt:'Your call. TikTok\u2019s minimum is $20 a day.',link:'https://glitchy.go2cloud.org/aff_c?offer_id=1042&aff_id=5871',ctaFit:['Download','Install now','Play game','Learn more'],ints:['Games','Apps','Tech & Electronics'],cvr:.1},
+  cr:[{id:'s1',t:'I get paid to test new games (my setup)',d:'0:12',g:['#7f8cff','#2b2f7a'],ctr:1.15},{id:'s2',t:'3 apps that actually pay you to play',d:'0:09',g:['#5fd3c4','#1d6f66'],ctr:1.1},{id:'s3',t:'Make $500 a day just playing games, guaranteed',d:'0:07',g:['#ffd166','#b07d00'],risky:'Unrealistic earnings claims'},{id:'s4',t:'Day in my life testing mobile games',d:'0:15',g:['#c9a7ff','#5b3aa8'],ctr:1.05},{id:'s5',t:'Screen-record: installing my first test game',d:'0:06',g:['#9fe3a6','#2f7a3a'],ctr:.95},{id:'s6',t:'Rating games I got paid to try',d:'0:11',g:['#ff9fb6','#a8304f'],ctr:1.2}]},
+ lead:{k:'lead',obj:'lead',title:'Launch a Lead Gen campaign',sub:'Lead generation objective with a TikTok Instant Form. Creatives come in with Spark codes.',time:'About 12 minutes',
+  offer:{name:'Brightroof Solar Quotes',model:'CPL',unit:'approved lead',payout:7.5,geo:'United States',aud:'Homeowners 35+',agesTxt:'35+',ages:['35-44','45-54','55+'],gender:'all',privacy:'https://brightroof-demo.com/privacy',budget:50,ctaFit:['Get quote','Sign up','Learn more','Apply now'],ints:['Home Improvement','Financial Services','Vehicles & Transportation'],cvr:.13},
+  cr:[{id:'l1',t:'How much I save on power every month',d:'0:14',g:['#ffe9a8','#c98d00'],ctr:1.15},{id:'l2',t:'Roof drone shot + free quote',d:'0:08',g:['#c4e4ff','#246ea8'],ctr:1.05},{id:'l3',t:'Get FREE government solar panels today',d:'0:10',g:['#ffd2c2','#b6461f'],risky:'Misleading government affiliation'},{id:'l4',t:'My electricity bill, side by side',d:'0:09',g:['#d6f1d9','#33823f'],ctr:1.1},{id:'l5',t:'Street interview: would you go solar?',d:'0:13',g:['#e2d4ff','#6145b5'],ctr:1.2},{id:'l6',t:'Savings calculator screen-record',d:'0:07',g:['#dde2ea','#4e5a71'],ctr:.95}]}
+};
+
+M.spark={k:'spark',title:'Get a Spark code',sub:'Authorize your TikTok video as an ad on your phone, copy its code, then add it in Ads Manager.',time:'About 5 minutes',
+ vid:{name:'Glitchy Demo',handle:'glitchy.demo',cap:'POV: you found a side hustle that actually pays',views:75,likes:13,g:['#8b72d6','#1f1a3a']}};
+const genCode=()=>{const b=new Uint8Array(47);crypto.getRandomValues(b);return '#'+btoa(String.fromCharCode(...b))};
+const ACCT={sales:['Play & Earn Daily','playandearn.daily'],lead:['Brightroof','brightroof.solar']};
+const freshPhone=()=>({scr:'feed',sheet:null,dlg:null,saving:false,toast:'',seen:{},cur:null,vs:{}});
+const vids=()=>S.m==='spark'?[{id:'spark',t:M.spark.vid.cap,g:M.spark.vid.g,views:75}]:((M[S.m]||{}).cr||[]).map((c,i)=>({id:c.id,t:c.t,g:c.g,views:[1204,312,2210,98,41,640][i]||75}));
+const VS=id=>S.ph.vs[id]||(S.ph.vs[id]={auth:false,per:'365',tmp:'365',only:false,disc:false,anchor:true,dirty:false,saved:false,hasCode:false,copied:false});
+const curV=()=>vids().find(v=>v.id===S.ph.cur)||vids()[0];
+const phAcct=()=>S.m==='spark'?[M.spark.vid.name,M.spark.vid.handle]:ACCT[S.m];
+const anyCopied=()=>Object.values(S.ph.vs).some(x=>x.copied);
+const freshCL=()=>({page:'overview',tab:'all',added:false,at:'',posts:[]});
+const freshUI=()=>({demo:false,custom:false,adv:false,devices:false,place:false,txtAdv:false,trk1:false,trk2:false,optAdv:false,more:false,cta:false,ctab:'campaign'});
+function freshDraft(k){return{step:'campaign',reached:{campaign:true},
+ c:{obj:null,dest:null,name:'',nameAuto:true,cat:'',bs:'adgroup',search:false,on:true},
+ g:{name:'Ad group '+stamp(),optLoc:'web',goal:k==='lead'?'leads':'conversion',locs:{web:false,form:true,dm:true},bid:'target',target:'',btype:'Daily',budget:'50.00',sched:'cont',tz:'(UTC-05:00) Eastern Standard Time (United States)',targeting:'auto',locations:['United States'],ages:['all'],gender:'all',lang:'All',interests:[],spending:'all',income:'All',inter:{organic:true,comments:true,downloads:true,sharing:true,block:false}},
+ a:{name:'Ad name'+stampDash(),identity:'',url:'',utm:{utm_source:'',utm_id:'',utm_campaign:'',utm_medium:''},params:[],creatives:[],ctas:k==='lead'?['Send message',...CTAS.slice(0,10)]:CTAS.slice(0,10),form:null,tpl:null,autoImg:true,product:''}}}
+
+const S={codes:{},ph:freshPhone(),cl:freshCL(),clip:'',view:'home',m:null,d:null,launch:null,f:{},hints:true,ov:null,open:null,err:{},errSteps:{},ui:freshUI(),coachMin:false,tipHide:null};
+const getP=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S);
+const setP=(p,v)=>{const ks=p.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],S);o[last]=v};
+const E=k=>S.err[k]?' has-err':'';
+const EM=k=>S.err[k]?`<div class="emsg">${ic('warn',14)} ${esc(S.err[k])}</div>`:'';
+const ctaList=()=>S.m==='lead'?['Send message',...CTAS]:CTAS;
+const hasSub=a=>a.params.some(p=>/^aff_sub\d?$/i.test(p.k.trim())&&/^__[A-Z_]+__$/.test(p.v.trim()));
+function fullUrl(url,utm,cp){const ps=[...Object.entries(utm).filter(([k,v])=>v.trim()).map(([k,v])=>[k,v.trim()]),...cp.filter(p=>p.k.trim()&&p.v.trim()).map(p=>[p.k.trim(),p.v.trim()])];if(!ps.length)return url;return url+(url.includes('?')?'&':'?')+ps.map(([k,v])=>`${k}=${v}`).join('&')}
+const locSize=l=>(COUNTRIES.find(c=>c[0]===l)||[0,5])[1];
+function audience(g){
+ const base=g.locations.reduce((s,l)=>s+locSize(l),0)*1e6;
+ if(g.targeting!=='manual')return base*.9;
+ const af=g.ages.includes('all')?1:g.ages.reduce((s,a)=>s+AGES.find(x=>x[0]===a)[1],0);
+ const gf=g.gender==='all'?1:g.gender==='female'?.52:.48,lf=g.lang==='All'?1:.85,n=g.interests.length,inf=n?Math.min(.6,.16+.09*(n-1)):1,sf=g.spending==='high'?.3:1;
+ return base*af*gf*lf*inf*sf;
+}
+function score(d){let s=35;const g=d.g,a=d.a;if(g.bid==='max')s+=15;if(parseFloat(g.budget)>=50)s+=10;if(g.targeting==='auto')s+=10;if(a.creatives.length>=3)s+=15;if(a.creatives.length>=6)s+=5;if(g.goal!=='conversion')s+=5;return Math.min(95,s)}
+
+/* ---------- mission tasks ---------- */
+function phoneTasks(add,sec){
+ const p=S.ph,done=Object.values(p.vs).find(x=>x.copied),q=done||(p.cur?VS(p.cur):{}),sp=S.m==='spark';
+ add(sec,'p1','Open your Profile','Bottom right of the TikTok app. Your own videos live there.','ph-profile',p.seen.profile||done);
+ add(sec,'p2',sp?'Open the video you want to run as an ad':'Open the video you want to run',sp?'Tap its thumbnail.':'Pick your strongest hook. Read the caption first: TikTok rejects some claims.','ph-thumb',p.seen.video||done);
+ add(sec,'p3','Tap the three dots','On the right side of the video, under the bookmark.','ph-dots',p.seen.share||done);
+ add(sec,'p4','Find Ad settings and tap it','Swipe the bottom row of the share menu to the left. Ad settings is near the end.','ph-adset',p.seen.adset||done);
+ add(sec,'p5','Turn on Ad authorization','This lets an ad account run your video as an ad.','ph-auth',q.auth||p.sheet==='period');
+ add(sec,'p6','Pick a period and tap Authorize','When it runs out, every ad using this video stops. Pick a period that covers the whole campaign.','ph-authorize',q.auth);
+ add(sec,'p7','Turn on Only show as ads','The video then only runs as an ad and stays off your public profile.','ph-only',q.only);
+ add(sec,'p8','Tap Save','The video code is created when you save.','ph-save',q.saved&&!q.dirty);
+ add(sec,'p9','Tap Manage, then Copy code','Manage appears next to Video code after you save.',['ph-copy','ph-manage'],q.copied);
+}
+function sparkTasks(){
+ const c=S.cl,T=[],add=(sec,id,t,tip,an,done)=>T.push({sec,id,t,tip,a:[].concat(an),done:!!done});
+ phoneTasks(add,'On your phone');
+ add('In Ads Manager','m1','Switch to your computer','Use the Computer button at the bottom of this panel. Your code is copied.','dev-pc',S.f.pc);
+ add('In Ads Manager','m2','Open Creative Library','Hover the left menu, then Assets, then Creative Library.',['nav-creative','nav-assets'],S.f.cl);
+ add('In Ads Manager','m3','Click Add authorized TikTok post','Top right of Creative Library.','cl-add',(S.ov&&S.ov.t==='auth')||c.added);
+ add('In Ads Manager','m4','Paste your code and click Continue','Ctrl+V or Cmd+V. You can add up to 20 codes at once, one per line.','cl-code',c.added);
+ add('In Ads Manager','m5','Find your video in TikTok posts','Creative Library, then TikTok posts. It’s now ready to pick when you build an ad.','cl-posts',c.added&&c.page==='posts');
+ return T;
+}
+function tasks(){
+ if(!S.m)return[];
+ if(S.m==='spark')return sparkTasks();
+ const k=S.m,m=M[k],o=m.offer,L=S.launch,d=L?L.d:(S.d||freshDraft(k)),c=d.c,g=d.g,a=d.a,T=[];
+ const add=(sec,id,t,tip,an,done)=>T.push({sec,id,t,tip,a:[].concat(an),done:!!done});
+ const inGeo=g.locations.length===1&&g.locations[0]===o.geo;
+ const agesOk=g.targeting==='manual'&&!g.ages.includes('all')&&g.ages.length>0&&g.ages.every(x=>o.ages.includes(x));
+ add('Get there','n1','Open Campaigns from the left menu','Everything you launch lives in Campaigns. Hover the left menu to see the labels.','nav-campaigns',S.f.camps);
+ add('Get there','n2','Click + Create','This opens the 3-part setup: campaign, then ad group, then ad.','create',S.f.create);
+ add('Campaign','c1',`Choose the ${OBJNAME[m.obj]} objective`,k==='sales'?'Sales is for offers that pay when someone buys or signs up on a website.':'Lead generation collects contact details with a form inside TikTok.','obj-'+m.obj,c.obj===m.obj);
+ if(k==='sales')add('Campaign','c2','Pick Website as the sales destination','TikTok preselects TikTok Shop. Your traffic goes to a Glitchy tracking link, which is a website.','dest-web',c.dest==='web');
+ add('Campaign','c3','Give the campaign a clear name',`Use a pattern you can read in reports, like OFFER_GEO_DATE. Example: ${k==='sales'?'Testerup_US_1207':'Brightroof_US_1204'}`,'camp-name',!c.nameAuto&&c.name.trim().length>=3);
+ add('Campaign','c4','Keep budget at ad group level','Ad group budget lets you control spend per test. Campaign budget is for later, when you scale winners.','budget-strategy',c.bs==='adgroup');
+ add('Campaign','c5','Click Continue','Next: who sees your ad and how much you spend.','continue',d.reached.adgroup);
+ if(k==='sales')add('Ad group','g1','Set the optimization goal to Clicks','Glitchy doesn’t use a pixel, so Conversion and Landing page view will throw errors. Clicks needs no data connection.','goal',g.goal==='clicks');
+ else{add('Ad group','g1','Keep the optimization goal on Leads','Leads tells TikTok to find people who fill out forms.','goal',g.goal==='leads');
+  add('Ad group','g1b','Use TikTok Instant Form only','Untick TikTok direct messages. DMs need someone answering chats all day. A form collects the lead for you.','opt-locs',g.locs.form&&!g.locs.dm&&!g.locs.web)}
+ add('Ad group','g2','Set bid strategy to Maximum results','Maximum results spends your budget while TikTok learns. A target cost set too low means your ads barely run.','bid',g.bid==='max');
+ add('Ad group','g3',o.budget?`Set the daily budget (brief: $${o.budget})`:'Set a daily budget of at least $20','TikTok won’t accept less than 20.00 USD a day per ad group.','budget',g.btype==='Daily'&&parseFloat(g.budget)>=20);
+ 
+ add('Ad group','g5',`Target ${o.geo} only`,`Check Locations under Audience targeting. The offer only pays for ${o.geo} traffic.`,['locations','demo','manual'],inGeo);
+ 
+ add('Ad group','g7','Click Continue','Last part: the ad itself.','continue',d.reached.ad);
+ if(k==='sales')add('Ad','a1','Paste your tracking link into Website URL','Copy it from the Brief. Always use your Glitchy link, never the offer’s raw page. TikTok adds its own tracking parameters, so leave Build URL parameters alone.','url',a.url.trim().startsWith(o.link));
+ else{add('Ad','a1','Choose your TikTok account as identity','This is the name people see on your ad.','identity',!!a.identity);
+  add('Ad','a2','Create an Instant Form','Ask for name, email and phone, and paste the privacy policy link from the Brief.','form',!!a.form)}
+ const nPosts=S.cl.posts.filter(id=>m.cr.some(c=>c.id===id)).length;
+ add('Ad','a3','Click + Add under Creative assets','The posts list is empty. You need a Spark code from your phone first.','creative',S.f.crOpened||nPosts>=1);
+ add('Spark code','s0','Switch to your phone','Use the Phone button at the bottom of this panel. Ads Manager stays open where you left it.','dev-phone',S.f.phone||nPosts>=1);
+ if(nPosts<1)phoneTasks(add,'Spark code');
+ add('Spark code','s9','Switch back to your computer','Use the Computer button. Your code is copied.','dev-pc',S.f.pc||nPosts>=1);
+ add('Ad, continued','a4','Click Add post and paste your code','Ctrl+V or Cmd+V in the box, then Continue.',['cr-addpost','creative'],nPosts>=1);
+ add('Ad, continued','a4b','Select your post and click Save','Glitchy runs one creative per ad, so you always know which video made money.','creative',a.creatives.length===1);
+ add('Ad, continued','a6','Click Publish all','TikTok reviews every new ad before it runs.','publish',!!L);
+ add('Results','l1','Fast-forward 24 hours','Skip the review and the first day of spend.','ff',L&&L.day>=1);
+ add('Results','l2','Read your debrief, then close it','See what worked and what cost you money.','debrief',S.f.deb);
+ return T;
+}
+
+/* ---------- small builders ---------- */
+function dd(id,valTxt,opts,{tip='',ph='',dis=false,panel=''}={}){
+ const open=S.open===id;
+ const list=panel||opts.map(o=>`<div class="mi ${o.dis?'dis':''} ${o.sel?'sel':''}" ${o.dis?'':`data-a="pick" data-v="${id}|${esc(o.v)}"`}><div><div class="mt">${esc(o.t)}</div>${o.d?`<div class="md">${esc(o.d)}</div>`:''}</div>${o.sel?ic('check'):''}</div>`).join('');
+ return `<div class="ddw${E(id)}" ${tip?`data-tip="${tip}"`:''}><button type="button" class="dd ${open?'open':''} ${dis?'dis':''}" ${dis?'':`data-a="dd" data-v="${id}"`}><span class="${valTxt?'':'ph0'}">${esc(valTxt||ph)}</span>${ic(open?'up':'down',16)}</button>${open?`<div class="menu">${list}</div>`:''}${EM(id)}</div>`;
+}
+function ms(id,sel,all,{tip='',ph='',selAll=false,cap=0}={}){
+ const open=S.open===id,shown=cap&&sel.length>cap?sel.slice(0,cap):sel;
+ const chips=shown.map(s=>`<span class="chip">${esc(s)}<b data-a="unsel" data-v="${id}|${esc(s)}">${ic('x',12)}</b></span>`).join('')+(cap&&sel.length>cap?`<span class="chip">+${sel.length-cap}</span>`:'');
+ return `<div class="ddw${E(id)}" ${tip?`data-tip="${tip}"`:''}><div class="msel ${open?'open':''}" data-a="dd" data-v="${id}" role="button" tabindex="0"><div class="mchips">${sel.length?chips:`<span class="ph0">${esc(ph)}</span>`}</div>${ic(open?'up':'down',16)}</div>
+ ${open?`<div class="menu"><div class="msrch"><input class="inp" placeholder="Search" data-filter="${id}" aria-label="Search"></div>${selAll?`<div class="mi" data-a="msel" data-v="${id}|*"><span class="cb ${sel.length===all.length?'on':''}"></span><span class="mt" style="flex:1">Select all</span></div>`:''}${all.map(x=>`<div class="mi mo" data-a="msel" data-v="${id}|${esc(x)}" data-t="${esc(x.toLowerCase())}"><span class="cb ${sel.includes(x)?'on':''}"></span><span style="flex:1">${esc(x)}</span></div>`).join('')}</div>`:''}${EM(id)}</div>`;
+}
+const rad=(path,val,title,desc,extra='')=>{const on=getP(path)===val;return `<div class="rrw" data-a="set" data-v="${path}|${val}"><span class="rad ${on?'on':''}"></span><div><b>${title}</b>${desc?`<p class="hlp">${desc}</p>`:''}${on?extra:''}</div></div>`};
+const sect=(key,title,summary,body,tip='')=>`<div class="sect" ${tip?`data-tip="${tip}"`:''}><div class="sh" data-a="sec" data-v="${key}">${ic(S.ui[key]?'down':'right',16)}<b>${title}</b>${Q}<span class="sp"></span>${ic('edit',16)}</div><div class="sbody">${S.ui[key]?body:summary}</div></div>`;
+const cnote=h=>S.hints?`<div class="cnote">${ic('bulb',18)}<div>${h}</div></div>`:'';
+const phoneShell=(inner,bg='')=>`<div class="phone" style="${bg}"><div class="psb"><span>9:41</span><span>●●● ▮</span></div><div class="pnav"><span>Following</span><b>For You</b>${ic('search',14)}</div>${inner}<div class="ptab"><span>Home</span><span>Friends</span><span class="pplus">+</span><span>Inbox</span><span>Me</span></div></div>`;
+
+/* ---------- top bar & rail ---------- */
+const NAV=[['dashboard','home','Dashboard'],['campaigns','camp','Campaigns'],['assets','asset','Assets'],['reports','report','Custom reports'],['billing','bill','Billing'],['account','user','Account settings'],['gmv','bag','GMV Max'],['more','more','More tools']];
+$('#top').innerHTML=`<div class="apps">${ic('grid',18)}<span class="av">G</span></div><div class="brand"><span class="logo">G</span>Ads Lab<span class="simp">Simulator</span></div><div class="tsrch">${ic('search',16)} Search pages, tools, or help articles</div><div class="acct">GLITCHY_LAB_5871 ${ic('down',16)}</div><span class="tic">${ic('bell',22)}<i>2</i></span><span class="tic">${ic('help',22)}</span>`;
+const SUBS=[['events','Events Manager'],['catalog','Catalog Manager'],['creative','Creative Library'],['leads','Leads Center']];
+$('#rail').innerHTML=NAV.map(([k,i,l])=>`<div class="ri" data-a="nav" data-v="${k}" data-tip="nav-${k}" role="button" tabindex="0">${ic(i,20)}<span>${l}</span></div>`+(k==='assets'?SUBS.map(([sk,sl])=>`<div class="ri sub" data-a="nav" data-v="${sk}" data-tip="nav-${sk}" role="button" tabindex="0"><span>${sl}</span></div>`).join(''):'')).join('');
+
+/* ---------- home ---------- */
+function homeHTML(){
+ const card=(k,hl,ptitle)=>{const m=M[k];return `<div class="mc"><div class="mini" aria-hidden="true"><div class="mt0"><i></i><u></u></div><div class="mr"></div><div class="mw"><div class="ml">${['Reach','Traffic','Video views','Lead generation','Sales'].map(t=>`<span class="${t===hl?'on':''}">${t}</span>`).join('')}</div><div class="mp"><b>${ptitle}</b><u></u><u></u><u></u><em>Continue</em></div></div><svg class="cur" style="${k==='sales'?'top:83%':'top:66%'}" viewBox="0 0 24 24">${IC.cursor}</svg></div>
+ <div class="mcb"><h3>${m.title}</h3><p>${m.sub}</p><p class="sm">${m.time} · Offer: ${m.offer.name} (${m.offer.model} $${fmt(m.offer.payout)})</p><button class="btn pri big" data-a="start" data-v="${k}">Start mission</button></div></div>`};
+ return `<div class="hm"><div class="hbar"><span class="logo">G</span>Glitchy Ads Lab</div>
+ <h1 class="htitle">Launch your first TikTok campaign here, before you spend a dollar</h1>
+ <p class="hsub">The screens below copy TikTok Ads Manager click for click. Pick a mission, follow the coach, then fast-forward to see what your setup would have earned.</p>
+ <div class="mcards">${card('sales','Sales','Sales destination')}${card('lead','Lead generation','Instant Form')}<div class="mc"><div class="mini" aria-hidden="true" style="display:grid;place-items:center"><div class="mini-ph"><div class="r"><span>Ad authorization</span><i class="on"></i></div><div class="r"><span>Video code</span><em>Manage</em></div><div class="r"><span>Only show as ads</span><i class="on"></i></div></div></div><div class="mcb"><h3>${M.spark.title}</h3><p>${M.spark.sub}</p><p class="sm">${M.spark.time} · TikTok app + Ads Manager</p><button class="btn pri big" data-a="start" data-v="spark">Start mission</button></div></div></div>
+ <div class="hmode"><b>Mode</b><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided, with hints</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode, no hints</span></div></div>
+ <div class="hw"><div>${ic('camp',22)}<div><b>Same screens as TikTok</b><p>Same menus, field names and button positions, so nothing moves when you switch to the real thing.</p></div></div><div>${ic('target',22)}<div><b>A coach points at the next click</b><p>Every step explains why, in Glitchy terms: tracking links, aff_sub, GEOs, no pixel.</p></div></div><div>${ic('ff',22)}<div><b>Fast-forward to results</b><p>See spend, conversions, payout and profit, plus what to fix next time.</p></div></div></div>
+ <p class="fine">Layout copied from TikTok Ads Manager as of December 2026. Training tool by Glitchy, not affiliated with TikTok. Offers, accounts and results are made up.</p></div>`;
+}
+
+/* ---------- dashboard ---------- */
+function dashHTML(){
+ const L=S.launch,t=L&&L.day?tot(L):null,act=t&&t.spend>0?1:0,nd=L&&(!t||t.spend===0)?1:0;
+ const tiles=[['#f2b9a6','#9c5442','every routine needs this'],['#bcd6ff','#3d5fae','I tested 5 apps so you don’t'],['#ffe08a','#b88300','POV: payday'],['#c9efdc','#277e59','heavy shoes check']];
+ return `<div class="pg"><div class="ph"><h1 class="h1">Dashboard ${ic('down',18)}</h1><span class="sp"></span><div class="dt"><span>Yesterday</span><span>Today</span><span class="on">Last 7 days</span><span>Custom range</span></div><button class="btn pri" data-a="create" data-tip="create">Create ad</button></div>
+ <div class="dg"><div class="card"><h2>Creative performance</h2><div class="pills"><span class="pill">Top performing</span><span class="pill on">Trending in your industry</span></div>
+ <div class="row"><span class="btn">${ic('plus',16)} Filters</span><span class="btn">Sort by For you ${ic('down',14)}</span><span class="btn">Last 7 days ${ic('down',14)}</span></div>
+ <div class="dgrid">${tiles.map(x=>`<div class="dtile" style="background:linear-gradient(160deg,${x[0]},${x[1]})">${ic('play',34)}<span>${x[2]}</span></div>`).join('')}</div><p class="fine">Sample creatives.</p></div>
+ <div><div class="card"><h3>Account overview</h3><div class="kl" style="margin-top:12px">Available balance</div><div class="big">${fmt(500-(t?t.spend:0))} <small>USD</small></div><div class="kl" style="margin-top:12px">Today’s spend</div><div class="big">${fmt(L&&L.day?L.days[L.days.length-1].spend:0)} <small>USD</small></div><p class="fine">Simulator credits, not real money.</p></div>
+ <div class="card"><h3>Ad group status</h3><ul class="agl"><li><i>${act}</i>Active</li><li><i class="w">0</i>Partially delivering</li><li><i class="e">${nd}</i>Not delivering</li></ul></div>
+ <div class="card"><h3>Recommendations</h3><p class="mut sm">Link TikTok accounts to use Spark Ads.</p></div></div></div></div>`;
+}
+
+/* ---------- campaigns list ---------- */
+function tot(L){const t={spend:0,imp:0,clicks:0,res:0,conv:0,rev:0};L.days.forEach(d=>{t.spend+=d.spend;t.imp+=d.imp;t.clicks+=d.clicks;t.res+=d.res;t.conv+=d.conv;t.rev+=d.rev});return t}
+function campsHTML(){
+ const L=S.launch,tab=S.ui.ctab||'campaign';
+ const tabs=[['campaign','folder','Campaign'],['adgroup','adg','Ad group'],['ad','ad','Ad']].map(([k,i,l])=>`<span class="${tab===k?'on':''}" data-a="ctab" data-v="${k}">${ic(i,16)} ${l}</span>`).join('');
+ let body=`<div class="empty"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="22" y="16" width="52" height="66" rx="8" fill="#e8ecff" stroke="#3355ff" stroke-width="3"/><rect x="36" y="10" width="24" height="12" rx="4" fill="#3355ff"/><circle cx="38" cy="44" r="4" fill="#f08aa0"/><circle cx="48" cy="44" r="4" fill="#3355ff"/><circle cx="58" cy="44" r="4" fill="#f08aa0"/><path d="M36 58h22M36 66h14" stroke="#c7cde8" stroke-width="3" stroke-linecap="round"/></svg><b>No data</b></div>`;
+ if(L){
+  const d=L.d,m=M[L.m],t=tot(L),day=L.day,unit=L.m==='sales'?'Clicks':'Leads';
+  const st=day===0?['In review','rev']:t.spend>0?['Active','']:['Not delivering','nd'];
+  const nums=(s)=>{const cpc=s.clicks?s.spend/s.clicks:0,cpm=s.imp?s.spend/s.imp*1000:0,ctr=s.imp?s.clicks/s.imp*100:0,cpr=s.res?s.spend/s.res:0;return day?`<td class="r">${fmt(s.spend)}</td><td class="r">${fmt(cpc)}</td><td class="r">${fmt(cpm)}</td><td class="r">${fint(s.imp)}</td><td class="r">${fint(s.clicks)}</td><td class="r">${fmt(ctr)}%</td><td class="r">${fint(s.res)}</td><td class="r">${fmt(cpr)}</td>`:'<td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0</td><td class="r">0</td><td class="r">0.00%</td><td class="r">0</td><td class="r">0.00</td>'};
+  const head=`<thead><tr><th></th><th>Name</th><th>Status</th><th class="r">Budget</th><th class="r">Cost</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Impressions</th><th class="r">Clicks</th><th class="r">CTR</th><th class="r">Results (${unit})</th><th class="r">Cost per result</th></tr></thead>`;
+  const tg=`<td><span class="tog on"></span></td>`;
+  let rows='';
+  if(tab==='campaign')rows=`<tr>${tg}<td class="nm"><span class="lnk">${esc(d.c.name)}</span><small>ID: 18836${L.seed}01 · ${OBJNAME[d.c.obj]}</small></td><td><span class="st ${st[1]}">${st[0]}</span></td><td class="r">No limit</td>${nums(t)}</tr>`;
+  else if(tab==='adgroup')rows=`<tr>${tg}<td class="nm"><span class="lnk">${esc(d.g.name)}</span><small>${GOALN[d.g.goal]} · ${d.g.bid==='max'?'Maximum results':'Target cost'}</small></td><td><span class="st ${st[1]}">${st[0]}</span></td><td class="r">${fmt(d.g.budget)} USD ${d.g.btype}</td>${nums(t)}</tr>`;
+  else{const crs=d.a.creatives.map(id=>m.cr.find(c=>c.id===id)),ok=crs.filter(c=>!c.risky),wi=c=>c.ctr**3,W=ok.reduce((s,c)=>s+wi(c),0),WC=ok.reduce((s,c)=>s+wi(c)*c.ctr,0);
+   rows=crs.map((c,i)=>{const rej=c.risky&&day>0,sh=rej||!W?0:wi(c)/W,shc=rej||!WC?0:wi(c)*c.ctr/WC,s={spend:t.spend*sh,imp:t.imp*sh,clicks:t.clicks*shc,res:t.res*shc};const sst=day===0?['In review','rev']:rej?['Not approved','rej']:st;
+    return `<tr>${tg}<td class="nm"><span class="lnk">${esc(d.a.name)}_${i+1}</span><small>${esc(c.t)}</small></td><td><span class="st ${sst[1]}">${sst[0]}</span>${rej?`<small style="display:block;color:var(--err)">${esc(c.risky)}</small>`:''}</td><td class="r">-</td>${nums(s)}</tr>`}).join('')}
+  body=`<div class="tblw"><table>${head}<tbody>${rows}</tbody></table></div>`;
+ }
+ const sim=L?`<div class="sim">${ic('bulb',18)}<b>Simulator</b><span>Day ${L.day} · ${L.day?'Results updated':'Your ads are in review'}</span><span class="sp"></span><button class="btn" data-a="deb" data-tip="debrief" ${L.day?'':'disabled'}>View debrief</button><button class="btn pri" data-a="ff" data-tip="ff">${ic('ff',16)} Fast-forward 24h</button></div>`:'';
+ const draft=S.d?`<div class="dbn">${ic('info',18)}<span>Unpublished draft: <b>${esc(S.d.c.name||'Untitled campaign')}</b></span><span class="sp"></span><button class="btn sm" data-a="resume">Continue editing</button></div>`:'';
+ return `<div class="pg"><div class="ph"><h1 class="h1">Campaigns</h1><span class="sp"></span><div class="split"><button class="btn pri" data-a="create" data-tip="create">${ic('plus',16)} Create</button><button class="btn pri sq" data-a="toast" data-v="More create options (templates, bulk import) aren’t part of the simulator.">${ic('down',16)}</button></div></div>
+ ${sim}${draft}<div class="card"><div class="fbar"><div class="srch">${ic('search',16)} Search & filter (/) | Tips: Search by name, ID, settings, metrics, or other filters</div><div class="fb">Last 7 days ${ic('cal',16)}</div><div class="fb">${ic('cols',16)} Custom columns ${ic('down',14)}</div><div class="fb">Breakdown ${ic('down',14)}</div><div class="fb">${ic('refresh',16)}</div></div>
+ <div class="ttabs">${tabs}<span class="sp" style="cursor:default"></span><span style="cursor:default">${ic('report',16)} View report</span></div>${body}</div></div>`;
+}
+
+/* ---------- creation: campaign ---------- */
+function campStep(){
+ const c=S.d.c,k=S.m;
+ const list=OBJ.map(gr=>`<div class="og">${gr.g} ${Q}</div>`+gr.items.map(it=>`<div class="oi ${c.obj===it.k?'sel':''}" data-a="obj" data-v="${it.k}" data-tip="obj-${it.k}"><span class="rad ${c.obj===it.k?'on':''}"></span><span class="ot">${it.t}</span>${it.badge?`<span class="badge">${it.badge}</span>`:''}${it.arr?ic('right',16):''}</div>`).join('')).join('');
+ const dest=(v,t,dsc,extra='')=>`<div class="dc ${c.dest===v?'sel':''}" data-a="dest" data-v="${v}" data-tip="dest-${v}"><div class="dct"><span class="rad ${c.dest===v?'on':''}"></span>${t}</div><p>${dsc}</p>${c.dest===v?extra:''}</div>`;
+ let panel;
+ if(!c.obj)panel=`<div class="objp empty"><svg width="140" height="120" viewBox="0 0 140 120" aria-hidden="true"><path d="M20 30l30-12 30 12 30-12v72l-30 12-30-12-30 12z" fill="#e8ecff" stroke="#3355ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 18v72M80 30v72" stroke="#3355ff" stroke-width="2"/><circle cx="88" cy="66" r="18" fill="#fff" stroke="#161823" stroke-width="4"/><path d="M101 79l14 14" stroke="#f08aa0" stroke-width="7" stroke-linecap="round"/></svg><h3>Start your campaign by choosing your objective</h3><p>Most campaigns have 3 parts: <b>campaign, ad group, and ad</b>.</p><p><b>Campaign</b>: Choose your advertising goal and objective (awareness, consideration, or conversion).</p><p><b>Ad group</b>: Set your audience, placements, budget, and schedule. Each campaign can include multiple ad groups. Settings created for an ad group will affect all ads within it.</p><p><b>Ad</b>: Customize the content your audience will see, like videos, text, and calls to action.</p><p>Choose the objective that fits your goal. We’ll guide you through the rest.</p></div>`;
+ else if(c.obj==='sales')panel=`<div class="objp"><div class="ph2"><div class="pico">${ic('bag',28)}</div><div><h3>Sales</h3><p class="mut">Drive sales on your TikTok Shop, website, or app.</p></div><span class="tipsb">${ic('bulb',14)} Tips</span></div><div class="hr"></div>
+  <div class="banner">${ic('info',16)}<span>Manual and Smart+ campaigns have been unified into one workflow. <span class="lnk">Learn more</span></span></div>
+  <div class="lbl" style="justify-content:space-between">Sales destination <span class="lnk sm">${ic('info',14)} Learn more</span></div><div class="${E('dest')}">
+  ${dest('shop','TikTok Shop','Drive sales on your TikTok Shop with Shop Ads campaign settings chosen by you.',`<div class="warnb">${ic('warn',18)}<div><b>Upgrade to GMV Max</b><p>Starting September 1, custom shop ads will be unavailable for creation, duplication, drafting, and editing. Your existing ads will run until they’re out of budget.</p></div></div>`)}
+  ${dest('web','Website','Drive sales on your website with campaign settings chosen by you.',`<div class="hr"></div><div class="trow" style="margin-left:26px"><span class="tog ${c.search?'on':''}" data-a="tog" data-v="d.c.search"></span><b>Search campaign</b></div><p class="hlp" style="margin-left:26px">Create your campaign with keywords and serve ads within TikTok’s search result page.</p>`)}
+  ${dest('app','App','Drive sales on your app (product catalog required).')}${dest('webapp','Website and app','Drive sales on both your website and your app.')}${EM('dest')}</div></div>`;
+ else if(c.obj==='lead')panel=`<div class="objp"><div class="ph2"><div class="pico">${ic('funnel',28)}</div><div><h3>Lead generation ${Q}</h3><p class="mut">Collect leads for your business.</p></div><span class="tipsb">${ic('bulb',14)} Tips</span></div><div class="hr"></div>
+  <div class="banner">${ic('info',16)}<span>Manual and Smart+ campaigns have been unified into one workflow. <span class="lnk">Learn more</span></span></div>
+  <b>Choose this objective to:</b><ul class="ckl"><li>${ic('check',16)}Collect leads using a TikTok Instant Form, which can increase conversion rates.</li><li>${ic('check',16)}Collect leads, contact information, and registrations on your website.</li><li>${ic('check',16)}Start conversations on WhatsApp, Messenger, TikTok direct messaging, and more.</li></ul>
+  <div class="trow"><span class="tog ${c.search?'on':''}" data-a="tog" data-v="d.c.search"></span><b>Search campaign</b> ${Q} <span class="newb">New</span></div><p class="hlp">Set up your campaign to target ads in TikTok search results.</p></div>`;
+ else panel=`<div class="objp"><div class="ph2"><div class="pico">${ic('target',28)}</div><div><h3>${OBJNAME[c.obj]}</h3><p class="mut">${OBJDESC[c.obj]}</p></div></div><div class="hr"></div><p class="mut">This objective works in the real Ads Manager, but it isn’t how Glitchy runs this offer. This mission uses <b>${OBJNAME[M[k].obj]}</b>.</p></div>`;
+ const details=c.obj?`${c.obj==='sales'?`<div class="card"><h2>Product source</h2><div class="trow"><span class="tog" data-a="toast" data-v="Catalog campaigns need a product catalog. Affiliates promote one offer, so leave this off."></span><b>Catalog campaign</b> ${Q}</div><p class="hlp" style="max-width:560px">Connect a catalog to keep your products or services up to date and deliver personalized ads that match your audience with items they’re most likely to buy. <span class="lnk">Learn more</span></p></div>`:''}
+ <div class="card"><h2>Campaign details</h2><p class="mut sm">Note: You’ll make additional selections in the next section, ad group, such as budget, placements, and targeting.</p>
+ <div data-tip="camp-name" style="max-width:520px"><div class="lbl">Campaign name</div><p class="hlp">You’ll see this name in your campaign list and reporting. Use the default name, or choose something to help you identify different campaigns.</p><div class="${E('campName')}"><input class="inp" data-b="d.c.name" value="${esc(c.name)}" maxlength="512" aria-label="Campaign name">${EM('campName')}</div></div>
+ <div class="lbl">Special ad categories ${Q}</div><p class="hlp" style="max-width:520px">If your ad is about housing, employment, or credit in the United States or Canada, select the matching category. This applies targeting restrictions and helps you follow TikTok’s Housing, Employment, and Credit (HEC) Ad Policy.</p>
+ ${dd('cat',c.cat,['Housing','Employment','Credit'].map(x=>({v:x,t:x,sel:c.cat===x})),{ph:'Select ad category if applicable'})}
+ <div data-tip="budget-strategy" style="max-width:560px"><div class="lbl">Budget strategy ${Q}</div>${rad('d.c.bs','cbo','Campaign budget','Your budget will be automatically optimized across ad groups. This strategy requires consistent optimization locations, goals, events, and target cost per result.')}${rad('d.c.bs','adgroup','Ad group budget','Manually enter a budget for each ad group. This is often used to meet a specific spend goal or business objective.','<p class="sm"><b>Total limit for all ad groups</b> <span class="mut">· Optional</span><br>No limit</p>')}</div>
+ <div class="trow" style="justify-content:space-between;max-width:520px;margin-top:20px"><b>Set up a split test ${Q}</b><span class="tog" data-a="toast" data-v="Split tests come later. First get one clean campaign live."></span></div><p class="hlp" style="max-width:520px">Also known as A/B testing, a split test helps you test variations like budget strategies, creative assets, or custom settings to improve performance and spend your budget more effectively.</p></div>`:'';
+ return `<div class="tabs0"><span class="on">Create new</span><span data-a="toast" data-v="Use existing adds to a campaign you already have. Start fresh for this mission.">Use existing</span></div>
+ <div class="card${E('obj')}"><div class="objg"><div><h2>Advertising objective</h2>${list}${EM('obj')}</div>${panel}</div></div>${details}`;
+}
+
+/* ---------- creation: ad group ---------- */
+function adgStep(){
+ const g=S.d.g,k=S.m,u=k==='sales'?'Click':'Lead';
+ const needs=k==='sales'?(g.goal==='conversion'||g.goal==='lpv'):(g.locs.web||g.goal==='webeng');
+ const goalOpts=k==='sales'?[['value','We’ll deliver your ads to users that are more likely to make a purchase in order to maximize your total purchase value.',1],['conversion','We’ll show your ads to the people who are most likely to carry out conversions.'],['lpv','We’ll deliver your ads to the people most likely to land on your website.'],['clicks','Show your ads to people who are most likely to click on them.']]:[['leads','Show your ads to people who are most likely to express interest or share contact information.'],['webeng','Show your ads to people who are most likely to take meaningful actions on your website (for example: view content, add to wishlist).'],['conv','Show your ads to people that are most likely to start a TikTok direct message conversation.'],['clicks','Show your ads to people who are most likely to click on them.']];
+ const goalDD=`<div class="lbl">Optimization goal ${Q}</div>${dd('goal',GOALN[g.goal],goalOpts.map(([v,d,dis])=>({v,t:GOALN[v],d,dis,sel:g.goal===v})),{tip:'goal'})}`;
+ const dataPanel=`<div style="padding:24px;text-align:center"><b style="font-size:16px">Set up your data connection</b><p class="mut sm" style="margin:8px 0 14px">A TikTok Pixel or Events API is required. Once set up, it may take up to 10 minutes to receive data from your site.</p><div class="row" style="justify-content:center"><button class="btn" data-a="toast" data-v="Still no data connection. Glitchy doesn’t use pixels.">Refresh</button><button class="btn pri" data-a="toast" data-v="Glitchy doesn’t use pixels. Change the optimization goal so you don’t need one.">Get started</button></div></div>`;
+ const dataF=needs?`<div class="lbl">Data connection ${Q}</div><p class="hlp">Select where you want to track events from your ads. Data connections can be managed in <span class="lnk">Events Manager</span>.</p>${dd('dataConn','',[],{ph:'Select data connection',panel:dataPanel})}<div class="lbl">Optimization event ${Q}</div>${dd('optEvent','',[],{ph:'Select optimization event',dis:true})}`:'';
+ const opt=k==='sales'?`<div class="lbl">Optimization location ${Q}</div><p class="hlp">Choose where you want audiences to take action or convert.</p><div class="${E('optLoc')}">${rad('d.g.optLoc','web','Website','Get people to visit your website. A data connection is required.')}${rad('d.g.optLoc','page','TikTok Instant Page','Get people to visit a custom, interactive page within TikTok.')}${EM('optLoc')}</div>${goalDD}${dataF}`
+ :`${goalDD}<div class="lbl">Optimization locations ${Q} <span class="newb">New</span></div><p class="hlp">Choose where you want audiences to take action or convert.</p><div class="${E('olocs')}" data-tip="opt-locs" style="max-width:500px">${[['web','Website','Get people to visit your website. A data connection is required.'],['form','TikTok Instant Form','Get people to fill out a custom form on TikTok.'],['dm','TikTok direct messages','Get people to direct message you on TikTok.']].map(([v,t,d])=>`<div class="rrw" data-a="oloc" data-v="${v}"><span class="cb ${g.locs[v]?'on':''}"></span><div><b>${t}</b> ${Q}<p class="hlp">${d}</p></div></div>`).join('')}${EM('olocs')}</div>${dataF}`;
+ const bid=`<div class="lbl">Bid strategy ${Q}</div>${dd('bid',g.bid==='max'?'Maximum results':'Target cost per result',[{v:'target',t:'Target cost per result',d:'We’ll keep your cost per result near this amount throughout your campaign.',sel:g.bid==='target'},{v:'max',t:'Maximum results',d:'We’ll aim for the most results possible within your budget, but cost per result may be higher.',sel:g.bid==='max'}],{tip:'bid'})}
+ ${g.bid==='target'?`<div class="lbl">Target cost per result ${Q} <span class="badge">${ic('shield',12)} Bid protection</span></div><div class="${E('target')}" style="max-width:500px"><div class="sfx"><input class="inp" style="border-left:1px solid #d6d6d8;border-radius:4px" data-b="d.g.target" value="${esc(g.target)}" placeholder="Enter amount" inputmode="decimal" aria-label="Target cost per result"><span>USD/${u}</span></div>${EM('target')}</div><div class="tipbox">${ic('bulb',16)}<span>Try setting a target close to your recent average cost per result (this can be found in your campaign list). A target that’s too low may limit ad delivery.</span></div>`:''}
+ <div class="trow" style="justify-content:space-between;max-width:500px;margin-top:18px"><b>Use value rules ${Q} <span class="newb">New</span></b><span class="tog" data-a="toast" data-v="Value rules need conversion data. Skip for a first test."></span></div><p class="hlp" style="max-width:500px">Create rules that define how much more certain audiences, conversion locations, and operating systems matter to your business. Our system will then optimize outcomes based on these rules.</p>
+ <span class="lnk" data-a="sec" data-v="optAdv">Advanced settings ${ic(S.ui.optAdv?'up':'down',14)}</span>${S.ui.optAdv?`<div class="kv" style="margin-top:10px"><b>Billing event:</b> CPM</div><div class="kv"><b>Delivery type:</b> Standard</div>`:''}`;
+ const budget=`<div class="lbl">Budget ${Q}</div><div class="${E('budget')}" data-tip="budget" style="max-width:500px"><div class="brow">${dd('btype',g.btype,['Daily','Lifetime'].map(x=>({v:x,t:x,sel:g.btype===x})))}<div class="sfx"><input class="inp" data-b="d.g.budget" value="${esc(g.budget)}" inputmode="decimal" aria-label="Budget"><span>USD</span></div></div>${EM('budget')}</div>
+ <div class="trow" style="justify-content:space-between;max-width:500px;margin-top:18px"><b>Goal-based budget increase ${Q}</b>${ic('edit',16)}</div><p class="hlp" style="max-width:500px">Allow your budget to automatically increase when your ads are performing well, ensuring high-performing campaigns keep driving results.</p>
+ <div class="gbi"><b>Enabled</b><div style="background:#fff;border-radius:4px;padding:10px;margin-top:8px">Your budget will increase automatically only when both conditions are met:<ul><li>Budget utilization reaches 90% or more</li><li>Bid goal (target cost per result) is achieved</li></ul><span class="mut">Increase amount: <b>10.00 USD</b> · Max number of increases: <b>10</b></span></div></div>
+ <div class="lbl">Schedule ${Q}</div>${rad('d.g.sched','cont','Run ad group continuously','',`<div style="margin-top:8px;max-width:470px"><div class="dd" style="cursor:default">${esc(stampDash().slice(0,16))} ${ic('cal',16)}</div><div style="margin-top:8px">${dd('tz',g.tz,['(UTC-05:00) Eastern Standard Time (United States)','(UTC+00:00) Lisbon','(UTC+08:00) Manila'].map(x=>({v:x,t:x,sel:g.tz===x})))}</div></div>`)}${rad('d.g.sched','range','Set start and end time','',`<div class="row" style="margin-top:8px"><div class="dd" style="width:200px;cursor:default">Start ${ic('cal',16)}</div><div class="dd" style="width:200px;cursor:default">End ${ic('cal',16)}</div></div>`)}
+ <span class="lnk" data-a="sec" data-v="more">More options ${ic(S.ui.more?'up':'down',14)}</span>${S.ui.more?`<div class="kv" style="margin-top:10px"><b>Dayparting:</b> All day</div><div class="kv"><b>Pacing:</b> Standard</div>`:''}`;
+ const sumLoc=g.locations.join(', ')||'None';
+ const aud=g.targeting==='auto'?`<h2>Audience targeting ${Q}</h2><p class="mut" style="max-width:560px">Account-level targeting is applied to this ad group by default. To modify, visit the <span class="lnk">Account audience controls page</span>. Automatic targeting is also enabled to reach people most likely to engage with your ads. For more control, switch to manual targeting.</p>
+ <div class="sect"><div class="sh">${ic('right',16)}<b>Audience controls</b>${Q}<span class="sp"></span>${ic('edit',16)}</div><div class="sbody"><p class="hlp">Limit who sees your ads for this ad group. Previous account-level settings have been applied.</p><div class="kv"><b>Locations:</b> ${esc(sumLoc)}</div><div class="kv"><b>Minimum age:</b> No limit</div></div></div>
+ <div class="sect"><div class="sh">${ic('right',16)}<b>Automatic targeting guidance</b> <span class="mut">· Optional</span><span class="sp"></span>${ic('edit',16)}</div><div class="sbody"><p class="hlp">Use additional audience settings to guide automatic targeting. Ad delivery to those audiences isn’t guaranteed.</p><div class="kv"><b>Ages:</b> No limit</div></div></div>
+ <p style="margin:16px 0 0"><span class="lnk" data-a="manual" data-tip="manual">Switch to manual targeting ${Q}</span></p>`
+ :`<h2>Targeting</h2><p class="mut" style="max-width:560px">For manual targeting, use the settings below to control who sees your ads. No automatic targeting will be used unless smart audience or smart interests and behaviors are selected below.</p>
+ <div class="tipbox">${ic('bulb',16)}<div><b>Switch to automatic targeting to find your ideal audience</b><p>Smart+ uses real-time data to find the audiences most likely to engage with your ads. To compare approaches, run a split test between manual and automatic targeting.</p><span class="lnk" data-a="auto">Switch now</span></div></div>
+ ${sect('demo','Demographics',`<div class="kv"><b>Locations:</b> ${esc(sumLoc)}</div><div class="kv"><b>Ages:</b> ${g.ages.includes('all')?'No limit':g.ages.join(', ')}</div><div class="kv"><b>Genders:</b> ${g.gender==='all'?'All':g.gender==='female'?'Female':'Male'}</div><div class="kv"><b>Languages:</b> ${esc(g.lang)}</div>`,
+ `<div class="lbl">Locations ${Q}</div><p class="hlp">Choose where to reach people, including countries, regions, cities, or postal/ZIP codes.</p>${ms('loc',g.locations,COUNTRIES.map(c=>c[0]),{tip:'locations',ph:'Search or select locations'})}<button class="btn sm" style="margin-top:8px" data-a="toast" data-v="Bulk upload is for long ZIP code lists. Not needed here.">Bulk upload</button>
+ <div class="lbl">Ages</div><div class="seg" data-tip="ages"><span class="${g.ages.includes('all')?'on':''}" data-a="age" data-v="all">No limit ${g.ages.includes('all')?ic('check',14):''}</span>${AGES.map(([a])=>`<span class="${g.ages.includes(a)?'on':''}" data-a="age" data-v="${a}">${a}</span>`).join('')}</div><p class="hlp" style="max-width:500px">Audiences under 18 in certain countries will be excluded from targeted advertising.</p>
+ <div class="lbl">Genders</div><div class="seg">${[['all','All'],['male','Male'],['female','Female']].map(([v,t])=>`<span class="${g.gender===v?'on':''}" data-a="gender" data-v="${v}">${t}</span>`).join('')}</div>
+ <div class="lbl">Languages ${Q}</div>${dd('lang',g.lang,LANGS.map(x=>({v:x,t:x,sel:g.lang===x})))}`,'demo')}
+ ${sect('custom','Custom audiences','<div class="kv"><b>Include audiences:</b> No limit</div><div class="kv"><b>Exclude audiences:</b> No limit</div>',`<div class="lbl">Include</div>${dd('incl','',[],{ph:'Select custom audiences',dis:true})}<div class="lbl">Exclude</div>${dd('excl','',[],{ph:'Select custom audiences',dis:true})}<p class="hlp">You don’t have any custom audiences yet.</p>`)}
+ ${sect('adv','Advanced targeting',`<div class="kv"><b>Interests & behaviors:</b> ${g.interests.length?esc(g.interests.join(', ')):'All'}</div><div class="kv"><b>Spending power:</b> ${g.spending==='high'?'High spending power':'All'}</div><div class="kv"><b>Household income:</b> ${esc(g.income)}</div>`,
+ `<div class="lbl">Interests & behaviors</div><p class="hlp">Reach users based on their long-term interests and TikTok interactions. <span class="lnk">Learn more</span></p>${ms('int',g.interests,INTERESTS,{ph:'Search or select interests & behaviors'})}
+ <div class="gbi" style="margin-top:10px">${ic('bulb',14)} Recommended categories based on your industry:<div style="margin-top:6px">${M[k].offer.ints.filter(x=>!g.interests.includes(x)).map(x=>`<span class="chip add" data-a="msel" data-v="int|${esc(x)}">${ic('plus',12)} ${esc(x)}</span>`).join('')||'<span class="mut sm">All added</span>'}</div></div>
+ <div class="lbl">Spending power ${Q}</div><div class="seg"><span class="${g.spending==='all'?'on':''}" data-a="spend" data-v="all">All</span><span class="${g.spending==='high'?'on':''}" data-a="spend" data-v="high">High spending power</span></div>
+ <div class="lbl">Household income ${Q}</div>${dd('income',g.income,['All','Top 10%','Top 10-25%','Top 25-50%'].map(x=>({v:x,t:x,sel:g.income===x})))}`)}
+ ${sect('devices','Devices','<p class="mut">No limit</p>','<div class="kv"><b>Operating systems:</b> All</div><div class="kv"><b>Device price:</b> All</div><div class="kv"><b>Connection type:</b> All</div>')}
+ <div style="text-align:right;margin-top:14px"><button class="btn" data-a="toast" data-v="Saved audiences help once you find a winner.">Save new audience</button></div><div class="hr"></div><span class="lnk" data-a="auto">Switch to automatic targeting ${Q}</span>`;
+ const it=g.inter;
+ const place=`<h2>Placements</h2><p class="mut">Your ads will appear on the placements you choose.</p><div class="lbl">Eligible placements</div><p class="hlp">TikTok (including search results${k==='sales'?', Lemon8,':''} and PineDrama), TikTok Ad Network</p>
+ <span class="lnk" data-a="sec" data-v="place">${S.ui.place?'Hide':'Advanced settings'} ${ic(S.ui.place?'up':'down',14)}</span>${S.ui.place?`<div class="lbl">Audience interactions</div><p class="hlp">Select the types of interactions you want to allow on your ads.</p><div class="pls">${[['organic','Allow organic comments'],['comments','Allow comments'],['downloads','Allow video downloads'],['sharing','Allow video sharing'],['block','Use TikTok Ad Network block list']].map(([v,t])=>`<div class="ckr" data-a="tog" data-v="d.g.inter.${v}"><span>${t} ${Q}</span><span class="cb ${it[v]?'on':''}"></span></div>`).join('')}</div>`:''}`;
+ return `<h1 class="fh1">Ad group</h1>
+ <div class="card"><h2>Ad group name ${Q}</h2><p class="mut" style="max-width:520px">This name isn’t publicly visible, so include any details to help you easily identify it from other ad groups in your campaign.</p><div class="lbl">Ad group name</div><div class="row${E('agName')}"><input class="inp" style="max-width:366px" data-b="d.g.name" value="${esc(g.name)}" aria-label="Ad group name"><button class="btn" data-a="toast" data-v="Templates save settings you reuse. Skip for now.">Templates ${ic('down',14)}</button></div>${EM('agName')}</div>
+ <div class="card"><h2>Optimization and bidding ${Q}</h2><p class="mut">Optimize your ad group for maximum performance and budget efficiency.</p>${opt}${bid}</div>
+ <div class="card"><h2>Budget and schedule</h2>${budget}</div>
+ <div class="card">${aud}</div><div class="card">${place}</div>`;
+}
+function rrAdg(){
+ const d=S.d,g=d.g,a=audience(g),sc=score(d),pct=Math.max(4,Math.min(100,(Math.log10(Math.max(a,1e5))-5)/3.4*100));
+ const lab=a<1e6?['Narrow','n']:a<1e7?['Specific','']:a<6e7?['Fairly broad','']:['Broad',''];
+ return `<div class="card"><h3>Recommendation usage ${Q}</h3>${ring(sc)}<ul class="ri2"><li>${ic('bulb',16)}<div><b>Optimization and bidding</b>${g.bid==='max'?'Applied':'Use Maximum results to exit learning faster'}</div></li><li>${ic('bulb',16)}<div><b>Budget and schedule</b>${parseFloat(g.budget)>=50?'Applied':'Increase budget to 50.00 USD'}</div></li><li>${ic('bulb',16)}<div><b>Creative assets</b>Complete section to see related recommendations</div></li></ul></div>
+ <div class="card"><h3>Available audience ${Q}</h3><div class="meter"><i style="width:${pct}%;${lab[1]?'background:#f0a020':''}"></i></div><span class="al ${lab[1]}">${lab[0]}</span><b class="sm">${fint(a*.9)}-${fint(a*1.1)}</b><p class="fine">Due to data security requirements, your estimated available audience doesn’t include anyone under 18 years of age.</p></div>`;
+}
+const ring=sc=>`<div class="ring"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="none" stroke="#eee" stroke-width="6"/><circle cx="26" cy="26" r="21" fill="none" stroke="${sc>=80?'#12a46b':'#f0a020'}" stroke-width="6" stroke-dasharray="${(sc/100*131.9).toFixed(1)} 200" transform="rotate(-90 26 26)" stroke-linecap="round"/><text x="26" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#161823">${sc}</text></svg><span class="sm">${sc>=80?'Ad group is well optimized.':'Ad group is partially optimized. For best results, apply all recommendations.'}</span></div>`;
+
+/* ---------- creation: ad ---------- */
+function phoneAd(){
+ const a=S.d.a,m=M[S.m],c=m.cr.find(x=>x.id===a.creatives[0]),cta=a.ctas[0]||'Learn more',name=S.m==='lead'&&a.identity?a.identity:'Your identity';
+ return phoneShell(`${c?`<div class="pcap">${esc(c.t)}</div>`:`<div class="pph">${ic('play',40)}</div>`}<div class="pside"><span class="pav"></span><span>${ic('heart',22)}991K</span><span>${ic('cmt',20)}3456</span><span>${ic('mark',20)}810</span><span>${ic('share',20)}1256</span></div><div class="pbot"><b>${esc(name)}</b><p>${c?esc(c.t):'Your text will be shown here'}</p><span class="padt">Ad</span><div class="pcta">${esc(cta)}</div></div>`,c?`background:linear-gradient(160deg,${c.g[0]},${c.g[1]})`:'');
+}
+function adStep(){
+ const a=S.d.a,g=S.d.g,k=S.m,m=M[k];
+ const crs=a.creatives.map(id=>m.cr.find(c=>c.id===id)).filter(Boolean);
+ const ctaSummary=a.ctas.length?`${esc(a.ctas.slice(0,2).join(', '))}${a.ctas.length>2?`, + ${a.ctas.length-2} more`:''}`:'<span class="mut">None selected</span>';
+ const ident=k==='lead'?`<div class="card"><h2>Identity</h2><p class="mut">TikTok account</p><div class="lbl">TikTok account ${Q}</div><p class="hlp">Select the account where you want to receive direct messages.</p>${dd('ident',a.identity,[{v:'@brightroof_demo',t:'@brightroof_demo',d:'Linked business account',sel:a.identity==='@brightroof_demo'},{v:'link',t:'+ Link a TikTok account',d:'Not available in the simulator',dis:1}],{tip:'identity',ph:'Select TikTok account'})}</div>`:'';
+ const destSales=`<div class="card"><h2>Destination ${Q}</h2><p class="mut">Based on your selected optimization location, choose where to send audiences after they tap or click on your ad.</p><div class="lbl">Destination</div><div class="row">Website ${ic('edit',14)}</div>
+ <div class="lbl">Website URL</div><p class="hlp">You agree that TikTok can regularly access, use, and modify all information at the URL (images, videos, etc.) and related pages to help you develop and improve your ads, optimize campaigns, and provide recommendations.</p>
+ <div class="${E('url')}" data-tip="url"><input class="inp" data-b="d.a.url" value="${esc(a.url)}" placeholder="Enter URL" aria-label="Website URL" spellcheck="false">${EM('url')}</div>
+ <button class="btn" style="margin-top:10px" data-a="params" data-tip="params">${ic('edit',16)} Build URL parameters</button>
+ <div class="lbl">Added URL parameters</div>${a.params.length||Object.values(a.utm).some(v=>v.trim())?`<div class="row">${[...Object.entries(a.utm).filter(([k2,v])=>v.trim()).map(([k2,v])=>k2+'='+v),...a.params.map(p=>p.k+'='+p.v)].map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:'<p class="mut">None</p>'}</div>`;
+ const destLead=`<div class="card"><h2>Destination ${Q}</h2><p class="mut">Based on your selected optimization locations, choose where to send people when they tap or click on your ad.</p>
+ ${g.locs.form?`<div class="lbl">Instant Form</div><p class="hlp">Create a new form or choose an existing one.</p><div class="${E('form')}" data-tip="form">${a.form?`<div class="fcard"><span class="ficon">${ic('form',18)}</span><div style="flex:1"><b>${esc(a.form.name)}</b><div class="mut sm">${a.form.type==='intent'?'Higher intent':'More volume'} · ${Object.entries(a.form.q).filter(([,v])=>v).length} questions</div></div><button class="btn sm" data-a="formNew">Edit</button></div>`:`<div class="row"><button class="btn" data-a="formNew">${ic('plus',16)} Create new</button><button class="btn" data-a="formPick">${ic('plus',16)} Choose existing</button></div>`}${EM('form')}</div>`:''}
+ ${g.locs.dm?`<div class="lbl">Message template</div><p class="hlp">Include a welcome message to be shown in direct messages.</p><div class="${E('tpl')}">${a.tpl?`<div class="fcard"><span class="ficon">${ic('cmt',18)}</span><div style="flex:1"><b>${esc(a.tpl.name)}</b><div class="mut sm">Generated with AI · Reviewed</div></div></div>`:`<div class="row"><button class="btn" data-a="tplNew">${ic('plus',16)} Create new</button><button class="btn" data-a="toast" data-v="No templates yet. Create one first.">${ic('plus',16)} Choose existing</button></div>`}${EM('tpl')}</div>`:''}
+ ${g.locs.web?`<div class="lbl">Website URL</div><input class="inp" placeholder="Enter URL" aria-label="Website URL">`:''}</div>`;
+ const cre=`<div class="card"><h2>Creative assets ${Q}</h2><p class="mut">Creative assets will be combined with your text and add-ons to create high-performing, tailored ad variations.</p>
+ ${crs.length?`<div class="thl">${crs.map(c=>`<div class="th" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})"><b data-a="crRm" data-v="${c.id}" aria-label="Remove">${ic('x',12)}</b>${esc(c.t)}</div>`).join('')}</div>`:''}
+ <div class="${E('creatives')}" style="margin-top:12px"><div class="row"><button class="btn" data-a="crOpen" data-tip="creative">${ic('plus',16)} Add</button><button class="btn" data-a="toast" data-v="The video editor isn’t in the simulator. Pick from the creatives Glitchy prepared.">${ic('plus',16)} Create new videos</button></div>${EM('creatives')}</div>
+ <div class="trow" style="justify-content:space-between;max-width:500px;margin-top:16px"><span>Auto-generate image ads from your carousel ${Q}</span><span class="tog ${a.autoImg?'on':''}" data-a="tog" data-v="d.a.autoImg"></span></div></div>`;
+ const txt=`<div class="card"><h2>Text and add-ons</h2>${k==='lead'?`<p class="mut">Add text and other add-ons to help audiences take action on your ad.</p><div class="lbl">Identity</div><p class="mut">${esc(a.identity||'Not selected')}</p>`:''}
+ <div data-tip="cta" style="max-width:500px"><div class="lbl">Call to action text ${Q}</div>${S.ui.cta?ms('cta',a.ctas,ctaList(),{selAll:true,cap:3,ph:'Select calls to action'}):`<div class="${E('cta')}"><div class="row">${ctaSummary} <span class="lnk" data-a="sec" data-v="cta" aria-label="Edit calls to action">${ic('edit',16)}</span></div>${EM('cta')}</div>`}</div>
+ <div class="lbl">Featured product <span class="mut" style="font-weight:400">· Optional</span> ${Q}</div><p class="hlp">This product will be featured in different ad variations. <span class="lnk">See example</span></p>
+ <div class="fpbox"><div class="lbl">Product image</div><div class="addimg">${ic('plus',20)}</div><div class="lbl">Product details ${Q}</div><p class="hlp">Add up to 15 to highlight what you’re promoting. Press enter to add each entry.</p><input class="inp" placeholder="Enter or select text" data-b="d.a.product" value="${esc(a.product)}" aria-label="Product details"></div>
+ <div class="lbl">Promo codes and offers <span class="mut" style="font-weight:400">· Optional</span> ${Q}</div><p class="hlp">Boost sales potential by adding a promo code or offer to your ad.</p><button class="btn" disabled>${ic('plus',16)} Add</button><p class="hlp" style="margin-top:8px">Eligible codes from other campaigns will not be used.</p>
+ <span class="lnk" data-a="sec" data-v="txtAdv">Advanced settings ${ic(S.ui.txtAdv?'up':'down',14)}</span>${S.ui.txtAdv?`<div class="lbl">Disclaimer <span class="mut" style="font-weight:400">· Optional</span></div><p class="hlp">Add a disclaimer to ensure your ad remains compliant with local and regional policies.</p><button class="btn" data-a="toast" data-v="Not needed for this offer.">${ic('plus',16)} Add</button><div class="lbl">Interactive add-ons <span class="mut" style="font-weight:400">· Optional</span></div><p class="hlp">Add a variety of interactive elements to your ad.</p><div class="row"><button class="btn" data-a="toast" data-v="Interactive add-ons are for later tests.">${ic('plus',16)} Create new</button><button class="btn" data-a="toast" data-v="No add-ons yet.">${ic('plus',16)} Choose existing</button></div>`:''}</div>`;
+ const prev=`<div class="card"><h2>Preview</h2>${phoneAd()}<div class="prow"><span>Placement</span><b>In feed</b>${ic('down',14)}</div><div class="prow"><span class="cb on"></span>Display content safe zone</div><p class="hlp">Since ad variations are automatically generated, your generated ad content may be slightly different than the preview.</p></div>`;
+ const track=`<div class="card"><h2>Tracking ${Q} <span class="mut" style="font-weight:400;font-size:16px">· Optional</span></h2><p class="mut">Connect your external website, app, and more to TikTok to track any sales or conversions from your ad.</p>
+ ${sect('trk1','TikTok events tracking','',`<p class="mut">Website events: <b>Off</b>. Glitchy records conversions on its side through your tracking link, so leave this off.</p>`)}${sect('trk2','Third-party integrations','','<p class="mut">No third-party trackers connected.</p>')}</div>`;
+ return `<h1 class="fh1">Ad</h1><div class="card"><h2>Ad name</h2><div class="${E('adName')}"><input class="inp" data-b="d.a.name" value="${esc(a.name)}" aria-label="Ad name">${EM('adName')}</div></div>
+ ${k==='sales'?`<div class="card"><h2>Ad setup</h2><p class="mut">Manually create ads without using a catalog.</p><div class="tipbox">${ic('bulb',16)}<div><b>Use catalog ads to drive sales</b><p>TikTok’s sales campaigns perform best when using catalog ads.</p></div></div><span class="lnk" data-a="toast" data-v="Catalog ads need a product catalog. Affiliates run one offer, so skip this.">Create catalog ads ${Q}</span></div>`:''}
+ <div class="adg"><div>${ident}${k==='sales'?destSales:destLead}${cre}${txt}</div><div class="adr">${prev}</div></div>${track}
+ <div class="card legal">By clicking Publish, you agree to TikTok’s Online Data Terms${k==='lead'?', Lead generation terms,':''} and Advertising Credit Terms and Conditions.</div>`;
+}
+function rrAd(){const d=S.d,sc=score(d);return `<div class="card"><h3>Recommendation usage ${Q}</h3>${ring(sc)}<ul class="ri2"><li>${ic('bulb',16)}<div><b>Creative assets</b>${d.a.creatives.length>=6?'Applied':'Add 6 creatives. Using 6 image and video creatives may lower cost per result.'}</div></li></ul></div>`}
+
+function createHTML(){
+ const d=S.d,st=d.step,n=Object.keys(S.err).length;
+ const terr=s=>S.errSteps[s]?`<span class="terr">${ic('warn',14)}</span>`:'';
+ const tree=`<aside class="tree"><div class="ton"><span class="tog ${d.c.on?'on':''}" data-a="tog" data-v="d.c.on"></span>Campaign turned on ${Q}</div>
+ <div class="tn ${st==='campaign'?'cur':''}" data-a="go" data-v="campaign"><span class="tnm" id="tnc">${esc(d.c.name||'Campaign')}</span>${terr('campaign')}${ic('plus',16)}</div>
+ ${d.reached.adgroup?`<div class="tn sub ${st==='adgroup'?'cur':''}" data-a="go" data-v="adgroup">${ic('down',12)}<span class="tnm" id="tng">${esc(d.g.name)}</span>${terr('adgroup')}</div>`:''}
+ ${d.reached.ad?`<div class="tn sub2 ${st==='ad'?'cur':''}" data-a="go" data-v="ad"><span class="thumb"></span><span class="tnm" id="tna">${esc(d.a.name)}</span>${terr('ad')}</div>`:''}</aside>`;
+ const bar=`<div class="bar"><div class="exitw"><button class="btn" data-a="exit">Exit</button><button class="btn sq" data-a="dd" data-v="exitm" aria-label="Exit options">${ic(S.open==='exitm'?'up':'down',16)}</button>${S.open==='exitm'?`<div class="menu up"><div class="mi" data-a="delDraft">Delete draft and exit</div></div>`:''}</div><span class="saved">Draft saved ${Q}</span><span class="sp"></span><span class="ecount" id="ecount">${n?`${ic('warn',14)} ${n} error${n>1?'s':''}`:''}</span><button class="btn pri big" data-a="${st==='ad'?'publish':'next'}" data-tip="${st==='ad'?'publish':'continue'}">${st==='ad'?'Publish all':'Continue'}</button></div>`;
+ return `<div class="cr">${tree}<section class="flow ${st==='campaign'?'nr':''}"><div class="fcol"><div class="fbody">${st==='campaign'?campStep():st==='adgroup'?adgStep():adStep()}</div>${bar}</div>${st==='campaign'?'':`<aside class="rr">${st==='adgroup'?rrAdg():rrAd()}</aside>`}</section></div>`;
+}
+
+/* ---------- overlays ---------- */
+function briefHTML(){
+ if(S.m==='spark'){const v=M.spark.vid;return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>Get a Spark code</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ <p class="mut">Glitchy affiliates never upload creatives. Every ad runs as a Spark Ad from a real TikTok post. You start on your phone, then finish in Ads Manager on your computer.</p>
+ <div class="offer"><div>TikTok account</div><div>@${v.handle}</div><div>Video</div><div>“${esc(v.cap)}”</div><div>Ad account</div><div>GLITCHY_LAB_5871</div><div>Goal</div><div>Authorize the video as an ad, copy its code, and add it in Ads Manager’s Creative Library.</div></div>
+ <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Made-up account and video for practice.</p></div>`}
+ const m=M[S.m],o=m.offer,cp=v=>`<div class="cpy"><input class="inp" readonly value="${esc(v)}" aria-label="Copy value"><button class="btn" data-a="copy" data-v="${esc(v)}">${ic('copy',16)} Copy</button></div>`;
+ return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>${m.title}</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ <p class="mut">You’re a Glitchy affiliate running the offer below. Build the campaign in Ads Manager like you would for real. Nothing here spends money.</p>
+ <div class="offer"><div>Offer</div><div><b>${o.name}</b></div><div>Payout</div><div>$${fmt(o.payout)} per ${o.unit} (${o.model})</div><div>GEO</div><div>${o.geo} only</div><div>Audience</div><div>${o.aud}</div>${o.cap?`<div>Daily cap</div><div>${o.cap} conversions a day</div>`:''}<div>Daily budget</div><div>${o.budget?'$'+o.budget:o.budgetTxt}</div>
+ ${S.m==='sales'?`<div>Tracking link</div><div>${cp(o.link)}</div>`:`<div>Privacy policy</div><div>${cp(o.privacy)}</div>`}<div>TikTok account</div><div>@${ACCT[S.m][1]}, on your phone. You\u2019ll get the Spark code there when you add the creative.</div>}<div>Pixel</div><div>Not used. Glitchy tracks results on its side.</div></div>
+ <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to Ads Manager'}</button></div><p class="fine">Made-up offer for practice. You can reopen this brief from the coach.</p></div>`;
+}
+function paramsHTML(){
+ const o=S.ov,url=S.d.a.url.trim()||'https://';
+ const rows=[['Campaign source','utm_source','tiktok'],['Campaign ID','utm_id','__CAMPAIGN_ID__'],['Campaign name','utm_campaign','__CAMPAIGN_NAME__'],['Campaign medium','utm_medium','paid']];
+ return `<div class="dwb" data-a="close"></div><div class="dw ${S.ov._shown?'':'an'}" role="dialog" aria-label="Build URL parameters"><button class="dwx" data-a="close" aria-label="Close">${ic('x',18)}</button>
+ <div class="dwh"><h2>Build URL parameters</h2><p class="mut">URL parameters are tags added to your website URL (and applicable product URLs) to help you identify exactly where your ad traffic is coming from. <span class="lnk">Learn more</span></p></div>
+ <div class="dwbody">${cnote('<b>Mission:</b> scroll to <b>Custom parameters</b>, click Add, and add <code>aff_sub</code> = <code>__CID__</code>. TikTok swaps __CID__ for the ad’s ID, so Glitchy shows which ad made each conversion. UTMs are optional.')}
+ <div class="card in"><h3>UTM parameters</h3><p class="hlp">Use different campaign elements as URL parameters. All parameters are displayed in the standard UTM (Urchin Tracking Module) format.</p><div class="trow"><span class="tog"></span>Auto-add suggested parameters ${Q}</div>
+ <div class="pr prh"><span style="padding:0;color:inherit">Parameter name</span><span></span><span style="padding:0;color:inherit">Value</span><span style="padding:0;color:inherit">Add to</span></div>
+ ${rows.map(([l,k,s])=>`<div class="pr"><div><b>${l}</b> ${Q}<div class="mut sm">${k}</div></div><span>=</span><div><input class="inp" list="mac" data-b="ov.utm.${k}" value="${esc(o.utm[k])}" placeholder="Select or enter" aria-label="${k}">${o.utm[k].trim()?'':`<div class="wmsg">${ic('warn',13)} Missing parameter: add “${s}”. <span class="lnk" data-a="utmAdd" data-v="${k}|${s}">Add</span></div>`}</div><div class="dd" style="cursor:default">Website URL ${ic('down',14)}</div></div>`).join('')}</div>
+ <div class="card in"><h3>Third-party parameters ${Q}</h3><div class="tabs"><span class="on">Triple Whale</span><span>Northbeam</span><span>Rockerbox</span></div><div class="trow"><span class="tog"></span>Auto-add suggested parameters from Triple Whale ${Q}</div><p class="hlp" style="margin-top:10px">Not used by Glitchy affiliates.</p></div>
+ <div class="card in"><h3>Custom parameters ${Q}</h3>${o.cp.map((p,i)=>`<div class="cprow"><input class="inp" data-b="ov.cp.${i}.k" value="${esc(p.k)}" placeholder="Parameter name" aria-label="Parameter name"><span>=</span><input class="inp" list="mac" data-b="ov.cp.${i}.v" value="${esc(p.v)}" placeholder="Select or enter" aria-label="Parameter value"><button class="xb" data-a="delcp" data-v="${i}" aria-label="Remove">${ic('x',16)}</button></div>`).join('')}<button class="btn" data-a="addcp">${ic('plus',16)} Add</button></div>
+ <div class="card in"><h3>Preview</h3><div class="lbl" style="margin-top:8px">Website URL</div><div class="inp pvu" id="pvurl">${esc(fullUrl(url,o.utm,o.cp))}</div></div></div>
+ <div class="dwf"><span class="sp"></span><button class="btn" data-a="close">Cancel</button><button class="btn pri" data-a="applyParams">Apply</button></div></div>
+ <datalist id="mac">${MACROS.map(x=>`<option value="${x}">`).join('')}</datalist>`;
+}
+function crHTML(){
+ const o=S.ov,m=M[S.m],acct=ACCT[S.m][0],posts=m.cr.filter(c=>S.cl.posts.includes(c.id));
+ const grid=o.tab==='posts'?`<div class="banner" style="margin-top:0">${ic('info',16)}<span>Posts you’ve set to “Only show as ads” can be found in the Creative Library tab. <span class="lnk">Learn more</span></span></div>
+ <div class="tbar"><div class="srch">Search by post caption or post ID ${ic('search',16)}</div><span class="sp"></span><span class="lnk" data-a="toast" data-v="One TikTok account is already linked.">${ic('link',16)} Link TikTok account</span><button class="btn dark" data-a="authOpen" data-tip="cr-addpost">Add post</button></div>
+ <div class="tbar"><span class="pill">Sort by: Post date (Most to least recent) ${ic('down',14)}</span><span class="pill">TikTok account: 1 TikTok account ${ic('down',14)}</span><span class="pill">Format: All ${ic('down',14)}</span><span class="pill">${ic('plus',14)} Filter</span></div>
+ ${!posts.length?`<div class="empty"><b>No TikTok posts yet</b><span class="sm">Add a post with its Spark code. <span class="lnk" data-a="dev" data-v="phone">Get a code on your phone</span></span><button class="btn dark" data-a="authOpen">Add post</button></div>`:''}<div class="crg">${posts.map(c=>{const on=o.sel.includes(c.id);return `<div class="crt ${on?'sel':''}" data-a="crPick" data-v="${c.id}" role="button" tabindex="0" aria-pressed="${on}"><div class="crv" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})"><span class="pl">${ic('play',30)}</span><div class="cap">${esc(c.t)}</div><span class="cb ${on?'on':''}"></span><div class="meta"><span>AD</span><span>1080x1920</span><span>${c.d}</span></div></div><div class="crn"><i></i><div><b>${acct}</b><small>${esc(c.t)}</small></div></div></div>`}).join('')}</div>`
+ :`<div class="banner" style="margin-top:0">${ic('bulb',16)}<span>Did you know? Using both video and image formats helps boost the overall performance of your campaign.</span></div><div class="tbar"><div class="srch">Search by name or ID ${ic('search',16)}</div><span class="sp"></span><button class="btn dark" data-a="toast" data-v="Uploads are off in the simulator. Use the TikTok posts tab.">Upload</button></div><div class="tbar"><span class="pill">Sort by: Creation time ${ic('down',14)}</span><span class="pill">Source: All ${ic('down',14)}</span><span class="mut sm">Showing:</span><span class="pill on">Videos</span><span class="pill">Images</span><span class="pill">Carousels</span></div><div class="empty"><b>Nothing here yet</b><span class="sm">You have reached the end.</span></div>`;
+ return `<div class="dwb" data-a="close"></div><div class="dw white ${S.ov._shown?'':'an'}" role="dialog" aria-label="Add creatives"><button class="dwx" data-a="close" aria-label="Close">${ic('x',18)}</button>
+ <div class="dwh"><h2>Add creatives</h2><div class="tabs"><span class="${o.tab==='posts'?'on':''}" data-a="crTab" data-v="posts">TikTok posts</span><span class="${o.tab==='lib'?'on':''}" data-a="crTab" data-v="lib">Creative library</span></div></div>
+ <div class="dwbody">${cnote(posts.length?'<b>Mission:</b> select your post and click Save. Glitchy runs one creative per ad.':anyCopied()?'<b>Mission:</b> click <b>Add post</b> and paste the code you copied on your phone.':'<b>Mission:</b> you need a Spark code first. Switch to your phone, authorize one video and copy its code, then come back and click Add post. <span class="lnk" data-a="dev" data-v="phone">Switch to phone</span>')}${grid}</div>
+ <div class="dwf"><span class="mut sm">${o.sel.length} selected</span><span class="sp"></span><button class="btn pri" data-a="crSave">Save</button></div></div>`;
+}
+function formPhone(f){
+ const q=[['name','Full name'],['email','Email'],['phone','Phone number'],['zip','Zip code']].filter(([k])=>f.q[k]);
+ return phoneShell(`<div class="psheet"><h4>${esc(f.head||'Get your free solar quote')}</h4>${q.map(([,t])=>`<div class="pf">${t}</div>`).join('')||'<div class="pf">No questions yet</div>'}<div class="sm" style="font-size:10px;color:#777">By submitting, you agree to send your info to Brightroof, who agrees to use it according to their <span style="color:var(--acc)">${esc(f.plink||'Privacy policy')}</span>.</div><div class="psub">${f.type==='intent'?'Review':'Submit'}</div></div>`,'background:linear-gradient(160deg,#ffe9a8,#c98d00)');
+}
+function formHTML(){
+ const f=S.ov.f,fe=S.ov.fe||{},em=k=>fe[k]?`<div class="emsg">${ic('warn',14)} ${esc(fe[k])}</div>`:'';
+ return `<div class="mbg"></div><div class="mod wide" role="dialog" aria-label="Create Instant Form"><div class="mh"><h2>Create Instant Form</h2><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ ${cnote('Ask for name, email and phone. Paste the privacy policy link from your Brief: TikTok won’t save a form without one.')}
+ <div class="fg"><div><div class="lbl">Form name</div><div class="${fe.name?'has-err':''}"><input class="inp" data-b="ov.f.name" value="${esc(f.name)}" aria-label="Form name">${em('name')}</div>
+ <div class="lbl">Form type ${Q}</div>${[['volume','More volume','A quick form that’s easy to submit. You’ll get more leads.'],['intent','Higher intent','Adds a review step so people confirm their info. Fewer leads, better quality.']].map(([v,t,d])=>`<div class="dc ${f.type===v?'sel':''}" data-a="ftype" data-v="${v}" style="max-width:500px"><div class="dct"><span class="rad ${f.type===v?'on':''}"></span>${t}</div><p>${d}</p></div>`).join('')}
+ <div class="lbl">Intro headline</div><input class="inp" data-b="ov.f.head" value="${esc(f.head)}" placeholder="Get your free solar quote" aria-label="Intro headline">
+ <div class="lbl">Questions</div><div class="${fe.q?'has-err':''}">${[['name','Full name'],['email','Email'],['phone','Phone number'],['zip','Zip code']].map(([v,t])=>`<div class="ckr" data-a="fq" data-v="${v}"><span class="cb ${f.q[v]?'on':''}"></span>${t}</div>`).join('')}${em('q')}</div><p class="hlp">TikTok pre-fills answers from the person’s profile when it can.</p>
+ <div class="lbl">Privacy policy</div><p class="hlp">Required. Link to the advertiser’s privacy policy.</p><div class="${fe.privacy?'has-err':''}"><input class="inp" data-b="ov.f.privacy" value="${esc(f.privacy)}" placeholder="https://" spellcheck="false" aria-label="Privacy policy URL">${em('privacy')}</div>
+ <div class="lbl">Completion message</div><input class="inp" data-b="ov.f.done" value="${esc(f.done)}" aria-label="Completion message"></div>
+ <div><div class="mut sm">Preview</div><div id="fpv">${formPhone(f)}</div></div></div>
+ <div class="mf"><span class="sp"></span><button class="btn" data-a="close">Cancel</button><button class="btn pri" data-a="formSave">Save</button></div></div>`;
+}
+const pubHTML=()=>`<div class="mbg"></div><div class="mod" style="text-align:center"><div class="spin"></div><h2 style="margin:8px 0 4px">Publishing…</h2><p class="mut">Submitting your campaign, ad group and ads.</p></div>`;
+const reviewHTML=()=>`<div class="mbg"></div><div class="mod" style="text-align:center"><div style="color:var(--acc);display:grid;place-items:center;margin:6px 0">${ic('shield',44)}</div><h2 style="margin:6px 0">Your ads are in review</h2><p class="mut">TikTok checks every new ad before it runs. That usually takes up to 24 hours. In the simulator you can skip ahead.</p><div class="mf" style="justify-content:center"><button class="btn pri big" data-a="goCamps">Go to Campaigns</button></div></div>`;
+function debHTML(){
+ const L=S.launch,m=M[L.m],o=m.offer,r=L.days[L.days.length-1],t=tot(L),sales=L.m==='sales';
+ const prof=r.rev-r.spend,roi=r.spend?prof/r.spend*100:0,tp=t.rev-t.spend;
+ const ord={bad:0,warn:1,ok:2},notes=[...r.notes].sort((a,b)=>ord[a.t]-ord[b.t]);
+ return `<div class="mbg" data-a="close"></div><div class="mod wide" role="dialog" aria-label="Debrief"><div class="mh"><div><div class="csec">Day ${L.day} debrief</div><h2>${!r.spend?'Your ad didn\u2019t run today':prof>=0?'You made money today':'You lost money today'}</h2><p class="mut sm">${o.name} · $${fmt(o.payout)} per ${o.unit}</p></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ <div class="kp"><div class="kpc"><div class="kl">Spent on TikTok</div><div class="kv2">$${fmt(r.spend)}</div></div><div class="kpc"><div class="kl">${sales?'Conversions credited to you':'Leads approved'}</div><div class="kv2">${fint(r.conv)}</div>${sales?'':`<div class="ks">${fint(r.res)} submitted</div>`}</div><div class="kpc"><div class="kl">Payout earned</div><div class="kv2">$${fmt(r.rev)}</div></div><div class="kpc ${!r.spend?'':prof>=0?'pos':'neg'}"><div class="kl">Profit</div><div class="kv2">${prof<0?'−':''}$${fmt(Math.abs(prof))}</div><div class="ks">ROI ${roi>=0?'':'−'}${fmt(Math.abs(roi),0)}%</div></div></div>
+ <div class="ttk"><span>TikTok side:</span><span>Impressions <b>${fint(r.imp)}</b></span><span>Clicks <b>${fint(r.clicks)}</b></span><span>CTR <b>${fmt(r.imp?r.clicks/r.imp*100:0)}%</b></span><span>CPC <b>$${fmt(r.clicks?r.spend/r.clicks:0)}</b></span><span>CPM <b>$${fmt(r.imp?r.spend/r.imp*1000:0)}</b></span></div>
+ ${L.day>1?`<p class="sm mut">After ${L.day} days: spent $${fmt(t.spend)}, earned $${fmt(t.rev)}, profit ${tp<0?'−':''}$${fmt(Math.abs(tp))}.</p>`:''}
+ <h3 style="margin:18px 0 0">What happened</h3><ul class="notes">${notes.map(n=>`<li class="${n.t}">${ic(n.t==='ok'?'check':'warn',18)}<div><b>${esc(n.h)}</b><p>${esc(n.p)}</p></div></li>`).join('')}</ul>
+ <div class="mf"><button class="btn" data-a="home">Missions</button><button class="btn" data-a="retry">Retry mission</button><span class="sp"></span><button class="btn" data-a="close">Close</button><button class="btn pri" data-a="ffd">${ic('ff',16)} Next day</button></div>
+ <p class="fine">Simulated numbers from typical ranges, with some randomness. Real results depend on the offer, creative and market.</p></div>`;
+}
+/* ---------- phone (TikTok app) ---------- */
+const SB=`<div class="msb"><span>9:41</span><span class="mdi"></span><svg width="56" height="12" viewBox="0 0 56 12" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g><path d="M23 5a9 9 0 0 1 12 0M25.5 7.5a5 5 0 0 1 7 0" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="29" cy="10" r="1.3" fill="currentColor"/><rect x="39" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><rect x="40.5" y="3" width="10" height="6" rx="1.2" fill="currentColor"/></svg></div>`;
+const PERIODS=[['7','7 days'],['30','30 days'],['60','60 days'],['180','180 days'],['365','365 days'],['custom','Custom period']];
+function mnav(lt,on){return `<div class="mnav ${lt?'lt':''}"><span class="${on==='home'?'on':''}" data-a="ph" data-v="navx">${ic('home',22)}Home</span><span data-a="ph" data-v="navx">${ic('users',22)}Friends</span><span data-a="ph" data-v="navx"><i class="mplus">+</i></span><span data-a="ph" data-v="navx">${ic('inbox',22)}Inbox</span><span class="${on==='me'?'on':''}" data-a="ph" data-v="profile" data-tip="ph-profile">${ic('user',22)}Profile</span></div>`}
+function phoneHTML(){
+ const p=S.ph,ac=phAcct(),v=curV(),q=VS(v.id),an=p.sheet&&p.sheet!==p._ls?'an':'';p._ls=p.sheet;let scr='';
+ if(p.scr==='feed')scr=`<div class="mscr dk">${SB}<div class="mvid" style="background:linear-gradient(170deg,#4a5a70,#141a22)"><div class="mtabs"><span>Community</span><span>Nearby</span><span>Following</span><b>For You</b>${ic('search',18)}</div><div class="mbig" style="font-size:20px;font-weight:600">new dance trend ✨</div>
+  <div class="mrail"><span><i class="mav" style="background:#c2406a">M</i></span><span>${ic('heart',30)}239.2K</span><span>${ic('cmt',28)}2,359</span><span>${ic('mark',26)}18.6K</span><span>${ic('share',28)}5,335</span></div>
+  <div class="mcap" style="bottom:14px"><b>Maya Moves</b><p>#trend #fyp #dance</p><p style="opacity:.8">${ic('music',12).replace('class="i"','class="i" style="display:inline"')} original sound</p></div></div>${mnav(false,'home')}</div>`;
+ else if(p.scr==='profile')scr=`<div class="mscr">${SB}<div class="mpt">${ic('edit',20)}<span class="sp"></span><span class="mpill" style="border-radius:12px">99</span>${ic('users',22)}${ic('menu',22)}</div>
+  <div class="mpn"><div><h4>${ac[0]} ${ic('down',14).replace('class="i"','class="i" style="display:inline"')}</h4><small>@${ac[1]}</small></div><span class="mpav">G</span></div>
+  <div class="mstats"><div><b>212</b><span>Following</span></div><div><b>1,206</b><span>Followers</span></div><div><b>${vids().length>1?'4,812':'13'}</b><span>Likes</span></div></div>
+  <span class="mbio">+ Add bio</span><div class="mptabs"><span>${ic('grid',18)}</span><span>${ic('lock',18)}</span><span>${ic('repost',18)}</span><span>${ic('mark',18).replace('fill="currentColor"','fill="none" stroke="currentColor"')}</span><span>${ic('heart',18).replace('fill="currentColor" stroke="none"','fill="none"')}</span></div>
+  <div class="mgrid">${vids().map(x=>`<div class="mth" data-a="ph" data-v="thumb:${x.id}" data-tip="ph-thumb" style="background:linear-gradient(170deg,${x.g[0]},${x.g[1]})"><em>${esc(x.t)}</em><span>${ic('play',10)} ${x.views}</span></div>`).join('')}</div>${mnav(true,'me')}</div>`;
+ else if(p.scr==='video'){
+  const share=p.sheet==='share'?`<div class="mshade" data-a="ph" data-v="close"></div><div class="msh ${an}"><div class="mshh">${ic('search',20)}<b>Send to</b><span data-a="ph" data-v="close">${ic('x',20)}</span></div>
+  <div class="mrow">${[['Maya','#c2406a'],['Jordan','#3d6fd8'],['Sam R.','#2f8a64'],['Leo','#b88300'],['Priya','#7a55c7'],['Tom','#55606e']].map(([n,c])=>`<span data-a="ph" data-v="navx"><i style="background:${c}">${n[0]}</i>${n}</span>`).join('')}</div>
+  <div class="mrow">${[['Copy link','link','#3d7bfa'],['SMS','inbox','#2bbf5d'],['Messages','cmt','#25a95a'],['Email','inbox','#5a6b80'],['Status','refresh','#2bb673'],['More','more','#8a8b91']].map(([n,i,c])=>`<span data-a="ph" data-v="navx"><i style="background:${c}">${ic(i,22)}</i>${n}</span>`).join('')}</div>
+  <div class="mrow hs" data-tip="ph-actions">${[['Analytics','report'],['Download','dl'],['Increase views','ff'],['Cast','bill'],['Pin','pin'],['Create group','users'],['Captions','cols'],['Duet','cols'],['Stitch','link'],['Create sticker','bulb'],['Playback speed','refresh'],['Edit post','edit'],['Privacy settings','lock'],['Live Photo','target'],['Share as GIF','ad'],['Ad settings','adset'],['Delete','trash'],['Manage keywords','search'],['Add to Story','plus']].map(([n,i])=>`<span ${n==='Ad settings'?'data-a="ph" data-v="adset" data-tip="ph-adset"':'data-a="ph" data-v="navx"'}><i>${ic(i,22)}</i>${n}</span>`).join('')}</div></div>`:'';
+  scr=`<div class="mscr dk">${SB}<div class="mvid" style="background:linear-gradient(170deg,${v.g[0]},${v.g[1]})"><div class="msrch"><span class="mbk" data-a="ph" data-v="back" aria-label="Back">${ic('left',22)}</span><div>${ic('search',16)} Find related content<b>Search</b></div></div><div class="mbig">${esc(v.t)}</div>
+  <div class="mrail"><span><i class="mav" style="background:var(--acc)">G</i></span><span>${ic('heart',30)}13</span><span>${ic('cmt',28)}Add 1st</span><span>${ic('mark',26)}0</span><span class="mdots" data-a="ph" data-v="dots" data-tip="ph-dots" aria-label="More">${ic('more',30)}</span></div>
+  <div class="mcap"><span class="mtpl">${ic('play',11)} Try template on TikTok</span><br><b>${ac[0]}</b> <span style="opacity:.6">· 1w ago</span><p>${ic('music',12).replace('class="i"','class="i" style="display:inline"')} Contains: original sound</p></div>
+  <div class="mboost"><span>Ready to grow? Boost your video now. Spend $10 get 6,700 views</span>${ic('right',14)}</div><div class="mviews"><span>${ic('play',11).replace('class="i"','class="i" style="display:inline"')} ${v.views} views</span><span class="mins">More insights</span></div>${share}</div></div>`;
+ }else{
+  const perTxt=(PERIODS.find(x=>x[0]===q.per)||[0,''])[1];
+  const sheet=p.sheet==='period'?`<div class="mshade" data-a="ph" data-v="close"></div><div class="msh2 ${an}"><h5>Select available period<span data-a="ph" data-v="close">${ic('x',20)}</span></h5>${PERIODS.map(([k,t])=>`<div class="mopt" data-a="ph" data-v="per:${k}">${t}<span class="mrd ${q.tmp===k?'on':''}"></span></div>`).join('')}<p class="mnote">The video code is a unique code you can share with TikTok advertisers to allow them to use your video as an ad. It will be created after you save your ad settings in the next step.</p><button class="msave" data-a="ph" data-v="authorize" data-tip="ph-authorize">Authorize</button></div>`
+   :p.sheet==='manage'?`<div class="mshade" data-a="ph" data-v="close"></div><div class="mmg ${an}"><div class="t">Manage video code</div><div data-a="ph" data-v="copy" data-tip="ph-copy">Copy code</div><div class="r" data-a="ph" data-v="delcode">Delete code</div><div class="c" data-a="ph" data-v="close">Cancel</div></div>`:'';
+  const dlg=p.dlg==='only'?`<div class="mshade"></div><div class="mdlg"><h5>Only show as ads?</h5><p>This video will be shown as an ad only. It won’t be shared or publicly displayed on your profile.</p><div><span data-a="ph" data-v="onlyNo">Cancel</span><span data-a="ph" data-v="onlyOk">Continue</span></div></div>`:'';
+  scr=`<div class="mscr" style="background:#f1f1f2">${SB}<div class="mhd"><span class="mbk" data-a="ph" data-v="back" aria-label="Back">${ic('left',22)}</span><b>Disclosure and ads setting</b>${ic('help',20)}</div>
+  <div class="mbody"><div class="mlab">Content disclosure settings</div><div class="mcard"><div class="mrw"><b>Disclose commercial content</b><span class="mtg ${q.disc?'on':''}" data-a="ph" data-v="disc" role="switch" aria-checked="${q.disc}"></span></div><p>Let others know this post promotes a brand or business.</p></div>
+  <div class="mlab">Ad settings</div><div class="mcard"><div class="mrw"><b>Ad authorization</b><span class="mtg ${q.auth?'on':''}" data-a="ph" data-v="auth" data-tip="ph-auth" role="switch" aria-checked="${q.auth}"></span></div><p>By enabling ad authorization, you permit the authorized party to use this video as ad creative.</p><span class="ml">How ad authorization works ${ic('right',12)}</span>
+  ${q.auth?`<hr><div class="mrw"><b>Authorization lasts ${perTxt}</b><span class="mpill" data-a="ph" data-v="extend">Extend</span></div>
+  <div class="mrw" style="margin-top:16px"><b>Video code</b>${q.hasCode?`<span class="mpill" data-a="ph" data-v="manage" data-tip="ph-manage">Manage</span>`:''}</div><p>${q.hasCode?'Click Save to save your settings and create your video code.':'Generate video code and share it with the brand so they can start promoting with Spark Ads.'}</p>
+  <hr><div class="mrw"><b>Anchor authorization</b><span class="mtg ${q.anchor?'on':''}" data-a="ph" data-v="anchor" role="switch" aria-checked="${q.anchor}"></span></div><p>Allow a brand to add their website, lead generation Instant Form or app download link to this video for their campaign. Brands will not be able to add a TikTok Shop product link to this video. By turning this on, you agree to TikTok’s Advertising Content Terms of Service and <b>Music Usage Confirmation</b>.</p><span class="ml">How anchor authorization works ${ic('right',12)}</span>`:''}</div>
+  <div class="mlab">Display settings</div><div class="mcard"><div class="mrw"><b>Only show as ads</b><span class="mtg ${q.only?'on':''}" data-a="ph" data-v="only" data-tip="ph-only" role="switch" aria-checked="${q.only}"></span></div><p>This video will be shown as an ad only. It won’t be shared or publicly displayed on your profile.</p></div></div>
+  <div class="mfoot"><button class="msave" data-a="ph" data-v="save" data-tip="ph-save" ${q.dirty&&!p.saving?'':'disabled'}>${p.saving?'<span class="mspin"></span>':'Save'}</button></div>${sheet}${dlg}</div>`;
+ }
+ const t=p.toast?`<div class="mtst">${ic('check',14)} ${esc(p.toast)}</div>`:'';
+ return `<div class="mwrap"><div class="mph">${scr.replace(/<\/div>$/,t+'</div>')}</div></div>`;
+}
+/* ---------- Creative Library ---------- */
+function clHTML(){
+ const c=S.cl,v=M.spark.vid,nx=`data-a="toast" data-v="That page isn’t in the simulator yet."`;
+ const nav=`<aside class="cln"><h3>Creative Library</h3><div class="g ${c.page==='overview'?'on':''}" data-a="clp" data-v="overview">Overview</div><div class="g">Creative assets</div><div class="i" ${nx}>My creatives</div><div class="i ${c.page==='posts'?'on':''}" data-a="clp" data-v="posts" data-tip="cl-posts">TikTok posts</div><div class="i" ${nx}>Auto-generated</div><div class="g">Interactives</div><div class="i" ${nx}>Interactive add-ons</div><div class="i" ${nx}>Instant forms</div><div class="i" ${nx}>Playables</div><div class="g">Creative tools</div><div class="i" ${nx}>Content Suite</div><div class="i" ${nx}>Video editor</div></aside>`;
+ const mtabs=`<div class="tabs0 clm"><span class="${c.page==='overview'?'on':''}" data-a="clp" data-v="overview">Overview</span><span class="${c.page==='posts'?'on':''}" data-a="clp" data-v="posts" data-tip="cl-posts">TikTok posts</span></div>`;
+ let body;
+ if(c.page==='overview'){
+  const gs=[['dl','Upload videos or images','Add at least one creative asset to build your first ad campaign.','Upload','Glitchy affiliates don’t upload creatives. Every ad runs from a TikTok post with a Spark code.'],['link','Link TikTok account','Use a TikTok account to help you promote your brand or business.','Link account','Linking accounts is done in Business Center. Not part of this mission.'],['play','Add authorized TikTok post','Use a TikTok post that mentions your brand or product in your ad campaign.','Add code',''],['bulb','Generate with AI','Generate new creative assets quickly with our AI tools.','Generate','Not part of this mission.'],['asset','Import creatives from Meta','Have a Meta campaign already? Import your creatives directly into TikTok Ads Manager.','Link account','Not part of this mission.']];
+  body=`<div class="ph"><h1 class="h1" style="font-size:28px">Overview</h1><span class="sp"></span><button class="btn" data-a="authOpen" data-tip="cl-add">${ic('link',16)} Add authorized TikTok post</button><button class="btn pri" data-a="toast" data-v="Glitchy affiliates don’t upload creatives. Use Spark codes.">Upload or import ${ic('down',14)}</button></div>
+  <div class="cl2"><div class="card"><h2 style="justify-content:space-between">Get started ${ic('up',18)}</h2>${gs.map(([i,t,d,b,msg])=>`<div class="gs"><span class="gi">${ic(i,22)}</span><div><b>${t}</b><span class="mut sm">${d}</span></div><button class="btn" ${msg?`data-a="toast" data-v="${esc(msg)}"`:'data-a="authOpen"'}>${b==='Add code'?ic('plus',16):''}${b}</button></div>`).join('')}</div>
+  <div class="card"><h2>Resources</h2>${[['TikTok ad specs','Review the specs for different types of TikTok ads.'],['Ad preview tool','Use the ad preview tool to envision what your ad will look like once it’s published.'],['TikTok creative best practices','Review best practices that have worked well for advertisers on TikTok.']].map(([t,d])=>`<div class="res">${ic('report',18)}<div><b>${t}</b><span class="mut sm">${d}</span></div></div>`).join('')}</div></div>`;
+ }else{
+  const tab=c.tab,mm=M[S.m],list=S.m==='spark'?[]:(mm.cr||[]).filter(x=>c.posts.includes(x.id)),show=(c.added||list.length>0)&&tab!=='own';
+  const rows=S.m!=='spark'?list.map((x,i)=>`<tr><td><div class="row" style="flex-wrap:nowrap"><span class="pth" style="background:linear-gradient(170deg,${x.g[0]},${x.g[1]})"></span>${esc(x.t)}</div></td><td>74498${i}36510290${pad(i*7+11)}</td><td><b>${ACCT[S.m][0]}</b><small style="display:block;color:var(--ink3)">${ACCT[S.m][1]}</small></td><td>TikTok post code</td><td><span class="st">Authorized</span></td><td class="r">${c.at}</td><td class="r">${c.at}</td><td>Yes</td></tr>`).join(''):show?`<tr><td><div class="row" style="flex-wrap:nowrap"><span class="pth" style="background:linear-gradient(170deg,${v.g[0]},${v.g[1]})"></span>${esc(v.cap)}</div></td><td>744978836510290${String(v.views).padStart(4,'0')}</td><td><b>${v.name}</b><small style="display:block;color:var(--ink3)">${v.handle}</small></td><td>TikTok post code</td><td><span class="st">Authorized</span></td><td class="r">${c.at}</td><td class="r">${c.at}</td><td>Yes</td></tr>`:'';
+  body=`<div class="banner" style="margin-top:0">${ic('info',16)}<span>Posts you’ve set to “Only show as ads” can be found in the “Added by you” section. <span class="lnk">Learn more</span></span></div>
+  <div class="ph"><h1 class="h1" style="font-size:28px">TikTok posts</h1><span class="sp"></span><button class="btn pri" data-a="authOpen" data-tip="cl-add">Add authorized post</button></div>
+  <div class="card"><div class="tabs0">${[['all','All'],['own','My posts'],['creator','Creator-authorized posts']].map(([k,l])=>`<span class="${tab===k?'on':''}" data-a="cltab" data-v="${k}">${l}</span>`).join('')}</div>
+  <div class="fbar" style="margin-top:8px"><div class="srch">${ic('search',16)} Search by name, ID, settings, metrics, or other filters</div><div class="fb">Last 7 days ${ic('cal',16)}</div><div class="fb">${ic('refresh',16)}</div></div>
+  ${show?`<div class="tblw"><table><thead><tr><th>Post name</th><th>Post ID</th><th>Post account</th><th>Post Source</th><th>Authorization status</th><th class="r">Authorized date</th><th class="r">Publish date</th><th>Ads only</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty"><b>No data</b><span class="sm">${c.added?'Your authorized post is under All and Creator-authorized posts.':'Add a post with its code to see it here.'}</span></div>`}</div>`;
+ }
+ return `<div class="clw">${nav}<div>${mtabs}${body}</div></div>`;
+}
+const countCodes=t=>(t.match(/#[A-Za-z0-9+/=]{20,}/g)||[]).length;
+function authHTML(){
+ const o=S.ov,n=countCodes(o.text);
+ return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Authorize TikTok posts"><div class="mh"><div><h2 style="font-size:18px">Authorize TikTok posts</h2><p class="mut sm" style="margin-top:6px">Enter the TikTok post code that was shared with you.</p></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ ${cnote(S.m==='spark'?'Paste the code you copied on your phone: Ctrl+V on Windows, Cmd+V on Mac.':'Paste the Spark code you copied on your phone: Ctrl+V on Windows, Cmd+V on Mac.')}
+ <div class="${o.err?'has-err':''}" data-tip="cl-code"><textarea class="authta" data-b="ov.text" placeholder="Paste TikTok post codes, one per line" aria-label="TikTok post codes" spellcheck="false">${esc(o.text)}</textarea>${o.err?`<div class="emsg">${ic('warn',14)} ${esc(o.err)}</div>`:''}</div>
+ <div class="row" style="justify-content:space-between;margin-top:8px"><span class="mut sm" id="authn">${n}/20 codes</span>${S.clip&&!o.text.trim()?`<span class="chip add" data-a="pasteClip">${ic('copy',12)} Paste copied code</span>`:''}</div>
+ <div class="mf"><span class="lnk sm" data-a="authHelp">How do I get TikTok post code?</span><span class="sp"></span><button class="btn" data-a="close">Cancel</button><button class="btn pri" id="authgo" data-a="authGo" ${o.text.trim()?'':'disabled'}>Continue</button></div></div>`;
+}
+function ovHTML(){const o=S.ov;if(!o)return'';return({auth:authHTML,brief:briefHTML,params:paramsHTML,cr:crHTML,form:formHTML,pub:pubHTML,review:reviewHTML,deb:debHTML}[o.t]||(()=>''))()}
+
+/* ---------- simulation ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function simDay(L){
+ const m=M[L.m],o=m.offer,d=L.d,g=d.g,a=d.a,day=L.day,r=rng(L.seed+day*7919),R=(lo,hi)=>lo+(hi-lo)*r(),N=[],sales=L.m==='sales';
+ const note=(t,h,p)=>N.push({t,h,p});
+ const crs=a.creatives.map(id=>m.cr.find(c=>c.id===id)).filter(Boolean),ok=crs.filter(c=>!c.risky),bad=crs.filter(c=>c.risky);
+ if(bad.length)note(ok.length?'warn':'bad',ok.length?`${bad.length} creative${bad.length>1?'s were':' was'} rejected`:'Your creative was rejected',`\u201C${bad[0].t}\u201D: ${bad[0].risky}. TikTok\u2019s review flags hooks like this. ${ok.length?'The others ran.':'The ad spent nothing. Pick a different video and get a new Spark code.'}`);
+ const budget=parseFloat(g.budget)||0,bench=sales?.5:7;let deliv=.97;
+ if(g.bid==='target'){const t=parseFloat(g.target)||0;if(t<bench*.6){deliv=.12;note('bad','Your target cost was too low',`You asked for ${sales?'clicks':'leads'} at $${fmt(t)} when the market is closer to $${fmt(bench)}. TikTok barely spent. Use Maximum results while you test.`)}else if(t<bench){deliv=.55;note('warn','Your target cost held back delivery','The target was a bit under market price, so only part of the budget went out.')}else deliv=.93}
+ else note('ok','Maximum results let TikTok spend and learn','Your budget went out, so the algorithm could find the right people.');
+ const aud=audience(g);let cpmF=1;
+ if(aud<1e6){cpmF=1.5;deliv*=.6;note('warn','Your audience was too narrow',`About ${short(aud)} people. Small audiences cost more per 1,000 views and spend slowly. Remove some interests or widen ages.`)}
+ const tl=g.locations.reduce((s,l)=>s+locSize(l),0),share=g.locations.includes(o.geo)&&tl?locSize(o.geo)/tl:0;
+ if(share===0)note('bad','Wrong GEO','The offer only pays for '+o.geo+' traffic, and you didn’t target it. Every conversion was worth $0.');
+ else if(share<1)note('bad','You paid for traffic outside the offer GEO',`${Math.round((1-share)*100)}% of your spend went to countries this offer doesn’t pay for.`);
+ else note('ok','GEO matches the offer',`All your spend went to ${o.geo}.`);
+ let ageF=1;
+ if(g.targeting!=='manual')note('ok','Automatic targeting','TikTok looked for the people most likely to convert. Glitchy doesn\u2019t force an audience.');
+ else if(!g.ages.includes('all')&&g.ages.every(x=>o.ages.includes(x))){ageF=1.08;note('ok',`Ages ${o.agesTxt}`,'You targeted the ideal age range for this offer.')}
+ let gF=1;if(g.targeting==='manual'&&o.gender!=='all'){if(g.gender===o.gender){gF=1.1}else if(g.gender!=='all'){gF=.4;note('bad','Wrong gender','The brief targets '+o.aud+'. Most of your audience will never buy.')}}
+ let intF=1;if(g.targeting==='manual'&&g.interests.length){const fit=g.interests.filter(x=>o.ints.includes(x)).length;if(fit===g.interests.length){intF=1.06;note('ok','Interests fit the offer','Relevant interests nudged your click-through rate up.')}else{intF=.9;note('warn','Some interests don’t fit',`${g.interests.filter(x=>!o.ints.includes(x)).join(', ')} pulled in people who won’t convert.`)}}
+ if(!ok.length)deliv=0;
+ const spend=budget*deliv*R(.93,1),cpm=(sales?7:7.5)*cpmF*R(.9,1.12)*(day===1?1.06:1),imp=spend?spend/cpm*1000:0;
+ const crF=ok.length?ok.reduce((s,c)=>s+c.ctr,0)/ok.length:0;
+ if(crs.length>1)note('warn',`You ran ${crs.length} creatives in one ad`,'Glitchy runs one creative per ad, so the stats show exactly which video makes money.');else if(ok.length===1)note('ok','One creative per ad','Clean data: every click and conversion belongs to one video.');
+ const ctaF=1;
+ const learn=day===1?.85:day===2?.93:1;
+ if(day<3&&ok.length)note('warn','Still in the learning phase',day===1?'Day one is the most expensive day. TikTok is still learning who converts, so costs usually drop over the next days.':'Costs are dropping as TikTok learns. Give a new ad group about 3 days before you judge it.');
+ const ctr=(sales?.014:.011)*crF*ctaF*intF*learn*R(.9,1.1),clicks=imp*ctr;
+ let res,conv,rev;
+ if(sales){
+  res=clicks;
+  const credited=a.url.trim().startsWith(o.link);
+  conv=Math.round(clicks*o.cvr*ageF*gF*learn*R(.85,1.15)*share);
+  if(o.cap&&conv>o.cap){note('warn',`You hit the ${o.cap}-conversion daily cap`,`${conv-o.cap} conversions went over the cap and weren\u2019t paid. Lower the budget or ask your AM for a cap raise.`);conv=o.cap}
+  if(!credited){note('bad','Your Website URL isn’t your Glitchy link','Sales may have happened, but none were tracked to you. Always paste your tracking link exactly.');conv=0}
+  rev=conv*o.payout;
+ }else{
+  const f=a.form||{type:'volume',q:{}},intent=f.type==='intent';
+  res=Math.round(clicks*o.cvr*(intent?.75:1)*ageF*learn*R(.85,1.15)*share);
+  let scrub=intent?.08:.22;if(!f.q.phone)scrub+=.1;
+  conv=Math.round(res*(1-scrub));
+  note(intent?'ok':'warn',intent?'Higher intent form kept quality up':'More volume form brought low-quality leads',intent?`Fewer people finished the form, but only ${Math.round(scrub*100)}% of leads were rejected by the advertiser.`:`${Math.round(scrub*100)}% of leads were rejected for fake or wrong details. Try Higher intent.`);
+  if(!f.q.phone)note('warn','No phone number on the form','The advertiser can’t call to verify, so more leads got rejected.');
+  if(d.g.locs.dm)note('warn','Direct messages were on','Some people messaged instead of filling the form. Nobody answered, so those leads were lost.');
+  rev=conv*o.payout;
+ }
+ return{spend,imp,clicks,res,conv,rev,notes:N};
+}
+
+/* ---------- validation ---------- */
+function validate(st){
+ const d=S.d,c=d.c,g=d.g,a=d.a,k=S.m,e={};
+ if(st==='campaign'){
+  if(!c.obj)e.obj='Select an advertising objective';else if(c.obj!==M[k].obj)e.obj=`This mission uses the ${OBJNAME[M[k].obj]} objective, not ${OBJNAME[c.obj]}.`;
+  if(c.obj==='sales'&&c.dest!=='web')e.dest=c.dest==='shop'?'TikTok Shop needs a connected shop. Affiliate offers send traffic to a website.':c.dest==='app'||c.dest==='webapp'?'App destinations need a product catalog and app events. Choose Website.':'Select a sales destination';
+  if(!c.name.trim())e.campName='Enter a campaign name';
+ }
+ if(st==='adgroup'){
+  if(!g.name.trim())e.agName='Enter an ad group name';
+  if(k==='sales'&&g.optLoc==='page')e.optLoc='Create a TikTok Instant Page first, or choose Website.';
+  if(k==='lead'&&!g.locs.web&&!g.locs.form&&!g.locs.dm)e.olocs='Select at least one optimization location';
+  if(k==='lead'&&g.goal==='conv'&&!g.locs.dm)e.olocs='Conversations needs TikTok direct messages';
+  if(k==='sales'?(g.goal==='conversion'||g.goal==='lpv'):(g.locs.web||g.goal==='webeng')){e.dataConn='An activated data connection is required';e.optEvent='An activated optimization event is required'}
+  if(g.bid==='target'&&!(parseFloat(g.target)>0))e.target='Enter a target cost per result';
+  const b=parseFloat(g.budget);if(!(b>0))e.budget='Enter a budget';else if(b<20)e.budget=`${g.btype} budget must be at least 20.00 USD`;
+  if(g.targeting==='manual'&&!g.locations.length)e.loc='Select at least one location';
+ }
+ if(st==='ad'){
+  if(!a.name.trim())e.adName='Enter an ad name';
+  if(k==='sales'){if(!a.url.trim())e.url='Enter a URL';else if(!/^https:\/\/\S+\.\S+/.test(a.url.trim()))e.url='Enter a valid URL that starts with https://'}
+  else{if(!a.identity)e.ident='Select a TikTok account';if(g.locs.form&&!a.form)e.form='Create or choose an Instant Form';if(g.locs.dm&&!a.tpl)e.tpl='Add a message template'}
+  if(!a.creatives.length)e.creatives='Add at least 1 creative';
+  if(!a.ctas.length)e.cta='Select at least 1 call to action text';
+ }
+ return e;
+}
+function showErrors(st,e){
+ S.d.step=st;S.err=e;S.errSteps[st]=true;
+ if(e.loc&&S.d.g.targeting==='manual')S.ui.demo=true;if(e.cta)S.ui.cta=true;
+ render();
+ requestAnimationFrame(()=>{const el=document.querySelector('.has-err');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})});
+}
+
+/* ---------- actions ---------- */
+const PATHS={goal:'d.g.goal',bid:'d.g.bid',btype:'d.g.btype',lang:'d.g.lang',income:'d.g.income',cat:'d.c.cat',tz:'d.g.tz',ident:'d.a.identity'};
+const MSP={loc:'d.g.locations',int:'d.g.interests',cta:'d.a.ctas'};
+const allOf=id=>id==='cta'?ctaList():id==='loc'?COUNTRIES.map(c=>c[0]):INTERESTS;
+const split=v=>{const i=v.indexOf('|');return[v.slice(0,i),v.slice(i+1)]};
+const top0=()=>scrollTo(0,0);
+const SECSTEP={Campaign:'campaign','Ad group':'adgroup',Ad:'ad','Spark code':'ad','Ad, continued':'ad'};
+function gate(){if(!S.hints||!S.d)return false;const st=S.d.step,c=tasks().find(t=>!t.done&&SECSTEP[t.sec]===st&&!['continue','publish'].includes(t.a[0]));if(!c)return false;S.tipHide=null;toast('Coach: first, '+c.t.charAt(0).toLowerCase()+c.t.slice(1)+'.');ACT.showme();return true}
+const ACT={
+ start(v){S.codes=M[v].cr?Object.fromEntries(M[v].cr.map(c=>[c.id,genCode()])):{spark:genCode()};S.pcState=null;Object.assign(S,{ph:freshPhone(),cl:freshCL(),clip:'',m:v,d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:v==='spark'?'phone':'dashboard',ov:{t:'brief',first:1},ui:freshUI()});render();top0()},
+ home(){S.view='home';S.ov=null;S.open=null;render();top0()},
+ retry(){ACT.start(S.m)},
+ mode(v){S.hints=v==='on';render()},
+ hints(){S.hints=!S.hints;render()},
+ coachMin(){S.coachMin=!S.coachMin;coach();placeTip()},
+ brief(){S.ov={t:'brief',back:S.ov&&['cr','auth','params'].includes(S.ov.t)?S.ov:null};render()},
+ close(){if(!S.ov)return;if(S.ov.t==='deb')S.f.deb=true;if(S.ov.t==='pub'||S.ov.t==='review')return;S.ov=S.ov.back||null;render()},
+ tipHide(){const c=tasks().find(t=>!t.done);S.tipHide=c&&c.id;placeTip()},
+ showme(){S.tipHide=null;const c=tasks().find(t=>!t.done);if(!c)return;
+  const find=()=>vis(c.a);
+  if(!find()){if(c.a[0].startsWith('ph-')&&S.view!=='phone'){ACT.dev('phone')}else if(S.view==='phone'&&!c.a[0].startsWith('ph-')&&!c.a[0].startsWith('dev-')){ACT.dev('pc')}}
+  if(!find()&&SECSTEP[c.sec]&&S.d&&S.view==='create'&&S.d.step!==SECSTEP[c.sec]&&S.d.reached[SECSTEP[c.sec]]){S.d.step=SECSTEP[c.sec];S.err={};render()}
+  if(!find()){if(c.sec==='Results'&&S.view!=='campaigns'){S.view='campaigns';S.ov=null;render()}else if(['Campaign','Ad group','Ad'].includes(c.sec)&&S.d&&S.view!=='create'){S.view='create';render()}else if(c.sec==='Get there'&&S.view==='create'){S.view='dashboard';render()}}
+  requestAnimationFrame(()=>{const el=find();if(el)el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(placeTip,450)})},
+ nav(v){if(v==='assets'||v==='creative'){S.view='creative';S.cl.page='overview';S.f.cl=true;S.open=null;render();top0();return}
+  if(v==='dashboard'||v==='campaigns'){S.view=v;if(v==='campaigns')S.f.camps=true;S.open=null;render();top0()}else toast('That part of Ads Manager isn’t in the simulator. Use Dashboard or Campaigns.')},
+ create(){if(S.m==='spark'){toast('This mission is about Spark codes. Go to Assets, then Creative Library.');return}S.f.camps=true;S.f.create=true;if(S.launch){toast('This mission is already launched. Use Retry mission in the coach to build it again.');render();return}
+  if(!S.d){S.d=freshDraft(S.m);S.ui=freshUI()}S.view='create';S.err={};S.open=null;render();top0()},
+ ph(v){const p=S.ph,q=VS((p.cur||curV().id));
+  const mt=t=>{p.toast=t;render();clearTimeout(mt.t);mt.t=setTimeout(()=>{p.toast='';render()},1700)};
+  if(v==='navx'){toast('Not part of this mission.');return}
+  if(v==='profile'){p.scr='profile';p.sheet=null;p.seen.profile=1}
+  else if(v.startsWith('thumb:')){p.cur=v.slice(6);p.scr='video';p.seen.video=1}
+  else if(v==='back'){p.scr=p.scr==='adset'?'video':'profile';p.sheet=null;p.dlg=null}
+  else if(v==='dots'){p.sheet='share';p.seen.share=1}
+  else if(v==='close'){p.sheet=null}
+  else if(v==='adset'){p.scr='adset';p.sheet=null;p.seen.adset=1}
+  else if(v==='auth'){if(q.auth){q.auth=false;q.hasCode=false;q.copied=false;S.codes[p.cur]=genCode();q.dirty=true}else{q.tmp=q.per;p.sheet='period'}}
+  else if(v.startsWith('per:')){const k=v.slice(4);if(k==='custom'){toast('Pick one of the preset periods for this mission.');return}q.tmp=k}
+  else if(v==='authorize'){q.per=q.tmp;q.auth=true;p.sheet=null;q.dirty=true}
+  else if(v==='extend'){q.tmp=q.per;p.sheet='period'}
+  else if(v==='disc'){q.disc=!q.disc;q.dirty=true}
+  else if(v==='anchor'){q.anchor=!q.anchor;q.dirty=true}
+  else if(v==='only'){if(q.only){q.only=false;q.dirty=true}else p.dlg='only'}
+  else if(v==='onlyOk'){q.only=true;p.dlg=null;q.dirty=true}
+  else if(v==='onlyNo'){p.dlg=null}
+  else if(v==='save'){if(!q.dirty||p.saving)return;p.saving=true;render();setTimeout(()=>{p.saving=false;q.dirty=false;q.saved=true;if(q.auth)q.hasCode=true;mt('Saved')},800);return}
+  else if(v==='manage'){p.sheet='manage'}
+  else if(v==='copy'){p.sheet=null;q.copied=true;S.clip=S.codes[p.cur];try{navigator.clipboard.writeText(S.clip).catch(()=>{})}catch(e){}mt('Video code copied');return}
+  else if(v==='delcode'){p.sheet=null;q.hasCode=false;q.copied=false;S.clip='';S.codes[p.cur]=genCode();q.dirty=true;mt('Video code deleted');return}
+  render()},
+ dev(v){if(v==='phone'){if(S.view!=='phone')S.pcState={view:S.view,ov:S.ov&&['cr','auth'].includes(S.ov.t)?S.ov:null};S.view='phone';S.ov=null;S.f.phone=true}
+  else{if(anyCopied())S.f.pc=true;if(S.view==='phone'){const st=S.pcState||{view:S.d?'create':'dashboard',ov:null};S.view=st.view;S.ov=st.ov;S.pcState=null}}S.open=null;render();if(!S.ov)top0()},
+ clp(v){S.cl.page=v;if(v==='posts')S.cl.tab=S.cl.tab||'all';render();top0()},
+ cltab(v){S.cl.tab=v;render()},
+ authOpen(){S.ov={t:'auth',text:'',err:'',back:S.ov&&S.ov.t==='cr'?S.ov:null};render();requestAnimationFrame(()=>{const t=document.querySelector('.authta');if(t)t.focus()})},
+ pasteClip(){S.ov.text=S.clip;S.ov.err='';render()},
+ authHelp(){toast('On your phone: open the video, tap the three dots, Ad settings, turn on Ad authorization, Save, then Manage and Copy code.')},
+ authGo(){const o=S.ov,codes=[...new Set(o.text.match(/#[A-Za-z0-9+/=]{20,}/g)||[])];let err='';
+  if(S.m!=='spark'){
+   if(!codes.length)err='Enter a valid TikTok post code. Codes start with #.';else if(codes.length>20)err='You can add up to 20 codes at a time.';
+   const ids=Object.keys(S.codes).filter(id=>codes.includes(S.codes[id])&&S.ph.vs[id]&&S.ph.vs[id].hasCode),bad=codes.length-ids.length;
+   if(!err&&!ids.length)err='This code is invalid or expired. Copy it again from the TikTok app.';
+   if(err){o.err=err;render();return}
+   ids.forEach(id=>{if(!S.cl.posts.includes(id))S.cl.posts.push(id)});const d0=new Date();S.cl.at=`${d0.getFullYear()}/${pad(d0.getMonth()+1)}/${pad(d0.getDate())}`;
+   S.ov=o.back||null;render();toast(`${ids.length} TikTok post${ids.length>1?'s':''} authorized${bad?`, ${bad} code${bad>1?'s':''} not valid`:''}`);return}
+  if(!codes.length)err='Enter a valid TikTok post code. Codes start with #.';
+  else if(!VS('spark').hasCode||!VS('spark').copied||!codes.includes(S.codes.spark))err='This code is invalid or expired. Copy it again from the TikTok app.';
+  if(err){o.err=err;render();return}
+  const d=new Date();S.cl.added=true;S.cl.at=`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}`;S.ov=null;render();toast('1 TikTok post authorized')},
+ resume(){S.view='create';render();top0()},
+ toast(v){toast(v)},
+ ctab(v){S.ui.ctab=v;render()},
+ go(v){if(!S.d.reached[v])return;S.d.step=v;S.err={};S.open=null;render();top0()},
+ obj(v){const c=S.d.c;c.obj=v;if(c.nameAuto)c.name=({sales:'Sales',lead:'Lead generation'}[v]||OBJNAME[v].replace(/ /g,''))+stamp();if(v==='sales'&&!c.dest)c.dest='shop';delete S.err.obj;delete S.err.campName;render()},
+ dest(v){S.d.c.dest=v;delete S.err.dest;render()},
+ set(v){const[p,val]=split(v);setP(p,val);if(p==='d.g.optLoc')delete S.err.optLoc;render()},
+ tog(v){setP(v,!getP(v));render()},
+ dd(v){S.open=S.open===v?null:v;render()},
+ pick(v){const[id,val]=split(v);setP(PATHS[id],val);delete S.err[id];if(id==='goal'){delete S.err.dataConn;delete S.err.optEvent;delete S.err.olocs}if(id==='bid')delete S.err.target;if(id==='btype')delete S.err.budget;S.open=null;render()},
+ msel(v){const[id,val]=split(v),p=MSP[id],all=allOf(id);let arr=getP(p);arr=val==='*'?(arr.length===all.length?[]:[...all]):arr.includes(val)?arr.filter(x=>x!==val):[...arr,val];if(id!=='loc')arr=all.filter(x=>arr.includes(x));setP(p,arr);delete S.err[id];render()},
+ unsel(v){const[id,val]=split(v),p=MSP[id];setP(p,getP(p).filter(x=>x!==val));render()},
+ age(v){const g=S.d.g;if(v==='all')g.ages=['all'];else{let a=g.ages.filter(x=>x!=='all');a=a.includes(v)?a.filter(x=>x!==v):[...a,v];g.ages=a.length?AGES.map(x=>x[0]).filter(x=>a.includes(x)):['all']}render()},
+ gender(v){S.d.g.gender=v;render()},
+ spend(v){S.d.g.spending=v;render()},
+ sec(v){S.ui[v]=!S.ui[v];render()},
+ manual(){S.d.g.targeting='manual';render()},
+ auto(){S.d.g.targeting='auto';delete S.err.loc;render()},
+ oloc(v){const l=S.d.g.locs;l[v]=!l[v];['olocs','dataConn','optEvent'].forEach(x=>delete S.err[x]);render()},
+ next(){if(gate())return;const d=S.d,st=d.step,e=validate(st);if(Object.keys(e).length)return showErrors(st,e);S.errSteps[st]=false;const nx=st==='campaign'?'adgroup':'ad';d.reached[nx]=true;d.step=nx;S.err={};S.open=null;render();top0()},
+ publish(){if(gate())return;for(const st of['campaign','adgroup','ad']){const e=validate(st);if(Object.keys(e).length)return showErrors(st,e);S.errSteps[st]=false}
+  S.err={};S.open=null;S.ov={t:'pub'};render();
+  setTimeout(()=>{S.launch={m:S.m,d:JSON.parse(JSON.stringify(S.d)),day:0,days:[],seed:Math.floor(Math.random()*9e5)+1e5};S.d=null;S.view='campaigns';S.ui.ctab='campaign';S.ov={t:'review'};render();top0()},1300)},
+ goCamps(){S.ov=null;S.view='campaigns';S.ui.ctab='campaign';render();top0()},
+ exit(){S.view='campaigns';S.open=null;render();top0()},
+ delDraft(){S.d=null;S.view='campaigns';S.open=null;S.err={};S.errSteps={};render();toast('Draft deleted');top0()},
+ params(){const a=S.d.a;S.ov={t:'params',utm:{...a.utm},cp:a.params.map(x=>({...x}))};render()},
+ utmAdd(v){const[k,val]=split(v);S.ov.utm[k]=val;render()},
+ addcp(){S.ov.cp.push({k:'',v:''});render();requestAnimationFrame(()=>{const i=document.querySelectorAll('.cprow input[data-b$=".k"]');if(i.length)i[i.length-1].focus()})},
+ delcp(v){S.ov.cp.splice(+v,1);render()},
+ applyParams(){const a=S.d.a;a.utm={...S.ov.utm};a.params=S.ov.cp.filter(p=>p.k.trim()&&p.v.trim()).map(p=>({k:p.k.trim(),v:p.v.trim()}));S.ov=null;render();toast('URL parameters applied')},
+ crOpen(){S.f.crOpened=true;S.ov={t:'cr',tab:'posts',sel:[...S.d.a.creatives]};render()},
+ crTab(v){S.ov.tab=v;render()},
+ crPick(v){const s=S.ov.sel;S.ov.sel=s.includes(v)?s.filter(x=>x!==v):[...s,v];render()},
+ crSave(){S.d.a.creatives=[...S.ov.sel];delete S.err.creatives;S.ov=null;render()},
+ crRm(v){S.d.a.creatives=S.d.a.creatives.filter(x=>x!==v);render()},
+ formNew(){const f=S.d.a.form;S.ov={t:'form',fe:{},f:f?{...f,q:{...f.q}}:{name:'Form '+stamp(),type:'volume',head:'',q:{name:true,email:true,phone:false,zip:false},plink:'Privacy policy',privacy:'',done:'Thanks! An installer will call you within 24 hours.'}};render()},
+ formPick(){toast('No forms yet. Create one first.')},
+ ftype(v){S.ov.f.type=v;render()},
+ fq(v){S.ov.f.q[v]=!S.ov.f.q[v];delete S.ov.fe.q;render()},
+ formSave(){const f=S.ov.f,fe={};if(!f.name.trim())fe.name='Enter a form name';if(!Object.values(f.q).some(Boolean))fe.q='Add at least 1 question';if(!f.privacy.trim())fe.privacy='Enter a privacy policy URL';else if(!/^https:\/\/\S+\.\S+/.test(f.privacy.trim()))fe.privacy='Enter a valid URL that starts with https://';
+  S.ov.fe=fe;if(Object.keys(fe).length){render();return}S.d.a.form={...f,q:{...f.q}};delete S.err.form;S.ov=null;render();toast('Instant Form saved')},
+ tplNew(){S.d.a.tpl={name:'Template generated '+stampDash().slice(0,16)};delete S.err.tpl;render();toast('Message template created and reviewed')},
+ ff(){const L=S.launch;if(!L)return;L.day++;L.days.push(simDay(L));S.view='campaigns';S.ov={t:'deb'};render()},
+ ffd(){S.f.deb=true;ACT.ff()},
+ deb(){if(S.launch&&S.launch.day){S.ov={t:'deb'};render()}},
+ copy(v){S.clip=v;const done=()=>toast('Copied');try{navigator.clipboard.writeText(v).then(done,()=>toast('Copy was blocked. Select the text and copy it yourself.'))}catch(e){toast('Copy was blocked. Select the text and copy it yourself.')}}
+};
+
+/* ---------- coach & tips ---------- */
+function coach(){
+ const el=$('#coach');if(S.view==='home'||!S.m){el.innerHTML='';return}
+ const T=tasks(),cur=T.find(t=>!t.done),dn=T.filter(t=>t.done).length,secs=[...new Set(T.map(t=>t.sec))];
+ const now=cur?(S.hints?`<div class="csec">${esc(cur.sec)}</div><div class="ct">${esc(cur.t)}</div><div class="cp">${esc(cur.tip)}</div><button class="lnk showme" data-a="showme">Show me ${ic('right',14)}</button>`:`<div class="csec">Test mode</div><div class="ct">No hints</div><div class="cp">Build it from the brief. The debrief tells you what you missed.</div>`):`<div class="csec">Done</div><div class="ct">Mission complete</div><div class="cp">${S.m==='spark'?'Your video is authorized in Ads Manager. In a campaign, pick it under TikTok posts when you add creatives.':'Fast-forward more days, retry in test mode, or try another mission.'}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="retry">Retry</button><button class="btn sm pri" data-a="start" data-v="${S.m==='sales'?'lead':'sales'}">${S.m==='spark'?'Sales mission':'Other mission'}</button></div>`;
+ const list=S.hints?`<ul class="cl">${secs.map(s=>{const ts=T.filter(t=>t.sec===s),n=ts.filter(t=>t.done).length;return `<li class="gh"><span>${esc(s)}</span><span>${n}/${ts.length}</span></li>`+(cur&&s===cur.sec?ts.map(t=>`<li class="${t.done?'d':t===cur?'c':''}"><span class="dot">${t.done?ic('check',10):''}</span>${esc(t.t)}</li>`).join(''):'')}).join('')}</ul>`:'';
+ el.innerHTML=`<div class="coach ${S.coachMin?'min':''}"><div class="chd" data-a="coachMin" role="button" tabindex="0"><span class="cdot"></span><b>${esc(M[S.m].title)}</b><span class="cn">${dn}/${T.length}</span>${ic(S.coachMin?'up':'down',16)}</div><div class="cpb"><i style="width:${Math.round(dn/T.length*100)}%"></i></div><div class="cbody">${now}${list}</div><div class="cft"><button class="btn sm" data-a="brief">Brief</button>${S.m==='spark'||S.f.crOpened||S.f.phone?`<button class="btn sm ${S.view==='phone'?'pri':''}" data-a="dev" data-v="phone" data-tip="dev-phone">Phone</button><button class="btn sm ${S.view!=='phone'?'pri':''}" data-a="dev" data-v="pc" data-tip="dev-pc">Computer</button>`:`<button class="btn sm" data-a="hints">Hints: ${S.hints?'on':'off'}</button>`}<span class="sp"></span><button class="btn sm" data-a="home">Missions</button></div></div>`;
+}
+const vis=as=>{for(const x of as)for(const e of document.querySelectorAll(`[data-tip="${x}"]`))if(e.getClientRects().length)return e;return null};
+let lastCur=null;
+function placeTip(fromRender){
+ const tip=$('#tip');document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+ if(S.view==='home'||!S.m||!S.hints||S.ov){tip.hidden=true;return}
+ const cur=tasks().find(t=>!t.done);if(!cur){tip.hidden=true;return}
+ let el=vis(cur.a);if(!el){tip.hidden=true;return}
+ {const sc=el.closest('.hs');if(sc){const a=el.getBoundingClientRect(),b=sc.getBoundingClientRect();if(a.left<b.left-2||a.right>b.right+2)el=sc}}
+ el.classList.add('hl');
+ if(fromRender===true&&cur.id!==lastCur){lastCur=cur.id;const r0=el.getBoundingClientRect();if(r0.top<72||r0.bottom>innerHeight-90)el.scrollIntoView({block:'center',behavior:'smooth'})}
+ if(S.open||S.tipHide===cur.id){tip.hidden=true;return}
+ const r=el.getBoundingClientRect();if(r.bottom<64||r.top>innerHeight){tip.hidden=true;return}
+ tip.innerHTML=`<div class="tt">${esc(cur.t)}</div><div class="tp">${esc(cur.tip)}</div><button class="tx" data-a="tipHide">Got it</button>`;tip.hidden=false;
+ const tw=tip.offsetWidth,th=tip.offsetHeight,ph=el.closest('.mph');
+ if(ph){const pr=ph.getBoundingClientRect(),cy=r.top+r.height/2;let lx=null,sd='';if(pr.left-tw-18>=8){lx=pr.left-tw-18;sd='right'}else if(pr.right+tw+18<=innerWidth-8){lx=pr.right+18;sd='left'}
+  if(lx!==null){const ty=Math.min(Math.max(8,cy-th/2),innerHeight-th-8);tip.style.top=ty+'px';tip.style.left=lx+'px';tip.dataset.side=sd;tip.style.setProperty('--ay',Math.min(th-14,Math.max(14,cy-ty))+'px');return}}
+ let top=r.bottom+12,side='top';
+ if(top+th>innerHeight-8){top=r.top-th-12;side='bottom'}if(top<70){top=Math.min(innerHeight-th-8,r.bottom+12);side='top'}
+ const left=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8);
+ tip.style.top=top+'px';tip.style.left=left+'px';tip.dataset.side=side;tip.style.setProperty('--ax',Math.min(tw-16,Math.max(16,r.left+r.width/2-left))+'px');
+}
+let tT;function toast(m){const t=$('#toast');t.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tT);tT=setTimeout(()=>t.innerHTML='',3200)}
+
+function render(){
+ const ms=document.querySelector('.menu')?.scrollTop||0;
+ document.body.dataset.v=S.view;
+ if(S.d&&!Object.keys(S.err).length)S.errSteps[S.d.step]=false;
+ const home=$('#home');
+ if(S.view==='home'){home.hidden=false;home.innerHTML=homeHTML();$('#main').innerHTML='';$('#ov').innerHTML='';coach();placeTip();return}
+ home.hidden=true;
+ $('#main').innerHTML=S.view==='dashboard'?dashHTML():S.view==='campaigns'?campsHTML():S.view==='phone'?phoneHTML():S.view==='creative'?clHTML():createHTML();
+ document.querySelectorAll('.ri').forEach(r=>r.classList.toggle('on',r.dataset.v===(S.view==='create'?'campaigns':S.view)||(S.view==='creative'&&r.dataset.v==='assets')));
+ $('#ov').innerHTML=ovHTML();if(S.ov)S.ov._shown=true;
+ const mn=document.querySelector('.menu');if(mn)mn.scrollTop=ms;
+ coach();requestAnimationFrame(()=>placeTip(true));
+}
+
+/* ---------- events ---------- */
+const BERR={'d.c.name':'campName','d.g.budget':'budget','d.g.target':'target','d.a.url':'url','d.a.name':'adName','d.g.name':'agName'};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]'),inMenu=e.target.closest('.menu');
+ if(!el||el.dataset.a===''){if(S.open&&!inMenu){S.open=null;render()}return}
+ const a=el.dataset.a;
+ if(S.open&&!inMenu&&!['dd','unsel'].includes(a))S.open=null;
+ if(ACT[a])ACT[a](el.dataset.v||'',el,e);
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.filter!==undefined){const q=t.value.toLowerCase();t.closest('.menu').querySelectorAll('.mo').forEach(o=>o.style.display=o.dataset.t.includes(q)?'':'none');return}
+ const b=t.dataset.b;if(!b)return;setP(b,t.value);
+ if(b==='d.c.name')S.d.c.nameAuto=false;
+ const ek=BERR[b];if(ek&&S.err[ek]){delete S.err[ek];const w=t.closest('.has-err');if(w){w.classList.remove('has-err');w.querySelector('.emsg')?.remove()}const n=Object.keys(S.err).length,ec=$('#ecount');if(ec)ec.innerHTML=n?`${ic('warn',14)} ${n} error${n>1?'s':''}`:''}
+ if(b.startsWith('ov.f.')&&S.ov.fe){const fk=b.split('.')[2];if(S.ov.fe[fk]){delete S.ov.fe[fk];const w=t.closest('.has-err');if(w){w.classList.remove('has-err');w.querySelector('.emsg')?.remove()}}}
+ const ids={'d.c.name':'tnc','d.g.name':'tng','d.a.name':'tna'};if(ids[b]&&$('#'+ids[b]))$('#'+ids[b]).textContent=t.value;
+ if(S.ov&&S.ov.t==='params'){const pv=$('#pvurl');if(pv)pv.textContent=fullUrl(S.d.a.url.trim()||'https://',S.ov.utm,S.ov.cp)}
+ if(S.ov&&S.ov.t==='form'){const fp=$('#fpv');if(fp)fp.innerHTML=formPhone(S.ov.f)}
+ if(S.ov&&S.ov.t==='auth'){const n=$('#authn'),g=$('#authgo');if(n)n.textContent=countCodes(S.ov.text)+'/20 codes';if(g)g.disabled=!S.ov.text.trim();if(S.ov.err){S.ov.err='';const w=t.closest('.has-err');if(w){w.classList.remove('has-err');w.querySelector('.emsg')?.remove()}}}
+ coach();placeTip();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(S.open){S.open=null;render()}else if(S.ov&&!['pub','review'].includes(S.ov.t))ACT.close();return}
+ const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.dataset&&t.dataset.a&&!/^(BUTTON|INPUT)$/.test(t.tagName)){e.preventDefault();t.click()}
+});
+document.addEventListener('focusin',e=>{if(e.target.matches('.cpy input'))e.target.select()});
+let raf=0;const rePlace=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;placeTip()})};
+addEventListener('scroll',rePlace,{passive:true,capture:true});addEventListener('resize',rePlace);
+
+render();
+}
+</script>
+</body>
+</html>

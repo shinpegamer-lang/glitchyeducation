@@ -1,0 +1,8 @@
+{
+  "name": "glitchy-ads-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Glitchy Ads Lab: interactive TikTok Ads Manager simulator for affiliate training",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
