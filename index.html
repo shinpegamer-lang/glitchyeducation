@@ -795,10 +795,196 @@ body[data-v=desktop] .coach{right:10px;left:auto;bottom:58px;z-index:85}
 .goart .ar{color:var(--ink3)}
 .gomod .mf{justify-content:center}
 </style>
+<style>
+/* ---------- simulated Glitchy dashboard ---------- */
+body[data-v=glitchy]{background:#0a0a0c}
+body[data-v=glitchy] .top,body[data-v=glitchy] .rail{display:none}
+body[data-v=glitchy] main{margin-left:0;padding-top:0}
+.gy{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;background:#0a0a0c;color:#f4f4f6;font-size:14px}
+.gy *{box-sizing:border-box}
+.gyside{position:sticky;top:0;height:100vh;padding:14px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #17171b;overflow:auto}
+.gylogo{display:flex;align-items:center;gap:8px;font-weight:900;font-style:italic;font-size:19px;letter-spacing:.02em;padding:4px 8px 18px}
+.gylogo i{width:26px;height:26px;border-radius:8px;background:#fff;color:#0a0a0c;display:grid;place-items:center;font-style:italic;font-size:15px}
+.gyni{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:#d6d6dc;cursor:pointer;font-size:15px;white-space:nowrap}
+.gyni:hover{background:#131317}.gyni.on{background:#1d1d22;color:#fff}
+.gyni svg{flex:none}
+.gyapp{margin-top:auto;background:#141418;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#a1a1aa;line-height:1.4}
+.gyapp b{display:block;color:#fff;font-size:13.5px;margin-bottom:2px}
+.gymain{min-width:0;display:flex;flex-direction:column}
+.gylg2{display:none!important}
+.gytop{height:56px;display:flex;align-items:center;gap:10px;padding:0 20px;position:sticky;top:0;background:#0a0a0ce8;backdrop-filter:blur(6px);z-index:5}
+.gytk{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;color:#a1a1aa}
+.gytk b{color:#fff;font-weight:600}.gytk em{color:#22c55e;font-style:italic;font-weight:800}
+.gysr{width:210px;height:36px;border-radius:12px;background:#151519;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8b8b94;flex:none}
+.gysr kbd{margin-left:auto;font-size:11px;background:#232328;border-radius:6px;padding:1px 6px;font-family:inherit}
+.gychip{height:36px;border-radius:12px;background:#151519;display:flex;align-items:center;gap:6px;padding:0 12px;font-weight:600;flex:none;white-space:nowrap;cursor:pointer}
+.gychip svg{color:#a78bfa}
+.gybell{position:relative;color:#d6d6dc;flex:none;display:grid;place-items:center;width:32px}
+.gybal{font-weight:800;font-size:18px;padding:0 8px;flex:none}
+.gyav{width:32px;height:32px;border-radius:50%;background:#7c5cff;display:grid;place-items:center;font-weight:700;font-size:12px;box-shadow:0 0 0 2px #0a0a0c,0 0 0 4px #7c5cff;flex:none;margin-right:4px}
+.gymnav{display:none;gap:6px;padding:4px 16px 0;overflow-x:auto}
+.gymnav span{height:34px;padding:0 14px;border-radius:12px;background:#151519;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;color:#d6d6dc}
+.gymnav span.on{background:#26262c;color:#fff}
+.gypg{padding:12px 32px 170px;width:100%;max-width:1320px}
+.gysim{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#17132b;border:1px solid #33295f;border-radius:14px;padding:8px 10px 8px 14px;margin-bottom:18px;color:#d9d3ff;font-size:13px}
+.gysim b{color:#fff}.gysim .sp{flex:1}
+.gybtn{height:34px;padding:0 14px;border-radius:10px;border:1px solid #34343c;background:#1b1b20;color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px}
+.gybtn:hover{background:#24242a}.gybtn.pri{background:#7c5cff;border-color:#7c5cff}.gybtn.pri:hover{background:#6d4cf0}
+.gyh1{font-size:clamp(34px,4.4vw,46px);font-weight:900;font-style:italic;letter-spacing:-.035em;margin:0;line-height:1.02}
+.gysub{color:#a1a1aa;margin:4px 0 0}
+.gyh2{font-size:clamp(24px,2.6vw,30px);font-weight:900;font-style:italic;letter-spacing:-.025em;margin:0;line-height:1.1}
+.gygrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.gyhead{display:flex;align-items:flex-start;gap:12px}
+.gyhead .sp{flex:1}
+.gych{display:block;width:100%;height:auto;margin:16px 0 6px}
+.gych text{fill:#8b8b94;font-size:11px;font-family:inherit}
+.gyrg{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.gyrg span{height:32px;padding:0 13px;border-radius:10px;display:inline-flex;align-items:center;color:#c9c9cf;cursor:pointer}
+.gyrg span.on{background:#1d1d22;color:#fff}.gyrg span:hover{background:#16161a}
+.gytiles{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:10px}
+.gytile{background:#151519;border-radius:14px;padding:12px 16px 14px;min-width:0}
+.gytile small{color:#a1a1aa;font-size:12px}
+.gytile b{display:block;font-size:25px;font-weight:800;font-style:italic;margin-top:1px;white-space:nowrap}
+.gytile .cvr{display:inline-block;font-size:10.5px;color:#a1a1aa;font-style:normal;font-weight:600;line-height:1.05;margin-left:8px;vertical-align:5px}
+.gyts{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:34px 0 10px}
+.gyts .sp{flex:1}
+.gysrc{height:40px;width:180px;border-radius:14px;background:#151519;display:flex;align-items:center;gap:8px;padding:0 14px;color:#8b8b94}
+.gyseg{display:inline-flex;background:#151519;border-radius:14px;padding:4px}
+.gyseg span{padding:7px 16px;border-radius:10px;cursor:pointer;color:#c9c9cf}.gyseg span.on{background:#26262c;color:#fff}
+.gyrow{display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:12px}
+.gyrow:hover{background:#111115}
+.gyth{width:80px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;font-weight:900;font-size:10px;line-height:1;text-align:center;padding:2px;overflow:hidden}
+.gyrow .nm{flex:1;min-width:0}
+.gyrow .nm b{display:block;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gyrow .nm small{color:#a1a1aa}
+.gyrow .vl{text-align:right;flex:none}.gyrow .vl b{font-size:16.5px}.gyrow .vl small{display:block;color:#a1a1aa;font-size:12px}
+.gygo{width:34px;height:34px;border-radius:50%;background:#1b1b20;display:grid;place-items:center;color:#c9c9cf;flex:none;cursor:pointer}
+.gyred{height:6px;border-radius:3px;background:#b4232f;margin:2px 0 8px}
+.gyrow.nosrc .nm b{color:#ef4458}
+.gyempty{color:#8b8b94;padding:22px 8px;border:1px dashed #26262c;border-radius:14px;text-align:center}
+.gycard{background:#121215;border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.gycard h3{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.gyrk{display:flex;align-items:center;gap:12px}
+.gyrk i{width:52px;height:52px;border-radius:50%;background:#1b1530;box-shadow:inset 0 0 0 2px #7c5cff;display:grid;place-items:center;color:#c4b5fd;flex:none}
+.gyrk b{display:block;font-size:17px}.gyrk small{color:#a1a1aa}
+.gypb{height:6px;border-radius:3px;background:#26262c;margin:12px 0 4px;overflow:hidden}.gypb i{display:block;height:100%;background:#7c5cff;border-radius:3px}
+.gyact{display:flex;gap:10px;padding:10px 0;border-top:1px solid #1d1d22}
+.gyact:first-of-type{border-top:0}
+.gyact>span{width:32px;height:32px;border-radius:10px;background:#1b1b20;display:grid;place-items:center;flex:none;color:#22c55e}
+.gyact div{flex:1;min-width:0}.gyact b{display:block;font-size:13.5px}.gyact small{color:#a1a1aa;font-size:12px}
+.gyact em{font-style:normal;color:#22c55e;font-weight:700;flex:none}
+.gyhero{text-align:center;padding:20px 0 8px}
+.gyhero .gyh1{font-size:clamp(38px,5.4vw,62px)}
+.gyhero .gyh1 u{text-decoration:underline dotted #8b8b94 3px;text-underline-offset:8px}
+.gyhero p{color:#a1a1aa;max-width:440px;margin:14px auto 22px;font-size:16px;line-height:1.5}
+.gybig{max-width:580px;margin:0 auto;height:64px;border-radius:16px;background:#151519;display:flex;align-items:center;gap:14px;padding:0 20px;text-align:left;color:#8b8b94}
+.gybig b{display:block;color:#d6d6dc;font-weight:500;font-size:17px}.gybig small{font-size:11.5px}
+.gychips{display:flex;justify-content:center;gap:8px;margin:12px 0 18px}
+.gychips span{height:32px;padding:0 14px;border-radius:12px;background:#151519;display:inline-flex;align-items:center;gap:6px;color:#a1a1aa}
+.gycnt{color:#a1a1aa;margin:0}.gycnt b{color:#fff}
+.gyoff{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
+.gyoc{background:#121215;border-radius:16px;padding:8px;cursor:pointer;min-width:0}
+.gyoc:hover{background:#17171b}
+.gyban{height:108px;border-radius:12px;position:relative;display:flex;align-items:flex-end;padding:10px 12px;font-weight:900;font-style:italic;font-size:19px;line-height:1.05;white-space:pre-line;letter-spacing:-.01em;overflow:hidden}
+.gyban em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:600;background:#0a0a0cd9;color:#fff;border-radius:10px;padding:3px 8px;letter-spacing:0}
+.gyoc small{display:block;color:#8b8b94;font-size:11.5px;margin:8px 4px 2px}
+.gyoc b{display:block;margin:0 4px;font-size:13.5px;font-weight:600;line-height:1.3;height:35px;overflow:hidden}
+.gyoc .py{display:flex;align-items:baseline;gap:6px;margin:6px 4px 2px}
+.gyoc .py strong{color:#22c55e;font-style:italic;font-weight:800;font-size:16px}.gyoc .py span{color:#8b8b94;font-size:11.5px}.gyoc .py i{margin-left:auto;font-style:normal;font-size:11px;color:#a1a1aa}
+.gyofp{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.gyback{display:inline-flex;align-items:center;gap:6px;color:#d6d6dc;cursor:pointer;margin-bottom:14px}
+.gyoh{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}
+.gyoh .gyban{height:140px;font-size:26px}
+.gyoh h1{font-size:clamp(24px,2.6vw,32px);line-height:1.12;margin:0 0 6px;font-weight:700}
+.gyoh .pay{color:#22c55e;font-style:italic;font-weight:800;font-size:26px;margin-top:6px}
+.gyav2{background:#121215;border-radius:12px;padding:12px 14px;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.gyav2 small{grid-column:1/-1;color:#a1a1aa;display:flex;align-items:center;gap:6px}
+.gyav2 small svg{color:#22c55e}
+.gyof h3{font-size:18px;margin:24px 0 8px}
+.gyof p{color:#d6d6dc;line-height:1.6;margin:0}
+.gyof ul{margin:0;padding-left:18px;color:#a1a1aa;line-height:1.7}
+.gytag{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#fbbf24;border:1px solid #5b4413;border-radius:8px;padding:1px 8px;margin-left:8px;font-weight:600}
+.gyrp{background:#121215;border-radius:18px;padding:18px;position:sticky;top:70px}
+.gyrp h3{margin:0 0 12px;font-size:18px}
+.gylink{background:#17171b;border-radius:14px;padding:12px}
+.gylink small{color:#d6d6dc;font-weight:600}
+.gylink code{display:block;color:#a1a1aa;font-family:inherit;margin:6px 0 10px;word-break:break-all;font-size:13px}
+.gylink code b{color:#a78bfa;font-weight:600}
+.gyfull{width:100%;justify-content:center;height:40px;border-radius:12px}
+.gyrl{background:#17171b;border-radius:12px;margin:12px 0;overflow:hidden}
+.gyrl div{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #222227;cursor:pointer}
+.gyrl div:first-child{border-top:0}.gyrl div span{flex:1}
+.gytr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gytr span{background:#17171b;border:1px solid #26262c;border-radius:12px;padding:12px 8px;text-align:center;font-size:12.5px;color:#a1a1aa;cursor:pointer}
+.gytr span.on{border-color:#7c5cff;background:#1b1530;color:#fff}
+.gyfine{color:#6f6f78;font-size:12px;margin-top:22px}
+.gypath{display:flex;gap:0;overflow-x:auto;padding:26px 4px 6px;margin:8px 0 16px}
+.gypn{flex:1 0 120px;text-align:center;position:relative}
+.gypn:before{content:'';position:absolute;top:57px;left:0;right:0;height:3px;background:#26262c}
+.gypn.on:before{background:#7c5cff}
+.gypn:first-child:before{left:50%}.gypn:last-child:before{right:50%}
+.gypn i{width:46px;height:46px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:#151519;color:#6f6f78;position:relative}
+.gypn.on i{background:#1b1530;color:#c4b5fd;box-shadow:inset 0 0 0 2px #7c5cff}
+.gypn u{display:block;width:13px;height:13px;border-radius:50%;margin:0 auto 10px;background:#26262c;position:relative;text-decoration:none}
+.gypn.on u{background:#7c5cff}
+.gypn.here u{box-shadow:0 0 0 5px #7c5cff55}
+.gypn b{display:block;font-size:15px}.gypn small{color:#8b8b94}
+.gypn em{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#7c5cff;color:#fff;font-style:normal;font-size:11px;font-weight:600;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.gynext{background:radial-gradient(120% 140% at 50% 0,#2a1f57,#121215 70%);border-radius:20px;padding:22px;text-align:center}
+.gynext small{color:#a1a1aa}.gynext b{display:block;font-size:30px;font-style:italic;font-weight:900;margin:2px 0}
+.gynext .gypb{max-width:380px;margin:12px auto 0}
+.gybdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.gybdg div{background:#121215;border-radius:14px;padding:14px;opacity:.5}
+.gybdg div.on{opacity:1;box-shadow:inset 0 0 0 1px #7c5cff}
+.gybdg i{width:36px;height:36px;border-radius:50%;background:#1b1b20;display:grid;place-items:center;color:#8b8b94;margin-bottom:8px}
+.gybdg div.on i{background:#1b1530;color:#c4b5fd}
+.gybdg b{display:block;font-size:13.5px}.gybdg small{color:#a1a1aa;font-size:12px;line-height:1.35;display:block;margin-top:2px}
+.gyxp{color:#a1a1aa;line-height:1.8;padding-left:18px;margin:8px 0}
+.gyxp b{color:#fff}
+@media(min-width:901px) and (max-width:1599px){body[data-v=glitchy]:not(.cmin) .gypg{padding-right:330px}body[data-v=glitchy]:not(.cmin) .gygrid{grid-template-columns:minmax(0,1fr)}body[data-v=glitchy]:not(.cmin) .gyofp{grid-template-columns:minmax(0,1fr)}body[data-v=glitchy]:not(.cmin) .gyrp{position:static}}
+@media(max-width:1180px){.gygrid{grid-template-columns:minmax(0,1fr)}.gyofp{grid-template-columns:minmax(0,1fr)}.gyrp{position:static}.gysr{display:none}}
+@media(max-width:900px){.gy{grid-template-columns:minmax(0,1fr)}.gyside{display:none}.gylg2{display:flex!important;padding:0;font-size:16px}.gymnav{display:flex}.gypg{padding:12px 16px 260px}.gyoh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.gytk{display:none}.gylg2{flex:1}.gychip .rk{display:none}.gytop{padding:0 12px;gap:8px}.gytiles{grid-template-columns:1fr 1fr}.gytiles .gytile:first-child{grid-column:1/-1}.gybal{font-size:16px}.gysrc{display:none}.gyrow{gap:10px}.gyth{width:56px}.gyrow .nm b,.gyrow .vl b{font-size:15px}}
+/* quiz in the coach */
+.qw{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--acc);background:var(--accs);border-radius:8px;padding:6px 8px;margin:8px 0 2px;line-height:1.4}
+.qw svg{flex:none;margin-top:1px}
+.qo{display:grid;gap:6px;margin:10px 0 8px}
+.qb{min-height:36px;text-align:left;padding:7px 12px;border:1px solid #d6d6d8;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.qb:hover:not(:disabled){border-color:var(--acc);background:#fafaff}
+.qb.ok{border-color:#1a9b55;background:#e8f7ee;color:#11663a}
+.qb.no{border-color:#f3b3bd;background:#fdecef;color:#a3122b;text-decoration:line-through}
+.qb:disabled{cursor:default}.qb:disabled:not(.ok):not(.no){opacity:.5}
+.qx{font-size:12.5px;color:var(--ink2);margin:4px 0 10px;line-height:1.45}.qx.no{color:var(--err)}
+.qx b{color:#1a9b55}
+.qft{display:flex;align-items:center;gap:8px;margin-top:6px}.qft .sp{flex:1}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cmp2>div{border:1px solid var(--line);border-radius:10px;padding:12px}
+.cmp2 b{display:flex;align-items:center;gap:6px;margin-bottom:4px}.cmp2 span{font-size:13px;color:var(--ink2);line-height:1.45}
+.srct{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px;letter-spacing:.02em}
+.srct.tt{background:#eef0f3;color:#4e5560}.srct.gl{background:#efe9ff;color:#5b3fd6}
+.gyside2{font-size:13px;color:var(--ink2);display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.gyside2 b{color:var(--ink)}
+/* XP pops + home progress */
+#xp{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:130;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.xpp{background:#1b1530;color:#fff;border:1px solid #7c5cff;border-radius:20px;padding:6px 14px;font-weight:700;font-size:13px;box-shadow:0 6px 20px #0004;animation:xpin .25s ease-out,xpout .35s ease-in 1.7s forwards;white-space:nowrap}
+.xpp.big{background:#7c5cff}
+@keyframes xpin{from{opacity:0;transform:translateY(-8px)}}@keyframes xpout{to{opacity:0;transform:translateY(-8px)}}
+.prog{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0 0;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:8px 28px;align-items:center}
+.prog .pr1{display:flex;align-items:center;gap:12px}
+.prog .pr1>i{width:46px;height:46px;border-radius:50%;background:#efe9ff;color:#5b3fd6;display:grid;place-items:center;flex:none}
+.prog small{color:var(--ink2);font-size:12px;display:block}.prog .pr1 b{font-size:18px;display:block}
+.prog .pbar{height:6px;border-radius:3px;background:#ececf0;margin-top:8px;overflow:hidden;grid-column:1}.prog .pbar i{display:block;height:100%;background:#7c5cff;border-radius:3px}
+.prog .pbdg{grid-column:2;grid-row:1/3;display:flex;flex-wrap:wrap;gap:8px}
+.prog .pbdg span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:16px;background:#f4f4f6;color:#9a9aa3;font-size:12.5px;font-weight:600}
+.prog .pbdg span.on{background:#efe9ff;color:#5b3fd6}
+.prog .rs{grid-column:1/-1;font-size:12px}
+@media(max-width:760px){.prog{grid-template-columns:minmax(0,1fr)}.prog .pbdg{grid-column:1;grid-row:auto}}
+@media(max-width:600px){.cmp2{grid-template-columns:minmax(0,1fr)}}
+</style>
 <div id="coach"></div>
 <div class="tip" id="tip" hidden></div>
 <div id="home" hidden></div>
 <div id="toast"></div>
+<div id="xp" aria-live="polite"></div>
 
 <script>
 {
@@ -861,9 +1047,9 @@ const MACROS=['__CID__','__CID_NAME__','__AID__','__AID_NAME__','__CAMPAIGN_ID__
 const GOALN={value:'Value',conversion:'Conversion',lpv:'Landing page view',clicks:'Clicks',leads:'Leads',webeng:'Website engagements',conv:'Conversations'};
 
 const M={
- sales:{k:'sales',obj:'sales',title:'Launch a Sales campaign',sub:'Sales objective, Website destination, optimized for Clicks. Creatives come in with Spark codes. No pixel.',time:'About 10 minutes',
-  offer:{name:'Testerup',model:'CPA',unit:'first game install',payout:7,geo:'United States',aud:'25+ is ideal, not required',agesTxt:'25+',ages:['25-34','35-44','45-54','55+'],gender:'all',cap:100,budgetTxt:'Your call. TikTok\u2019s minimum is $20 a day.',link:'https://glitchy.go2cloud.org/aff_c?offer_id=1042&aff_id=5871',ctaFit:['Download','Install now','Play game','Learn more'],ints:['Games','Apps','Tech & Electronics'],cvr:.1},
-  cr:[{id:'s1',t:'I get paid to test new games (my setup)',d:'0:12',g:['#7f8cff','#2b2f7a'],ctr:1.15},{id:'s2',t:'3 apps that actually pay you to play',d:'0:09',g:['#5fd3c4','#1d6f66'],ctr:1.1},{id:'s3',t:'Make $500 a day just playing games, guaranteed',d:'0:07',g:['#ffd166','#b07d00'],risky:'Unrealistic earnings claims'},{id:'s4',t:'Day in my life testing mobile games',d:'0:15',g:['#c9a7ff','#5b3aa8'],ctr:1.05},{id:'s5',t:'Screen-record: installing my first test game',d:'0:06',g:['#9fe3a6','#2f7a3a'],ctr:.95},{id:'s6',t:'Rating games I got paid to try',d:'0:11',g:['#ff9fb6','#a8304f'],ctr:1.2}]},
+ sales:{k:'sales',obj:'sales',title:'Launch a Sales campaign',sub:'Sales objective, Website destination, optimized for Clicks. Creatives come in with Spark codes. No pixel. Then read your results in Glitchy.',time:'About 12 minutes',
+  offer:{name:'Shein $750 Flash Poll',full:'Rewards US - Flash Poll - Dynamic - Shein $750 Shopping',id:1229,cat:'Sweepstakes',model:'CPA',unit:'conversion',payout:8,geo:'United States',geos:['United States','United Kingdom','Australia','Canada'],aud:'Adults only, 18+',agesTxt:'18+',ages:['18-24','25-34','35-44','45-54','55+'],gender:'all',budgetTxt:'Your call. TikTok\u2019s minimum is $20 a day.',link:'https://giftclick.org/?offer_id=1229&aff_id=5871',lp:'rewardsgiantusa.com',ctaFit:['Learn more','Sign up','Check it out','Shop now'],ints:['Shopping','Apparel & Accessories','Beauty & Personal Care'],cvr:.09},
+  cr:[{id:'s1',t:'Trying the $750 Shein gift card poll',d:'0:12',g:['#ff9fb6','#a8304f'],ctr:1.15},{id:'s2',t:'POV: you found the Shein shopping poll',d:'0:09',g:['#c9a7ff','#5b3aa8'],ctr:1.1},{id:'s3',t:'FREE $750 Shein card for everyone, guaranteed',d:'0:07',g:['#ffd166','#b07d00'],risky:'Implies the prize is guaranteed'},{id:'s4',t:'Answering the one-question Shein poll',d:'0:15',g:['#7f8cff','#2b2f7a'],ctr:1.05},{id:'s5',t:'Screen-record: signing up step by step',d:'0:06',g:['#9fe3a6','#2f7a3a'],ctr:.95},{id:'s6',t:'What I’d buy with a $750 Shein card',d:'0:11',g:['#5fd3c4','#1d6f66'],ctr:1.2}]},
  lead:{k:'lead',obj:'lead',title:'Launch a Lead Gen campaign',sub:'Lead generation objective with a TikTok Instant Form. Creatives come in with Spark codes.',time:'About 12 minutes',
   offer:{name:'Brightroof Solar Quotes',model:'CPL',unit:'approved lead',payout:7.5,geo:'United States',aud:'Homeowners 35+',agesTxt:'35+',ages:['35-44','45-54','55+'],gender:'all',privacy:'https://brightroof-demo.com/privacy',budget:50,ctaFit:['Get quote','Sign up','Learn more','Apply now'],ints:['Home Improvement','Financial Services','Vehicles & Transportation'],cvr:.13},
   cr:[{id:'l1',t:'How much I save on power every month',d:'0:14',g:['#ffe9a8','#c98d00'],ctr:1.15},{id:'l2',t:'Roof drone shot + free quote',d:'0:08',g:['#c4e4ff','#246ea8'],ctr:1.05},{id:'l3',t:'Get FREE government solar panels today',d:'0:10',g:['#ffd2c2','#b6461f'],risky:'Misleading government affiliation'},{id:'l4',t:'My electricity bill, side by side',d:'0:09',g:['#d6f1d9','#33823f'],ctr:1.1},{id:'l5',t:'Street interview: would you go solar?',d:'0:13',g:['#e2d4ff','#6145b5'],ctr:1.2},{id:'l6',t:'Savings calculator screen-record',d:'0:07',g:['#dde2ea','#4e5a71'],ctr:.95}]}
@@ -872,7 +1058,7 @@ const M={
 M.spark={k:'spark',title:'Get a Spark code',sub:'Authorize your TikTok video as an ad on your phone, copy its code, then add it in Ads Manager.',time:'About 5 minutes',
  vid:{name:'Glitchy Demo',handle:'glitchy.demo',cap:'POV: you found a side hustle that actually pays',views:75,likes:13,g:['#8b72d6','#1f1a3a']}};
 const genCode=()=>{const b=new Uint8Array(47);crypto.getRandomValues(b);return '#'+btoa(String.fromCharCode(...b))};
-const ACCT={sales:['Play & Earn Daily','playandearn.daily'],lead:['Brightroof','brightroof.solar']};
+const ACCT={sales:['Haul Diaries','hauldiaries.daily'],lead:['Brightroof','brightroof.solar']};
 const freshPhone=()=>({scr:'feed',sheet:null,dlg:null,saving:false,toast:'',seen:{},cur:null,vs:{}});
 const vids=()=>S.m==='spark'?[{id:'spark',t:M.spark.vid.cap,g:M.spark.vid.g,views:75}]:((M[S.m]||{}).cr||[]).map((c,i)=>({id:c.id,t:c.t,g:c.g,views:[1204,312,2210,98,41,640][i]||75}));
 const VS=id=>S.ph.vs[id]||(S.ph.vs[id]={auth:false,per:'365',tmp:'365',only:false,disc:false,anchor:true,dirty:false,saved:false,hasCode:false,copied:false});
@@ -886,7 +1072,7 @@ function freshDraft(k){return{step:'campaign',reached:{campaign:true},
  g:{name:'Ad group '+stamp(),optLoc:'web',goal:k==='lead'?'leads':'conversion',locs:{web:false,form:true,dm:true},bid:'target',target:'',btype:'Daily',budget:'50.00',sched:'cont',tz:'(UTC-05:00) Eastern Standard Time (United States)',targeting:'auto',locations:['United States'],ages:['all'],gender:'all',lang:'All',interests:[],spending:'all',income:'All',inter:{organic:true,comments:true,downloads:true,sharing:true,block:false}},
  a:{name:'Ad name'+stampDash(),identity:'',url:'',utm:{utm_source:'',utm_id:'',utm_campaign:'',utm_medium:''},params:[],creatives:[],ctas:k==='lead'?['Send message',...CTAS.slice(0,10)]:CTAS.slice(0,10),form:null,tpl:null,autoImg:true,product:''}}}
 
-const S={codes:{},ph:freshPhone(),cl:freshCL(),clip:'',view:'home',m:null,d:null,launch:null,f:{},hints:true,ov:null,open:null,err:{},errSteps:{},ui:freshUI(),coachMin:false,tipHide:null};
+const S={codes:{},ph:freshPhone(),cl:freshCL(),clip:'',view:'home',m:null,d:null,launch:null,f:{},hints:true,ov:null,open:null,err:{},errSteps:{},ui:freshUI(),coachMin:false,tipHide:null,gy:{page:'home',range:'today',tv:'offers'},qz:null,run:{}};
 const getP=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S);
 const setP=(p,v)=>{const ks=p.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],S);o[last]=v};
 const E=k=>S.err[k]?' has-err':'';
@@ -939,7 +1125,7 @@ function tasks(){
  add('Get there','n2','Click + Create','This opens the 3-part setup: campaign, then ad group, then ad.','create',S.f.create);
  add('Campaign','c1',`Choose the ${OBJNAME[m.obj]} objective`,k==='sales'?'Sales is for offers that pay when someone buys or signs up on a website.':'Lead generation collects contact details with a form inside TikTok.','obj-'+m.obj,c.obj===m.obj);
  if(k==='sales')add('Campaign','c2','Pick Website as the sales destination','TikTok preselects TikTok Shop. Your traffic goes to a Glitchy tracking link, which is a website.','dest-web',c.dest==='web');
- add('Campaign','c3','Give the campaign a clear name',`Use a pattern you can read in reports, like OFFER_GEO_DATE. Example: ${k==='sales'?'Testerup_US_1207':'Brightroof_US_1204'}`,'camp-name',!c.nameAuto&&c.name.trim().length>=3);
+ add('Campaign','c3','Give the campaign a clear name',`Use a pattern you can read in reports, like OFFER_GEO_DATE. Example: ${k==='sales'?'Shein_US_1208':'Brightroof_US_1204'}`,'camp-name',!c.nameAuto&&c.name.trim().length>=3);
  add('Campaign','c4','Keep budget at ad group level','Ad group budget lets you control spend per test. Campaign budget is for later, when you scale winners.','budget-strategy',c.bs==='adgroup');
  add('Campaign','c5','Click Continue','Next: who sees your ad and how much you spend.','continue',d.reached.adgroup);
  if(k==='sales')add('Ad group','g1','Set the optimization goal to Clicks','Glitchy doesn’t use a pixel, so Conversion and Landing page view will throw errors. Clicks needs no data connection.','goal',g.goal==='clicks');
@@ -948,7 +1134,7 @@ function tasks(){
  add('Ad group','g2','Set bid strategy to Maximum results','Maximum results spends your budget while TikTok learns. A target cost set too low means your ads barely run.','bid',g.bid==='max');
  add('Ad group','g3',o.budget?`Set the daily budget (brief: $${o.budget})`:'Set a daily budget of at least $20','TikTok won’t accept less than 20.00 USD a day per ad group.','budget',g.btype==='Daily'&&parseFloat(g.budget)>=20);
  
- add('Ad group','g5',`Target ${o.geo} only`,`Check Locations under Audience targeting. The offer only pays for ${o.geo} traffic.`,['locations','demo','manual'],inGeo);
+ add('Ad group','g5',`Target ${o.geo} only`,`Check Locations under Audience targeting. ${o.geos&&o.geos.length>1?`The offer pays in ${o.geos.join(', ')}, but your proxy is in ${o.geo}, so run ${o.geo} only.`:`The offer only pays for ${o.geo} traffic.`}`,['locations','demo','manual'],inGeo);
  
  add('Ad group','g7','Click Continue','Last part: the ad itself.','continue',d.reached.ad);
  if(k==='sales')add('Ad','a1','Paste your tracking link into Website URL','Copy it from the Brief. Always use your Glitchy link, never the offer’s raw page. TikTok adds its own tracking parameters, so leave Build URL parameters alone.','url',a.url.trim().startsWith(o.link));
@@ -963,7 +1149,10 @@ function tasks(){
  add('Ad, continued','a4b','Select your post and click Save','Glitchy runs one creative per ad, so you always know which video made money.','creative',a.creatives.length===1);
  add('Ad, continued','a6','Click Publish all','TikTok reviews every new ad before it runs.','publish',!!L);
  add('Results','l1','Fast-forward 24 hours','Skip the review and the first day of spend.','ff',L&&L.day>=1);
- add('Results','l2','Read your debrief, then close it','See what worked and what cost you money.','debrief',S.f.deb);
+ if(k==='sales'){const Q=S.qz,live=!!(Q&&L&&Q.day===L.day&&!Q.fin),qa=live&&Q.on?Q.qs[Q.i]:null,inGy=S.view==='glitchy';let an=['ff'],tt,tp,id='l2';
+  if(qa){id='l2q'+Q.i;if(qa.at==='gy'&&!inGy){an=['gy-open'];tt='Open your Glitchy dashboard';tp='Conversions and earnings live in Glitchy. TikTok can’t see them without a pixel.'}else if(qa.at==='tt'&&inGy){an=['gy-back'];tt='Go back to TikTok Ads Manager';tp='Spend lives in TikTok Ads Manager.'}else{an=[qa.el];tt='Your answer is here';tp=qa.where}}
+  add('Results',id,`Answer the day-${Q&&L&&Q.day===L.day?Q.day:1} quiz`,'Read your numbers in TikTok and in Glitchy. The questions show up in this panel.',an,L&&L.day>=1&&!live);const lt=T[T.length-1];lt.tt=tt;lt.tp=tp}
+ add('Results','l3','Read your debrief, then close it','See what worked and what cost you money.','debrief',S.f.deb);
  return T;
 }
 
@@ -997,10 +1186,10 @@ function homeHTML(){
  return `<div class="hm"><div class="hbar"><span class="logo">G</span>Glitchy Ads Lab</div>
  <h1 class="htitle">Launch your first TikTok campaign here, before you spend a dollar</h1>
  <p class="hsub">Every mission copies the real tools click for click: TikTok Ads Manager, the TikTok app, NodeMaven and AdsPower. Start with the proxy profile, then get a Spark code and launch.</p>
- <div class="mcards"><div class="mc"><div class="mini" aria-hidden="true"><div class="mini-dk"><div class="w1"><i></i><u><span class="t"></span><span></span><span></span><span></span></u></div><div class="w2"><span></span><span></span><span></span><em></em></div><div class="dkb"></div></div></div><div class="mcb"><h3>${M.proxy.title}</h3><p>${M.proxy.sub}</p><p class="sm">${M.proxy.time} · NodeMaven + AdsPower</p><button class="btn pri big" data-a="start" data-v="proxy">Start mission</button></div></div>${card('sales','Sales','Sales destination')}${card('lead','Lead generation','Instant Form')}<div class="mc"><div class="mini" aria-hidden="true" style="display:grid;place-items:center"><div class="mini-ph"><div class="r"><span>Ad authorization</span><i class="on"></i></div><div class="r"><span>Video code</span><em>Manage</em></div><div class="r"><span>Only show as ads</span><i class="on"></i></div></div></div><div class="mcb"><h3>${M.spark.title}</h3><p>${M.spark.sub}</p><p class="sm">${M.spark.time} · TikTok app + Ads Manager</p><button class="btn pri big" data-a="start" data-v="spark">Start mission</button></div></div></div>
+ ${progHTML()}<div class="mcards"><div class="mc"><div class="mini" aria-hidden="true"><div class="mini-dk"><div class="w1"><i></i><u><span class="t"></span><span></span><span></span><span></span></u></div><div class="w2"><span></span><span></span><span></span><em></em></div><div class="dkb"></div></div></div><div class="mcb"><h3>${M.proxy.title}</h3><p>${M.proxy.sub}</p><p class="sm">${M.proxy.time} · NodeMaven + AdsPower</p><button class="btn pri big" data-a="start" data-v="proxy">Start mission</button></div></div>${card('sales','Sales','Sales destination')}${card('lead','Lead generation','Instant Form')}<div class="mc"><div class="mini" aria-hidden="true" style="display:grid;place-items:center"><div class="mini-ph"><div class="r"><span>Ad authorization</span><i class="on"></i></div><div class="r"><span>Video code</span><em>Manage</em></div><div class="r"><span>Only show as ads</span><i class="on"></i></div></div></div><div class="mcb"><h3>${M.spark.title}</h3><p>${M.spark.sub}</p><p class="sm">${M.spark.time} · TikTok app + Ads Manager</p><button class="btn pri big" data-a="start" data-v="spark">Start mission</button></div></div></div>
  <div class="hmode"><b>Mode</b><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided, with hints</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode, no hints</span></div></div>
- <div class="hw"><div>${ic('camp',22)}<div><b>Same screens as TikTok</b><p>Same menus, field names and button positions, so nothing moves when you switch to the real thing.</p></div></div><div>${ic('target',22)}<div><b>A coach points at the next click</b><p>Every step explains why, in Glitchy terms: proxies, Spark codes, tracking links, GEOs, no pixel.</p></div></div><div>${ic('ff',22)}<div><b>Fast-forward to results</b><p>See spend, conversions, payout and profit, plus what to fix next time.</p></div></div></div>
- <p class="fine">Layouts copied from TikTok Ads Manager, NodeMaven and AdsPower as of December 2026. Training tool by Glitchy, not affiliated with any of them. Offers, accounts and results are made up.</p></div>`;
+ <div class="hw"><div>${ic('camp',22)}<div><b>Same screens as TikTok</b><p>Same menus, field names and button positions, so nothing moves when you switch to the real thing.</p></div></div><div>${ic('target',22)}<div><b>A coach points at the next click</b><p>Every step explains why, in Glitchy terms: proxies, Spark codes, tracking links, GEOs, no pixel.</p></div></div><div>${ic('ff',22)}<div><b>Fast-forward, then read your numbers</b><p>Compare TikTok with a practice Glitchy dashboard, answer a quick quiz, and earn XP and badges.</p></div></div></div>
+ <p class="fine">Layouts copied from TikTok Ads Manager, NodeMaven and AdsPower as of December 2026. Training tool by Glitchy, not affiliated with any of them. The Sales mission uses a real Glitchy offer. Accounts and results are made up.</p></div>`;
 }
 
 /* ---------- dashboard ---------- */
@@ -1026,7 +1215,7 @@ function campsHTML(){
   const d=L.d,m=M[L.m],t=tot(L),day=L.day,unit=L.m==='sales'?'Clicks':'Leads';
   const st=day===0?['In review','rev']:t.spend>0?['Active','']:['Not delivering','nd'];
   const nums=(s)=>{const cpc=s.clicks?s.spend/s.clicks:0,cpm=s.imp?s.spend/s.imp*1000:0,ctr=s.imp?s.clicks/s.imp*100:0,cpr=s.res?s.spend/s.res:0;return day?`<td class="r">${fmt(s.spend)}</td><td class="r">${fmt(cpc)}</td><td class="r">${fmt(cpm)}</td><td class="r">${fint(s.imp)}</td><td class="r">${fint(s.clicks)}</td><td class="r">${fmt(ctr)}%</td><td class="r">${fint(s.res)}</td><td class="r">${fmt(cpr)}</td>`:'<td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0</td><td class="r">0</td><td class="r">0.00%</td><td class="r">0</td><td class="r">0.00</td>'};
-  const head=`<thead><tr><th></th><th>Name</th><th>Status</th><th class="r">Budget</th><th class="r">Cost</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Impressions</th><th class="r">Clicks</th><th class="r">CTR</th><th class="r">Results (${unit})</th><th class="r">Cost per result</th></tr></thead>`;
+  const head=`<thead><tr><th></th><th>Name</th><th>Status</th><th class="r">Budget</th><th class="r" data-tip="tt-cost">Cost</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Impressions</th><th class="r">Clicks</th><th class="r">CTR</th><th class="r">Results (${unit})</th><th class="r">Cost per result</th></tr></thead>`;
   const tg=`<td><span class="tog on"></span></td>`;
   let rows='';
   if(tab==='campaign')rows=`<tr>${tg}<td class="nm"><span class="lnk">${esc(d.c.name)}</span><small>ID: 18836${L.seed}01 · ${OBJNAME[d.c.obj]}</small></td><td><span class="st ${st[1]}">${st[0]}</span></td><td class="r">No limit</td>${nums(t)}</tr>`;
@@ -1036,7 +1225,7 @@ function campsHTML(){
     return `<tr>${tg}<td class="nm"><span class="lnk">${esc(d.a.name)}_${i+1}</span><small>${esc(c.t)}</small></td><td><span class="st ${sst[1]}">${sst[0]}</span>${rej?`<small style="display:block;color:var(--err)">${esc(c.risky)}</small>`:''}</td><td class="r">-</td>${nums(s)}</tr>`}).join('')}
   body=`<div class="tblw"><table>${head}<tbody>${rows}</tbody></table></div>`;
  }
- const sim=L?`<div class="sim">${ic('bulb',18)}<b>Simulator</b><span>Day ${L.day} · ${L.day?'Results updated':'Your ads are in review'}</span><span class="sp"></span><button class="btn" data-a="deb" data-tip="debrief" ${L.day?'':'disabled'}>View debrief</button><button class="btn pri" data-a="ff" data-tip="ff">${ic('ff',16)} Fast-forward 24h</button></div>`:'';
+ const sim=L?`<div class="sim">${ic('bulb',18)}<b>Simulator</b><span>Day ${L.day} · ${L.day?'Results updated':'Your ads are in review'}</span><span class="sp"></span>${L.m==='sales'?`<button class="btn" data-a="gyOpen" data-tip="gy-open">${pxi('tag',16)} Glitchy dashboard</button>`:''}<button class="btn" data-a="deb" data-tip="debrief" ${L.day?'':'disabled'}>View debrief</button><button class="btn pri" data-a="ff" data-tip="ff">${ic('ff',16)} Fast-forward 24h</button></div>`:'';
  const draft=S.d?`<div class="dbn">${ic('info',18)}<span>Unpublished draft: <b>${esc(S.d.c.name||'Untitled campaign')}</b></span><span class="sp"></span><button class="btn sm" data-a="resume">Continue editing</button></div>`:'';
  return `<div class="pg"><div class="ph"><h1 class="h1">Campaigns</h1><span class="sp"></span><div class="split"><button class="btn pri" data-a="create" data-tip="create">${ic('plus',16)} Create</button><button class="btn pri sq" data-a="toast" data-v="More create options (templates, bulk import) aren’t part of the simulator.">${ic('down',16)}</button></div></div>
  ${sim}${draft}<div class="card"><div class="fbar"><div class="srch">${ic('search',16)} Search & filter (/) | Tips: Search by name, ID, settings, metrics, or other filters</div><div class="fb">Last 7 days ${ic('cal',16)}</div><div class="fb">${ic('cols',16)} Custom columns ${ic('down',14)}</div><div class="fb">Breakdown ${ic('down',14)}</div><div class="fb">${ic('refresh',16)}</div></div>
@@ -1188,9 +1377,9 @@ function briefHTML(){
  const m=M[S.m],o=m.offer,cp=v=>`<div class="cpy"><input class="inp" readonly value="${esc(v)}" aria-label="Copy value"><button class="btn" data-a="copy" data-v="${esc(v)}">${ic('copy',16)} Copy</button></div>`;
  return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>${m.title}</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
  <p class="mut">You’re a Glitchy affiliate running the offer below. Build the campaign in Ads Manager like you would for real. Nothing here spends money.</p>
- <div class="offer"><div>Offer</div><div><b>${o.name}</b></div><div>Payout</div><div>$${fmt(o.payout)} per ${o.unit} (${o.model})</div><div>GEO</div><div>${o.geo} only</div><div>Audience</div><div>${o.aud}</div>${o.cap?`<div>Daily cap</div><div>${o.cap} conversions a day</div>`:''}<div>Daily budget</div><div>${o.budget?'$'+o.budget:o.budgetTxt}</div>
- ${S.m==='sales'?`<div>Tracking link</div><div>${cp(o.link)}</div>`:`<div>Privacy policy</div><div>${cp(o.privacy)}</div>`}<div>TikTok account</div><div>@${ACCT[S.m][1]}, on your phone. You\u2019ll get the Spark code there when you add the creative.</div>}<div>Pixel</div><div>Not used. Glitchy tracks results on its side.</div></div>
- <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to Ads Manager'}</button></div><p class="fine">Made-up offer for practice. You can reopen this brief from the coach.</p></div>`;
+ <div class="offer"><div>Offer</div><div><b>${o.name}</b></div>${o.full?`<div>Find it in</div><div>Glitchy → Offers → ${esc(o.full)}</div>`:''}<div>Payout</div><div>$${fmt(o.payout)} per ${o.unit} (${o.model})</div><div>GEO</div><div>${o.geos&&o.geos.length>1?`${o.geo} in this mission. The offer also pays in ${o.geos.filter(x=>x!==o.geo).join(', ')}.`:o.geo+' only'}</div><div>Audience</div><div>${o.aud}</div>${o.cap?`<div>Daily cap</div><div>${o.cap} conversions a day</div>`:''}<div>Daily budget</div><div>${o.budget?'$'+o.budget:o.budgetTxt}</div>
+ ${S.m==='sales'?`<div>Tracking link</div><div>${cp(o.link)}</div>`:`<div>Privacy policy</div><div>${cp(o.privacy)}</div>`}<div>TikTok account</div><div>@${ACCT[S.m][1]}, on your phone. You\u2019ll get the Spark code there when you add the creative.</div><div>Pixel</div><div>Not used. Glitchy tracks results on its side.</div></div>
+ <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to Ads Manager'}</button></div><p class="fine">${S.m==='sales'?'Real offer from the Glitchy catalog (December 2026). The ad account, results and money are made up.':'Made-up offer for practice.'} You can reopen this brief from the coach.</p></div>`;
 }
 function paramsHTML(){
  const o=S.ov,url=S.d.a.url.trim()||'https://';
@@ -1243,11 +1432,13 @@ function debHTML(){
  const prof=r.rev-r.spend,roi=r.spend?prof/r.spend*100:0,tp=t.rev-t.spend;
  const ord={bad:0,warn:1,ok:2},notes=[...r.notes].sort((a,b)=>ord[a.t]-ord[b.t]);
  return `<div class="mbg" data-a="close"></div><div class="mod wide" role="dialog" aria-label="Debrief"><div class="mh"><div><div class="csec">Day ${L.day} debrief</div><h2>${!r.spend?'Your ad didn\u2019t run today':prof>=0?'You made money today':'You lost money today'}</h2><p class="mut sm">${o.name} · $${fmt(o.payout)} per ${o.unit}</p></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
- <div class="kp"><div class="kpc"><div class="kl">Spent on TikTok</div><div class="kv2">$${fmt(r.spend)}</div></div><div class="kpc"><div class="kl">${sales?'Conversions credited to you':'Leads approved'}</div><div class="kv2">${fint(r.conv)}</div>${sales?'':`<div class="ks">${fint(r.res)} submitted</div>`}</div><div class="kpc"><div class="kl">Payout earned</div><div class="kv2">$${fmt(r.rev)}</div></div><div class="kpc ${!r.spend?'':prof>=0?'pos':'neg'}"><div class="kl">Profit</div><div class="kv2">${prof<0?'−':''}$${fmt(Math.abs(prof))}</div><div class="ks">ROI ${roi>=0?'':'−'}${fmt(Math.abs(roi),0)}%</div></div></div>
+ <div class="kp"><div class="kpc"><div class="kl">${sales?'Spent<span class="srct tt">TikTok</span>':'Spent on TikTok'}</div><div class="kv2">$${fmt(r.spend)}</div></div><div class="kpc"><div class="kl">${sales?'Conversions<span class="srct gl">Glitchy</span>':'Leads approved'}</div><div class="kv2">${fint(r.conv)}</div>${sales?'':`<div class="ks">${fint(r.res)} submitted</div>`}</div><div class="kpc"><div class="kl">${sales?'Earned<span class="srct gl">Glitchy</span>':'Payout earned'}</div><div class="kv2">$${fmt(r.rev)}</div></div><div class="kpc ${!r.spend?'':prof>=0?'pos':'neg'}"><div class="kl">Profit</div><div class="kv2">${prof<0?'−':''}$${fmt(Math.abs(prof))}</div><div class="ks">ROI ${roi>=0?'':'−'}${fmt(Math.abs(roi),0)}%</div></div></div>
  <div class="ttk"><span>TikTok side:</span><span>Impressions <b>${fint(r.imp)}</b></span><span>Clicks <b>${fint(r.clicks)}</b></span><span>CTR <b>${fmt(r.imp?r.clicks/r.imp*100:0)}%</b></span><span>CPC <b>$${fmt(r.clicks?r.spend/r.clicks:0)}</b></span><span>CPM <b>$${fmt(r.imp?r.spend/r.imp*1000:0)}</b></span></div>
+ ${sales?`<div class="ttk"><span>Glitchy side:</span><span>Clicks <b>${fint(r.gclk||0)}</b></span><span>Conversions <b>${fint(r.conv)}</b></span><span>CVR <b>${fmt(r.gclk?r.conv/r.gclk*100:0)}%</b></span><span>EPC <b>$${fmt(r.gclk?r.rev/r.gclk:0)}</b></span></div>`:''}
+ ${sales&&S.qz&&S.qz.day===L.day&&S.qz.fin&&!S.qz.skip?`<p class="sm mut" style="margin-top:10px">Quiz: ${S.qz.first}/${S.qz.qs.length} right on the first try${S.qz.xp?` · +${S.qz.xp} XP`:''}</p>`:''}
  ${L.day>1?`<p class="sm mut">After ${L.day} days: spent $${fmt(t.spend)}, earned $${fmt(t.rev)}, profit ${tp<0?'−':''}$${fmt(Math.abs(tp))}.</p>`:''}
  <h3 style="margin:18px 0 0">What happened</h3><ul class="notes">${notes.map(n=>`<li class="${n.t}">${ic(n.t==='ok'?'check':'warn',18)}<div><b>${esc(n.h)}</b><p>${esc(n.p)}</p></div></li>`).join('')}</ul>
- <div class="mf"><button class="btn" data-a="home">Missions</button><button class="btn" data-a="retry">Retry mission</button><span class="sp"></span><button class="btn" data-a="close">Close</button><button class="btn pri" data-a="ffd">${ic('ff',16)} Next day</button></div>
+ <div class="mf"><button class="btn" data-a="home">Missions</button><button class="btn" data-a="retry">Retry mission</button><span class="sp"></span>${sales?`<button class="btn" data-a="gyOpen">Glitchy dashboard</button>`:''}<button class="btn" data-a="close">Close</button><button class="btn pri" data-a="ffd">${ic('ff',16)} Next day</button></div>
  <p class="fine">Simulated numbers from typical ranges, with some randomness. Real results depend on the offer, creative and market.</p></div>`;
 }
 /* ---------- phone (TikTok app) ---------- */
@@ -1321,7 +1512,7 @@ function authHTML(){
  <div class="row" style="justify-content:space-between;margin-top:8px"><span class="mut sm" id="authn">${n}/20 codes</span>${S.clip&&!o.text.trim()?`<span class="chip add" data-a="pasteClip">${ic('copy',12)} Paste copied code</span>`:''}</div>
  <div class="mf"><span class="lnk sm" data-a="authHelp">How do I get TikTok post code?</span><span class="sp"></span><button class="btn" data-a="close">Cancel</button><button class="btn pri" id="authgo" data-a="authGo" ${o.text.trim()?'':'disabled'}>Continue</button></div></div>`;
 }
-function ovHTML(){const o=S.ov;if(!o)return'';return({auth:authHTML,brief:briefHTML,params:paramsHTML,cr:crHTML,form:formHTML,pub:pubHTML,review:reviewHTML,deb:debHTML,pxdeb:pxdebHTML,gophone:gophoneHTML,gopc:gopcHTML}[o.t]||(()=>''))()}
+function ovHTML(){const o=S.ov;if(!o)return'';return({auth:authHTML,brief:briefHTML,params:paramsHTML,cr:crHTML,form:formHTML,pub:pubHTML,review:reviewHTML,deb:debHTML,pxdeb:pxdebHTML,day:dayHTML,gophone:gophoneHTML,gopc:gopcHTML}[o.t]||(()=>''))()}
 
 /* ---------- simulation ---------- */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1335,9 +1526,11 @@ function simDay(L){
  else note('ok','Maximum results let TikTok spend and learn','Your budget went out, so the algorithm could find the right people.');
  const aud=audience(g);let cpmF=1;
  if(aud<1e6){cpmF=1.5;deliv*=.6;note('warn','Your audience was too narrow',`About ${short(aud)} people. Small audiences cost more per 1,000 views and spend slowly. Remove some interests or widen ages.`)}
- const tl=g.locations.reduce((s,l)=>s+locSize(l),0),share=g.locations.includes(o.geo)&&tl?locSize(o.geo)/tl:0;
- if(share===0)note('bad','Wrong GEO','The offer only pays for '+o.geo+' traffic, and you didn’t target it. Every conversion was worth $0.');
+ const okG=o.geos||[o.geo],tl=g.locations.reduce((s,l)=>s+locSize(l),0),share=tl?g.locations.filter(l=>okG.includes(l)).reduce((s,l)=>s+locSize(l),0)/tl:0;
+ if(share===0)note('bad','Wrong GEO',`The offer only pays for ${okG.join(', ')} traffic, and you didn’t target it. Every conversion was worth $0.`);
  else if(share<1)note('bad','You paid for traffic outside the offer GEO',`${Math.round((1-share)*100)}% of your spend went to countries this offer doesn’t pay for.`);
+ else if(!g.locations.includes(o.geo))note('warn',`You ran ${g.locations.join(', ')}`,`The offer pays there, but your proxy and ad account are set up for ${o.geo}. Run the campaign in the same country as the proxy.`);
+ else if(g.locations.length>1)note('warn','More than one country in one campaign',`Run one country per campaign, the same one as your proxy (${o.geo}), so you can see which GEO makes money.`);
  else note('ok','GEO matches the offer',`All your spend went to ${o.geo}.`);
  let ageF=1;
  if(g.targeting!=='manual')note('ok','Automatic targeting','TikTok looked for the people most likely to convert. Glitchy doesn\u2019t force an audience.');
@@ -1352,7 +1545,7 @@ function simDay(L){
  const learn=day===1?.85:day===2?.93:1;
  if(day<3&&ok.length)note('warn','Still in the learning phase',day===1?'Day one is the most expensive day. TikTok is still learning who converts, so costs usually drop over the next days.':'Costs are dropping as TikTok learns. Give a new ad group about 3 days before you judge it.');
  const ctr=(sales?.014:.011)*crF*ctaF*intF*learn*R(.9,1.1),clicks=imp*ctr;
- let res,conv,rev;
+ let res,conv,rev,gclk=0;
  if(sales){
   res=clicks;
   const credited=a.url.trim().startsWith(o.link);
@@ -1360,6 +1553,7 @@ function simDay(L){
   if(o.cap&&conv>o.cap){note('warn',`You hit the ${o.cap}-conversion daily cap`,`${conv-o.cap} conversions went over the cap and weren\u2019t paid. Lower the budget or ask your AM for a cap raise.`);conv=o.cap}
   if(!credited){note('bad','Your Website URL isn’t your Glitchy link','Sales may have happened, but none were tracked to you. Always paste your tracking link exactly.');conv=0}
   rev=conv*o.payout;
+  gclk=credited?Math.max(conv,Math.round(clicks*R(.82,.92))):0;
  }else{
   const f=a.form||{type:'volume',q:{}},intent=f.type==='intent';
   res=Math.round(clicks*o.cvr*(intent?.75:1)*ageF*learn*R(.85,1.15)*share);
@@ -1370,7 +1564,7 @@ function simDay(L){
   if(d.g.locs.dm)note('warn','Direct messages were on','Some people messaged instead of filling the form. Nobody answered, so those leads were lost.');
   rev=conv*o.payout;
  }
- return{spend,imp,clicks,res,conv,rev,notes:N};
+ return{spend,imp,clicks,res,conv,rev,gclk,notes:N};
 }
 
 /* ---------- validation ---------- */
@@ -1416,7 +1610,7 @@ const top0=()=>scrollTo(0,0);
 const SECSTEP={Campaign:'campaign','Ad group':'adgroup',Ad:'ad','Spark code':'ad','Ad, continued':'ad'};
 function gate(){if(!S.hints||!S.d)return false;const st=S.d.step,c=tasks().find(t=>!t.done&&SECSTEP[t.sec]===st&&!['continue','publish'].includes(t.a[0]));if(!c)return false;S.tipHide=null;toast('Coach: first, '+c.t.charAt(0).toLowerCase()+c.t.slice(1)+'.');ACT.showme();return true}
 const ACT={
- start(v){if(v==='proxy'){pxTok++;Object.assign(S,{m:'proxy',px:freshPX(),clip:'',d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:'desktop',ov:{t:'brief',first:1}});render();top0();return}
+ start(v){S.qz=null;S.run={};S.rp=false;S.gy=freshGY();if(v==='proxy'){pxTok++;Object.assign(S,{m:'proxy',px:freshPX(),clip:'',d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:'desktop',ov:{t:'brief',first:1}});render();top0();return}
   S.codes=M[v].cr?Object.fromEntries(M[v].cr.map(c=>[c.id,genCode()])):{spark:genCode()};S.pcState=null;Object.assign(S,{ph:freshPhone(),cl:freshCL(),clip:'',m:v,d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:v==='spark'?'phone':'dashboard',ov:{t:'brief',first:1},ui:freshUI()});render();top0()},
  home(){S.view='home';S.ov=null;S.open=null;render();top0()},
  retry(){ACT.start(S.m)},
@@ -1424,7 +1618,7 @@ const ACT={
  hints(){S.hints=!S.hints;render()},
  coachMin(){S.coachMin=!S.coachMin;coach();placeTip()},
  brief(){S.ov={t:'brief',back:S.ov&&['cr','auth','params'].includes(S.ov.t)?S.ov:null};render()},
- close(){if(!S.ov)return;if(S.ov.t==='deb')S.f.deb=true;if(S.ov.t==='pxdeb'&&S.px)S.px.f.deb=true;if(S.ov.t==='pub'||S.ov.t==='review')return;S.ov=S.ov.back||null;render()},
+ close(){if(!S.ov)return;if(S.ov.t==='day'){ACT.qzGo();return}if(S.ov.t==='deb'){S.f.deb=true;if(S.qz)S.qz.debSeen=true}if(S.ov.t==='pxdeb'&&S.px)S.px.f.deb=true;if(S.ov.t==='pub'||S.ov.t==='review')return;S.ov=S.ov.back||null;render()},
  tipHide(){const c=tasks().find(t=>!t.done);S.tipHide=c&&c.id;placeTip()},
  showme(){S.tipHide=null;const c=tasks().find(t=>!t.done);if(!c)return;
   if(S.m==='proxy'){pxShowme(c);return}
@@ -1501,7 +1695,7 @@ const ACT={
  next(){if(gate())return;const d=S.d,st=d.step,e=validate(st);if(Object.keys(e).length)return showErrors(st,e);S.errSteps[st]=false;const nx=st==='campaign'?'adgroup':'ad';d.reached[nx]=true;d.step=nx;S.err={};S.open=null;render();top0()},
  publish(){if(gate())return;for(const st of['campaign','adgroup','ad']){const e=validate(st);if(Object.keys(e).length)return showErrors(st,e);S.errSteps[st]=false}
   S.err={};S.open=null;S.ov={t:'pub'};render();
-  setTimeout(()=>{S.launch={m:S.m,d:JSON.parse(JSON.stringify(S.d)),day:0,days:[],seed:Math.floor(Math.random()*9e5)+1e5};S.d=null;S.view='campaigns';S.ui.ctab='campaign';S.ov={t:'review'};render();top0()},1300)},
+  setTimeout(()=>{S.launch={m:S.m,d:JSON.parse(JSON.stringify(S.d)),day:0,days:[],seed:Math.floor(Math.random()*9e5)+1e5};S.d=null;S.view='campaigns';S.ui.ctab='campaign';S.ov={t:'review'};render();top0();mDone(S.m,60);badge('launch');if(!S.hints)badge('solo')},1300)},
  goCamps(){S.ov=null;S.view='campaigns';S.ui.ctab='campaign';render();top0()},
  exit(){S.view='campaigns';S.open=null;render();top0()},
  delDraft(){S.d=null;S.view='campaigns';S.open=null;S.err={};S.errSteps={};render();toast('Draft deleted');top0()},
@@ -1522,17 +1716,19 @@ const ACT={
  formSave(){const f=S.ov.f,fe={};if(!f.name.trim())fe.name='Enter a form name';if(!Object.values(f.q).some(Boolean))fe.q='Add at least 1 question';if(!f.privacy.trim())fe.privacy='Enter a privacy policy URL';else if(!/^https:\/\/\S+\.\S+/.test(f.privacy.trim()))fe.privacy='Enter a valid URL that starts with https://';
   S.ov.fe=fe;if(Object.keys(fe).length){render();return}S.d.a.form={...f,q:{...f.q}};delete S.err.form;S.ov=null;render();toast('Instant Form saved')},
  tplNew(){S.d.a.tpl={name:'Template generated '+stampDash().slice(0,16)};delete S.err.tpl;render();toast('Message template created and reviewed')},
- ff(){const L=S.launch;if(!L)return;L.day++;L.days.push(simDay(L));S.view='campaigns';S.ov={t:'deb'};render()},
+ ff(){const L=S.launch;if(!L)return;L.day++;const r=simDay(L);L.days.push(r);if(S.view!=='glitchy')S.view='campaigns';dayAwards(L,r);
+  if(L.m==='sales'&&r.spend>0){S.qz=mkQuiz(L);S.ov={t:'day'}}else{S.qz=null;L.qd=L.qd||{};L.qd[L.day]=1;S.ov={t:'deb'}}render()},
  ffd(){S.f.deb=true;ACT.ff()},
- deb(){if(S.launch&&S.launch.day){S.ov={t:'deb'};render()}},
+ deb(){if(S.launch&&S.launch.day){if(S.qz)S.qz.debSeen=true;S.ov={t:'deb'};render()}},
  copy(v){S.clip=v;const done=()=>toast('Copied');try{navigator.clipboard.writeText(v).then(done,()=>toast('Copy was blocked. Select the text and copy it yourself.'))}catch(e){toast('Copy was blocked. Select the text and copy it yourself.')}}
 };
 
 /* ---------- coach & tips ---------- */
 function coach(){
- const el=$('#coach');if(S.view==='home'||!S.m){el.innerHTML='';return}
- const T=tasks(),cur=T.find(t=>!t.done),dn=T.filter(t=>t.done).length,secs=[...new Set(T.map(t=>t.sec))];
- const now=cur?(S.hints?`<div class="csec">${esc(cur.sec)}</div><div class="ct">${esc(cur.t)}</div><div class="cp">${esc(cur.tip)}</div><button class="lnk showme" data-a="showme">Show me ${ic('right',14)}</button>`:`<div class="csec">Test mode</div><div class="ct">No hints</div><div class="cp">Build it from the brief. The debrief tells you what you missed.</div>`):`<div class="csec">Done</div><div class="ct">Mission complete</div><div class="cp">${S.m==='spark'?'Your video is authorized in Ads Manager. In a campaign, pick it under TikTok posts when you add creatives.':S.m==='proxy'?pxDoneText():'Fast-forward more days, retry in test mode, or try another mission.'}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="retry">Retry</button><button class="btn sm pri" data-a="start" data-v="${S.m==='sales'?'lead':'sales'}">${S.m==='spark'||S.m==='proxy'?'Sales mission':'Other mission'}</button></div>`;
+ const el=$('#coach');document.body.classList.toggle('cmin',!!S.coachMin||S.view==='home'||!S.m);if(S.view==='home'||!S.m){el.innerHTML='';return}
+ const T=tasks(),cur=T.find(t=>!t.done),dn=T.filter(t=>t.done).length,secs=[...new Set(T.map(t=>t.sec))];progAwards(T,cur);
+ const QZ=S.qz,quiz=!!(QZ&&QZ.on&&S.launch&&QZ.day===S.launch.day&&(!QZ.fin||!QZ.debSeen));
+ const now=quiz?qzHTML():cur?(S.hints?`<div class="csec">${esc(cur.sec)}</div><div class="ct">${esc(cur.t)}</div><div class="cp">${esc(cur.tip)}</div><button class="lnk showme" data-a="showme">Show me ${ic('right',14)}</button>`:`<div class="csec">Test mode</div><div class="ct">No hints</div><div class="cp">Build it from the brief. The debrief tells you what you missed.</div>`):`<div class="csec">Done</div><div class="ct">Mission complete</div><div class="cp">${S.m==='spark'?'Your video is authorized in Ads Manager. In a campaign, pick it under TikTok posts when you add creatives.':S.m==='proxy'?pxDoneText():'Fast-forward more days, retry in test mode, or try another mission.'}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="retry">Retry</button><button class="btn sm pri" data-a="start" data-v="${S.m==='sales'?'lead':'sales'}">${S.m==='spark'||S.m==='proxy'?'Sales mission':'Other mission'}</button></div>`;
  const list=S.hints?`<ul class="cl">${secs.map(s=>{const ts=T.filter(t=>t.sec===s),n=ts.filter(t=>t.done).length;return `<li class="gh"><span>${esc(s)}</span><span>${n}/${ts.length}</span></li>`+(cur&&s===cur.sec?ts.map(t=>`<li class="${t.done?'d':t===cur?'c':''}"><span class="dot">${t.done?ic('check',10):''}</span>${esc(t.t)}</li>`).join(''):'')}).join('')}</ul>`:'';
  el.innerHTML=`<div class="coach ${S.coachMin?'min':''}"><div class="chd" data-a="coachMin" role="button" tabindex="0"><span class="cdot"></span><b>${esc(M[S.m].title)}</b><span class="cn">${dn}/${T.length}</span>${ic(S.coachMin?'up':'down',16)}</div><div class="cpb"><i style="width:${Math.round(dn/T.length*100)}%"></i></div><div class="cbody">${now}${list}</div><div class="cft"><button class="btn sm" data-a="brief">Brief</button>${S.m==='spark'||S.f.crOpened||S.f.phone?`<button class="btn sm ${S.view==='phone'?'pri':''}" data-a="dev" data-v="phone" data-tip="dev-phone">Phone</button><button class="btn sm ${S.view!=='phone'?'pri':''}" data-a="dev" data-v="pc" data-tip="dev-pc">Computer</button>`:`<button class="btn sm" data-a="hints">Hints: ${S.hints?'on':'off'}</button>`}<span class="sp"></span><button class="btn sm" data-a="home">Missions</button></div></div>`;
 }
@@ -1548,7 +1744,7 @@ function placeTip(fromRender){
  if(fromRender===true&&cur.id!==lastCur){lastCur=cur.id;const r0=el.getBoundingClientRect();if(r0.top<72||r0.bottom>innerHeight-90)el.scrollIntoView({block:'center',behavior:'smooth'})}
  if(S.open||S.tipHide===cur.id){tip.hidden=true;return}
  const r=el.getBoundingClientRect();if(r.bottom<64||r.top>innerHeight){tip.hidden=true;return}
- tip.innerHTML=`<div class="tt">${esc(cur.t)}</div><div class="tp">${esc(cur.tip)}</div><button class="tx" data-a="tipHide">Got it</button>`;tip.hidden=false;
+ tip.innerHTML=`<div class="tt">${esc(cur.tt||cur.t)}</div><div class="tp">${esc(cur.tp||cur.tip)}</div><button class="tx" data-a="tipHide">Got it</button>`;tip.hidden=false;
  const tw=tip.offsetWidth,th=tip.offsetHeight,ph=el.closest('.mph');
  if(ph){const pr=ph.getBoundingClientRect(),cy=r.top+r.height/2;let lx=null,sd='';if(pr.left-tw-18>=8){lx=pr.left-tw-18;sd='right'}else if(pr.right+tw+18<=innerWidth-8){lx=pr.right+18;sd='left'}
   if(lx!==null){const ty=Math.min(Math.max(8,cy-th/2),innerHeight-th-8);tip.style.top=ty+'px';tip.style.left=lx+'px';tip.dataset.side=sd;tip.style.setProperty('--ay',Math.min(th-14,Math.max(14,cy-ty))+'px');return}}
@@ -1568,7 +1764,7 @@ function render(){
  const home=$('#home');
  if(S.view==='home'){home.hidden=false;home.innerHTML=homeHTML();$('#main').innerHTML='';$('#ov').innerHTML='';coach();placeTip();return}
  home.hidden=true;
- $('#main').innerHTML=S.view==='desktop'?deskHTML():S.view==='dashboard'?dashHTML():S.view==='campaigns'?campsHTML():S.view==='phone'?phoneHTML():S.view==='creative'?clHTML():createHTML();
+ $('#main').innerHTML=S.view==='glitchy'?gyHTML():S.view==='desktop'?deskHTML():S.view==='dashboard'?dashHTML():S.view==='campaigns'?campsHTML():S.view==='phone'?phoneHTML():S.view==='creative'?clHTML():createHTML();
  document.querySelectorAll('.ri').forEach(r=>r.classList.toggle('on',r.dataset.v===(S.view==='create'?'campaigns':S.view)||(S.view==='creative'&&r.dataset.v==='assets')));
  $('#ov').innerHTML=ovHTML();if(S.ov)S.ov._shown=true;
  const mn=document.querySelector('.menu');if(mn)mn.scrollTop=ms;
@@ -1880,14 +2076,14 @@ function pxTasks(){const X=S.px;if(!X)return[];const c=X.nm.cfg,A=X.ap,f=A.f,min
  const add=(sec,id,t,tip,a,done)=>T.push({sec,id,t,tip,a,done:!!done});
  const fOk=f&&f.ptype==='HTTP'&&pxValidate(f).ok;
  add('NodeMaven','n1','Open Residential & Mobile','That’s NodeMaven’s proxy setup page. Click it in the left menu.',['nm-res'],X.f.nmRes||aft);
- add('NodeMaven','n2','Set Country to United States','NodeMaven picks your own country by default. Always match the proxy to the GEO of the offer you’ll run. This practice uses Testerup, which is US only.',['nm-country'],c.country==='United States'||aft);
+ add('NodeMaven','n2','Set Country to United States','NodeMaven picks your own country by default. Always match the proxy to the country you’ll run the offer in. This practice runs the Shein $750 offer in the United States.',['nm-country'],c.country==='United States'||aft);
  add('NodeMaven','n3','Set Region to Random','Glitchy leaves Region (and City) on Random, so your Business Centers don’t all show up from the same state.',['nm-region'],(c.country==='United States'&&c.region==='Random')||aft);
  add('NodeMaven','n4','Keep Protocol on HTTP','Glitchy uses HTTP. AdsPower must use the same type later.',['nm-proto'],c.proto==='HTTP'||aft);
  add('NodeMaven','n5','Keep Session type on Sticky','Sticky keeps the same IP for as long as possible. Leave it on “Keep IP as long as possible”.',['nm-sess'],(c.sess==='Sticky'&&c.stick===NM_STICK[0])||aft);
  add('NodeMaven','n6','Copy the proxy','Click Copy on the proxy row. It copies host, port, username and password in one line.',['nm-copy'],aft);
  add('AdsPower','a1','Open AdsPower from the taskbar','It’s the blue icon in the taskbar at the bottom of the screen.',['dock-ap'],X.win.ap.open||saved);
  add('AdsPower','a2','Click New Profile','The blue button at the top left of AdsPower.',['ap-new'],A.scr==='new'||saved);
- add('AdsPower','a3','Name the profile','Use something you’ll recognise later, like “Testerup US 1”.',['ap-name'],(f&&f.name.trim())||saved);
+ add('AdsPower','a3','Name the profile','Use something you’ll recognise later, like “Shein US 1”.',['ap-name'],(f&&f.name.trim())||saved);
  add('AdsPower','a4','Set Proxy type to HTTP','Scroll down to Proxy. Same type as in NodeMaven. “No proxy (Local network)” means no proxy at all.',['ap-ptype'],(f&&f.ptype==='HTTP')||saved);
  add('AdsPower','a5','Paste the proxy into Host:Port','Click “Please enter host” and press Ctrl+V. AdsPower splits it into host, port, username and password and says “Proxy parsed”.',['ap-host'],fOk||saved);
  add('AdsPower','a6','Click Check proxy','You should see “Connection test passed!” with a US location. If it’s red, check the proxy type and what you pasted.',['ap-check'],(f&&f.res&&f.res.ok)||saved);
@@ -1905,13 +2101,13 @@ function pxAnchor(el,cur){if(!el){const a=(cur.a[0]||'');return a.startsWith('nm
 
 /* ---------- briefing & debrief ---------- */
 function pxBriefHTML(){return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>Set up a proxy profile</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
- <p class="mut">Every TikTok ad account lives in its own AdsPower profile, and every profile gets its own proxy from the offer’s country. To TikTok, each account then looks like a different person living there. This practice uses Testerup, which is US only.</p>
- <div class="offer"><div>Proxy</div><div>NodeMaven, Residential</div><div>Protocol</div><div>HTTP</div><div>Country</div><div>The offer’s GEO. Testerup is US only, so United States</div><div>Region and City</div><div>Random, so your Business Centers don’t all come from one state</div><div>Session type</div><div>Sticky, “Keep IP as long as possible”</div><div>AdsPower</div><div>New Profile, Proxy type HTTP, paste host:port:username:password into Host:Port, Check proxy, OK</div><div>Rule</div><div>One profile, one proxy. Click Regenerate in NodeMaven before you make the next profile.</div></div>
+ <p class="mut">Every TikTok ad account lives in its own AdsPower profile, and every profile gets its own proxy from the offer’s country. To TikTok, each account then looks like a different person living there. This practice runs the Shein $750 offer in the United States.</p>
+ <div class="offer"><div>Proxy</div><div>NodeMaven, Residential</div><div>Protocol</div><div>HTTP</div><div>Country</div><div>The country you’ll run the offer in. This practice runs Shein $750 in the United States</div><div>Region and City</div><div>Random, so your Business Centers don’t all come from one state</div><div>Session type</div><div>Sticky, “Keep IP as long as possible”</div><div>AdsPower</div><div>New Profile, Proxy type HTTP, paste host:port:username:password into Host:Port, Check proxy, OK</div><div>Rule</div><div>One profile, one proxy. Click Regenerate in NodeMaven before you make the next profile.</div></div>
  <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Practice Windows computer with a made-up NodeMaven login (2 GB of traffic) and AdsPower already installed. Nothing here connects to the real services.</p></div>`}
 function pxChecks(p){const out=[],add=(t,h,d)=>out.push({t,h,d});
  if(apLocal(p.ptype)){add('bad','No proxy','Proxy type was “No proxy (Local network)”, so this profile uses your own internet. TikTok sees your real IP and location, and links every account you open this way to you.')}
  else{const g=p.cfg||S.px.gen[p.user]||{};
-  if(g.country==='United States')add('ok','United States IP','Matches the offer’s GEO. Testerup is US only, so the account looks like it’s in the US.');else add('bad',`IP in ${g.country==='Random'?'a random country':g.country}`,'The proxy country has to match the offer’s GEO. Testerup is US only, so TikTok would see this account sitting outside the offer’s country. Set Country to United States.');
+  if(g.country==='United States')add('ok','United States IP','Matches the country you’ll run the offer in. This practice runs Shein $750 in the US, so the account looks like it’s in the US.');else add('bad',`IP in ${g.country==='Random'?'a random country':g.country}`,'The proxy country has to match the country you run the offer in. This practice runs it in the US, so TikTok would see this account sitting somewhere else. Set Country to United States.');
   if(g.region==='Random')add('ok','Region on Random','Matches the Glitchy standard: your Business Centers won’t all come from the same state.');else if(g.country==='United States')add('warn',`Region set to ${g.region}`,'Glitchy leaves Region and City on Random. If every profile uses the same state, all your Business Centers come from that one state.');
   if(g.sess==='Sticky')add(g.stick===NM_STICK[0]?'ok':'warn',g.stick===NM_STICK[0]?'Sticky session':'Sticky, custom length',g.stick===NM_STICK[0]?'Same IP for as long as possible. If it goes offline, NodeMaven swaps in a matching one.':'A custom length makes the IP change after that many seconds. Glitchy uses “Keep IP as long as possible”.');
   else if(g.sess==='Rotating')add('bad','Rotating session','The IP changes with every request. TikTok sees the account jump between IPs and flags it. Use Sticky.');
@@ -2033,6 +2229,188 @@ document.addEventListener('selectstart',e=>{if(hsDrag)e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!hsDrag)return;const dx=e.clientX-hsDrag.x;if(Math.abs(dx)>5)hsDrag.moved=true;if(hsDrag.moved){hsDrag.r.scrollLeft=hsDrag.sl-dx;hsDrag.r.classList.add('drag')}});
 document.addEventListener('pointercancel',()=>{if(hsDrag){hsDrag.r.classList.remove('drag');document.body.classList.remove('hsdrag');hsDrag=null}});
 document.addEventListener('pointerup',()=>{if(!hsDrag)return;const d=hsDrag;hsDrag=null;d.r.classList.remove('drag');document.body.classList.remove('hsdrag');if(d.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',stop,true);setTimeout(()=>document.removeEventListener('click',stop,true),60)}});
+
+/* ===================== Practice progress (XP, ranks, badges), saved in this browser ===================== */
+const PK='gal-prog-v1';
+const PROG=(()=>{let p={};try{p=JSON.parse(localStorage.getItem(PK))||{}}catch(_){}p.xp=+p.xp||0;p.b=p.b||{};p.done=p.done||{};return p})();
+const saveProg=()=>{try{localStorage.setItem(PK,JSON.stringify(PROG))}catch(_){}};
+const RANKS=[[0,'Rookie','user'],[100,'Launcher','camp'],[250,'Tracker','target'],[450,'Optimizer','gauge'],[700,'Scaler','ff'],[1000,'Lab Pro','star']];
+const rankOf=x=>{let i=0;RANKS.forEach((r,j)=>{if(x>=r[0])i=j});return i};
+const BADGES=[['proxy','Clean profile','Finish the proxy mission','shield'],['spark','Spark','Add a Spark code in Ads Manager','link'],['launch','Launched','Publish a campaign','camp'],['solo','No training wheels','Publish a campaign in Test mode','lock'],['green','In the green','End a day in profit','check'],['eye','Sharp eye','Get every quiz question right on the first try','target'],['three','Patience','Run a campaign for 3 days','cal']];
+const xpQ=[];let xpBusy=false;
+function xpPop(t,big){xpQ.push([t,big]);if(!xpBusy)xpNext()}
+function xpNext(){const w=$('#xp'),it=xpQ.shift();if(!w||!it){xpBusy=false;return}xpBusy=true;const d=document.createElement('div');d.className='xpp'+(it[1]?' big':'');d.textContent=it[0];d.setAttribute('role','status');w.appendChild(d);setTimeout(()=>d.remove(),2100);setTimeout(xpNext,xpQ.length>2?650:1000)}
+function gainXP(n,why,big){if(!n)return;const r0=rankOf(PROG.xp);PROG.xp+=n;saveProg();xpPop(`+${n} XP${why?' · '+why:''}`,big);const r1=rankOf(PROG.xp);if(r1>r0)setTimeout(()=>xpPop(`Rank up: ${RANKS[r1][1]}`,true),700)}
+function badge(id){if(PROG.b[id])return;PROG.b[id]=Date.now();saveProg();const b=BADGES.find(x=>x[0]===id);gainXP(20,`Badge unlocked: ${b[1]}`,true)}
+function once(key,n,why){S.run=S.run||{};if(S.run[key])return false;S.run[key]=1;gainXP(n,why);return true}
+function mDone(k,n){S.run=S.run||{};if(S.run['m:'+k])return;const first=!PROG.done[k];PROG.done[k]=(PROG.done[k]||0)+1;saveProg();once('m:'+k,first?n:10,first?'Mission complete':'Mission replayed')}
+function progAwards(T,cur){
+ if(!S.m||!T)return;
+ if(!cur&&S.m==='proxy'){mDone('proxy',60);badge('proxy')}
+ if(!cur&&S.m==='spark'){mDone('spark',40);badge('spark')}
+ if(S.m!=='spark'&&S.m!=='proxy'&&T.some(t=>t.id==='a4'&&t.done))badge('spark');
+}
+function progHTML(){const x=PROG.xp,i=rankOf(x),c=RANKS[i],n=RANKS[i+1],pct=n?Math.round((x-c[0])/(n[0]-c[0])*100):100,got=BADGES.filter(b=>PROG.b[b[0]]).length;
+ return `<div class="prog" aria-label="Your practice progress"><div class="pr1"><i>${pxi(c[2],22)}</i><div><small>Practice rank</small><b>${c[1]}</b><small>${fint(x)} XP${n?` · ${fint(n[0]-x)} XP to ${n[1]}`:' · top rank'}</small></div></div><div class="pbar"><i style="width:${pct}%"></i></div>
+ <div class="pbdg">${BADGES.map(b=>`<span class="${PROG.b[b[0]]?'on':''}" title="${esc(b[2])}" aria-label="${esc(b[1]+': '+b[2]+(PROG.b[b[0]]?' (unlocked)':' (locked)'))}">${pxi(b[3],15)}${b[1]}</span>`).join('')}</div>
+ <p class="mut rs">${got}/${BADGES.length} badges. XP comes from finishing missions, first-try quiz answers and profitable days. Saved in this browser only. ${x||got?`<span class="lnk" data-a="progReset">${S.rp?'Click again to reset':'Reset progress'}</span>`:''}</p></div>`}
+
+/* ===================== Simulated Glitchy dashboard ===================== */
+const GY_OFFERS=[
+ {id:1229,name:'Rewards US - Flash Poll - Dynamic - Shein $750 Shopping',cat:'Sweepstakes',pay:'$8.00',pt:'Payout',geos:['US','UK','AU','CA'],st:'Approved',bg:'linear-gradient(135deg,#f5f5f5,#d9d9d9)',fg:'#111',bt:'SHEIN\n$750'},
+ {id:6406,name:'PrizeHarbor - $500 Cash App Groceries/Shopping - Christmas Giveaway',cat:'Sweepstakes',pay:'$3.50',pt:'Payout',geos:['US'],st:'Approved',bg:'linear-gradient(135deg,#2f8a46,#164d27)',fg:'#fff',bt:'$500 CashApp\nGiveaway'},
+ {id:5855,name:'Rewards US - Venmo $100 (Revshare)',cat:'Sweepstakes',pay:'85%',pt:'Revshare',geos:['US','CA','UK','AU'],st:'Approval required',bg:'linear-gradient(135deg,#3fd3f0,#0a8fc0)',fg:'#063a52',bt:'Venmo $100\n(Revshare)'},
+ {name:'Chime.com CPL - USA',cat:'Lead Gen',pay:'$20.00',pt:'Payout',geos:['US'],st:'Approved',bg:'linear-gradient(135deg,#bff3d0,#1fa463)',fg:'#06391f',bt:'Chime\nCPL'},
+ {name:'Reco Social Revshare',cat:'Mobile Apps',pay:'70%',pt:'Revshare',geos:['US'],st:'Apply',bg:'linear-gradient(135deg,#2d8f86,#0f4f4a)',fg:'#fff',bt:'Reco Social\nRevshare'},
+ {name:'PenguPace',cat:'Mobile Apps',pay:'75%',pt:'Revshare',geos:['US'],st:'Apply',bg:'linear-gradient(135deg,#9db7ff,#4b5fd6)',fg:'#fff',bt:'PenguPace'}
+];
+const GY_NAV=[['home','house','Home'],['offers','tag','Offers'],['levels','star','Levels'],['mc','doc','Master Classes'],['cl','layers','Creative Library'],['tools','gear','Tools'],['bot','bot','Engagement Bot'],['ref','users','Referrals'],['cap','wallet','Glitchy Capital'],['mkt','bag','Marketplace']];
+const GY_HANDLES=['@lab_affiliate_07','@practice_runner','@sim_trainee_22','@lab_affiliate_31','@practice_aff_15'];
+const freshGY=()=>({page:'home',range:'today',tv:'offers'});
+const gyL=()=>S.launch&&S.launch.m==='sales'?S.launch:null;
+const gyMoney=v=>(v<0?'−':'')+'$'+fmt(Math.abs(v));
+function gySrc(){const L=gyL();if(!L)return'';try{return new URL(L.d.a.url.trim()).searchParams.get('source')||''}catch(_){return''}}
+function gyHours(L,i){
+ const r=L.days[i],R=rng(L.seed+(i+1)*131),base=[.5,.35,.25,.2,.2,.3,.5,.8,1,1.1,1.2,1.3,1.35,1.3,1.3,1.35,1.45,1.6,1.8,2,2.1,1.9,1.4,.9];
+ const w=base.map(b=>b*(.8+R()*.4)),W=w.reduce((a,b)=>a+b,0),conv=Array(24).fill(0),ev=[];
+ for(let k=0;k<r.conv;k++){let x=R()*W,h=0;while(h<23&&x>w[h]){x-=w[h];h++}conv[h]++;ev.push(h*60+Math.floor(R()*60))}
+ return{conv,ev:ev.sort((a,b)=>b-a)};
+}
+function gyRangeIdx(){const L=gyL();if(!L||!L.days.length)return[];const n=L.days.length,r=S.gy.range;
+ if(r==='today')return[n-1];if(r==='yesterday')return n>1?[n-2]:[];const all=[...Array(n).keys()];return r==='1w'?all.slice(-7):all}
+function gySum(ix){const L=gyL(),s={rev:0,clk:0,conv:0,spend:0};ix.forEach(i=>{const d=L.days[i];s.rev+=d.rev;s.clk+=d.gclk||0;s.conv+=d.conv;s.spend+=d.spend});return s}
+const hh=m=>{const h=Math.floor(m/60),mm=m%60;return `${h%12||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+function gyChart(pts,labels){
+ const nar=innerWidth<700,W=nar?420:760,H=nar?200:180,pl=46,pr=10,pt=12,pb=26,mx=Math.max(0,...pts);if(nar&&labels.length>3)labels=[labels[0],labels[Math.floor(labels.length/2)],labels[labels.length-1]];
+ const top=(()=>{if(mx<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(mx))),f=mx/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e})();
+ const X=i=>pl+(W-pl-pr)*(pts.length>1?i/(pts.length-1):.5),Y=v=>pt+(H-pt-pb)*(1-v/top);
+ let d=`M${X(0)} ${Y(pts[0]||0)}`;for(let i=1;i<pts.length;i++){const x0=X(i-1),x1=X(i),y0=Y(pts[i-1]),y1=Y(pts[i]);d+=` C${(x0+x1)/2} ${y0} ${(x0+x1)/2} ${y1} ${x1} ${y1}`}
+ const area=`${d} L${X(pts.length-1)} ${Y(0)} L${X(0)} ${Y(0)} Z`,lv=v=>'$'+(top<10?fmt(v):fint(v));
+ const grid=[0,top/2,top].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#222228" stroke-dasharray="2 4"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${lv(v)}</text>`).join('');
+ const xl=labels.map(([i,t])=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}">${t}</text>`).join('');
+ return `<svg class="gych" viewBox="0 0 ${W} ${H}" role="img" aria-label="Earnings chart"><defs><linearGradient id="gyg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".35"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#gyg)"/><path d="${d}" fill="none" stroke="#8b6cff" stroke-width="2.5" stroke-linecap="round"/><circle cx="${X(pts.length-1)}" cy="${Y(pts[pts.length-1]||0)}" r="4" fill="#8b6cff"/>${xl}</svg>`;
+}
+function gyTop(){const L=gyL(),o=M.sales.offer,tot0=L?L.days.reduce((s,d)=>s+d.rev,0):0,i=rankOf(PROG.xp),h=GY_HANDLES[(L?L.seed+L.day:0)%GY_HANDLES.length];
+ return `<div class="gytop"><div class="gylogo gylg2"><i>G</i>GLITCHY</div><div class="gytk" aria-hidden="true"><b>${h}</b> earned <em>$${fmt(o.payout)}</em> with ${esc(o.full)} · recently</div><div class="gysr">${pxi('search',16)} Search anything… <kbd>⌘ K</kbd></div><span class="gychip" data-a="gyNav" data-v="levels" title="Practice rank">${pxi('star',16)} <span class="rk">${RANKS[i][1]} · </span>${fint(PROG.xp)} XP</span><span class="gybell">${pxi('bell',20)}</span><span class="gybal">$${fmt(tot0)}</span><span class="gyav">ME</span></div>`}
+function gySimBar(){const L=gyL();return `<div class="gysim">${ic('bulb',16)}<b>Simulator</b><span>${L?`Day ${L.day} · `:''}Practice copy of your Glitchy dashboard</span><span class="sp"></span><button class="gybtn" data-a="gyBack" data-tip="gy-back">${ic('left',14)} TikTok Ads Manager</button>${L?`<button class="gybtn pri" data-a="ff" data-tip="ff">${ic('ff',14)} Fast-forward 24h</button>`:''}</div>`}
+function gyHTML(){
+ const p=S.gy.page;
+ const nav=GY_NAV.map(([k,i,t])=>`<div class="gyni ${p===k||(p==='offer'&&k==='offers')?'on':''}" data-a="gyNav" data-v="${k}">${pxi(i,20)}${t}</div>`).join('');
+ const mnav=GY_NAV.slice(0,3).map(([k,i,t])=>`<span class="${p===k||(p==='offer'&&k==='offers')?'on':''}" data-a="gyNav" data-v="${k}">${pxi(i,16)}${t}</span>`).join('');
+ const body=p==='offers'?gyOffers():p==='offer'?gyOffer():p==='levels'?gyLevels():gyHome();
+ return `<div class="gy"><aside class="gyside"><div class="gylogo"><i>G</i>GLITCHY</div>${nav}<div class="gyapp"><b>Practice copy</b>Home, Offers and Levels work here. Numbers come from your simulated campaign.</div></aside><div class="gymain">${gyTop()}<div class="gymnav">${mnav}</div><div class="gypg">${gySimBar()}${body}</div></div></div>`;
+}
+function gyHome(){
+ const L=gyL(),o=M.sales.offer,ix=gyRangeIdx(),s=L?gySum(ix):{rev:0,clk:0,conv:0},r=S.gy.range,cvr=s.clk?s.conv/s.clk*100:0;
+ const title={today:'Today',yesterday:'Yesterday','1w':'Last 7 days',all:'All time'}[r];
+ let pts,labels;
+ if((r==='today'||r==='yesterday')&&ix.length){const H=gyHours(L,ix[0]);pts=H.conv.map(n=>n*o.payout);labels=[[0,'12 AM'],[6,'6 AM'],[12,'12 PM'],[17,'5 PM'],[23,'11 PM']]}
+ else if(ix.length>1){pts=ix.map(i=>L.days[i].rev);labels=ix.map((i,j)=>[j,`Day ${i+1}`]).filter((x,j,a)=>a.length<=8||j%Math.ceil(a.length/7)===0||j===a.length-1)}
+ else if(ix.length===1){const H=gyHours(L,ix[0]);pts=H.conv.map(n=>n*o.payout);labels=[[0,`Day ${ix[0]+1}, 12 AM`],[12,'12 PM'],[23,'11 PM']]}
+ else{pts=Array(24).fill(0);labels=[[0,'12 AM'],[6,'6 AM'],[12,'12 PM'],[17,'5 PM'],[23,'11 PM']]}
+ const src=gySrc(),tv=S.gy.tv;
+ let rows;
+ if(!s.clk)rows=`<div class="gyempty">${!L||!L.day?'No traffic yet. Fast-forward a day in TikTok Ads Manager.':r==='yesterday'&&L.days.length<2?'Nothing yesterday. Your campaign started today.':'No clicks reached your Glitchy link in this range.'}</div>`;
+ else if(tv==='offers')rows=`<div class="gyrow"><span class="gyth" style="background:${GY_OFFERS[0].bg};color:${GY_OFFERS[0].fg}">SHEIN $750</span><div class="nm"><b>${esc(o.full)}</b><small>${fint(s.clk)} clicks ✦ ${fmt(cvr)}% CVR</small></div><div class="vl"><b>$${fmt(s.rev)}</b><small>${fint(s.conv)} conv.</small></div><span class="gygo" data-a="gyOffer" data-v="1229" aria-label="Open offer">${ic('right',14)}</span></div>`;
+ else rows=`${src?'':'<div class="gyred"></div>'}<div class="gyrow ${src?'':'nosrc'}"><span class="gygo" style="background:none;color:${src?'#a78bfa':'#ef4458'}">${pxi('tag',18)}</span><div class="nm"><b>${src?esc(src):'No source'}</b><small>${fint(s.clk)} clicks</small></div><div class="vl"><b>$${fmt(s.rev)}</b></div></div>${src?'':`<p class="gyfine" style="margin-top:6px">No source tag on your link, so every click lands in “No source”. With several ads or platforms you couldn’t tell them apart.</p>`}`;
+ const H=ix.length===1?gyHours(L,ix[0]):null,evs=H?H.ev.slice(0,6):[];
+ const act=evs.length?evs.map(m=>`<div class="gyact"><span>${pxi('check',16)}</span><div><b>Conversion</b><small>${esc(o.name)} · ${hh(m)}</small></div><em>+$${fmt(o.payout)}</em></div>`).join('')+(H.ev.length>6?`<p class="gyfine" style="margin:8px 0 0">+${H.ev.length-6} more</p>`:''):`<p class="gysub" style="margin:0">${ix.length>1?'Pick Today or Yesterday to see single conversions.':'No conversions in this range yet.'}</p>`;
+ const ri=rankOf(PROG.xp),rc=RANKS[ri],rn=RANKS[ri+1],rp=rn?Math.round((PROG.xp-rc[0])/(rn[0]-rc[0])*100):100;
+ return `<div class="gygrid"><div><div class="gyhead"><div><h1 class="gyh1">${title}</h1><p class="gysub">Earnings</p></div></div>
+ ${gyChart(pts,labels)}
+ <div class="gyrg" data-tip="gy-range">${[['today','Today'],['yesterday','Yesterday'],['1w','1W'],['all','All']].map(([k,t])=>`<span class="${r===k?'on':''}" data-a="gyRange" data-v="${k}">${t}</span>`).join('')}</div>
+ <div class="gytiles"><div class="gytile" data-tip="gy-earn"><small>Earnings</small><b>$${fmt(s.rev)}</b></div><div class="gytile" data-tip="gy-clicks"><small>Clicks</small><b>${fint(s.clk)}</b></div><div class="gytile" data-tip="gy-conv"><small>Conversions</small><b>${fint(s.conv)}<span class="cvr">${fmt(cvr)}%<br>CVR</span></b></div></div>
+ <div class="gyts"><div><h2 class="gyh2">Traffic sources</h2><p class="gysub">Where your traffic came from</p></div><span class="sp"></span><div class="gysrc">${pxi('search',16)} Search ${tv}</div><div class="gyseg">${[['offers','Offers'],['sources','Sources']].map(([k,t])=>`<span class="${tv===k?'on':''}" data-a="gyTv" data-v="${k}">${t}</span>`).join('')}</div></div>${rows}</div>
+ <div><div class="gycard"><h3>${pxi('gift',18)} Events & rewards</h3><div class="gyrk"><i>${pxi(rc[2],22)}</i><div><b>${rc[1]}</b><small>${fint(PROG.xp)} XP${rn?` · ${fint(rn[0]-PROG.xp)} to ${rn[1]}`:''}</small></div></div><div class="gypb"><i style="width:${rp}%"></i></div><span class="lnk" data-a="gyNav" data-v="levels" style="color:#a78bfa;font-size:13px">See practice ranks</span></div>
+ <div class="gycard"><h3>Your activity</h3>${act}</div></div></div>`;
+}
+function gyOffers(){
+ return `<div class="gyhero"><h1 class="gyh1">Find your next<br><u>winning offer</u>.</h1><p>Browse 2030+ offers across every vertical. Search by name, category, country, or payout.</p><div class="gybig">${pxi('search',18)}<div><b>What are you looking for?</b><small>Search by name, category, country, or payout</small></div></div><div class="gychips"><span>${pxi('check',14)} Featured</span><span>${ic('heart',14)} Favorites</span><span>${pxi('star',14)} Quests</span></div><p class="gycnt"><b>2030</b> offers ✦ <b>10</b> categories ✦ <b>180+</b> countries</p></div>
+ <h2 class="gyh2" style="margin-top:22px">Ready to run</h2><div class="gyoff">${GY_OFFERS.map((f,i)=>`<div class="gyoc" data-a="gyOffer" data-v="${f.id||0}" ${i===0?'data-tip="gy-offer"':''}><div class="gyban" style="background:${f.bg};color:${f.fg}">${esc(f.bt)}<em>${f.st}</em></div><small>${f.cat}</small><b>${esc(f.name)}</b><div class="py"><strong>${f.pay}</strong><span>${f.pt}</span><i>${f.geos.slice(0,2).join(' ')}${f.geos.length>2?` +${f.geos.length-2}`:''}</i></div></div>`).join('')}</div>
+ <p class="gyfine">Offers copied from the Glitchy catalog in December 2026. Payouts and availability change, so always check the live dashboard. In the simulator only the Shein offer opens.</p>`;
+}
+function gyOffer(){
+ const o=M.sales.offer,f=GY_OFFERS[0],lk=o.link,u=lk.replace('https://','');
+ return `<div class="gyofp"><div class="gyof"><span class="gyback" data-a="gyNav" data-v="offers">${ic('left',16)} Offers</span>
+ <div class="gyoh"><div><div class="gyban" style="background:${f.bg};color:${f.fg}">${esc(f.bt)}<em>${o.id}</em></div><div class="gyav2"><small>${pxi('check',14)} Available in</small><span>United Kingdom</span><span>United States</span><span>Australia</span><span>Canada</span></div></div>
+ <div><h1>${esc(o.full)}</h1><span class="gysub">${o.cat}</span><div class="pay">$${fmt(o.payout)} Payout</div></div></div>
+ <h3>About this offer</h3><p>US adults (18+) can qualify for a $750 Shein gift card. They answer a one-question shopping poll, confirm their email and complete sponsored deals. Some deals need a purchase or a paid subscription. Claims need a selfie and ID check. Shein is not affiliated with the promotion.</p>
+ <h3>Offer terms <span class="gytag">${ic('warn',12)} Important</span></h3><ul><li>Traffic has to be real. Bots, your own entries and friends’ entries won’t pay.</li><li>Your bridge page has to say clearly what the user needs to do to qualify.</li><li>Don’t imply the prize is guaranteed.</li><li>Creatives have to show the offer accurately. No false claims or made-up testimonials.</li><li>No fake urgency or pressure tactics.</li></ul></div>
+ <aside class="gyrp"><h3>Ready to promote</h3><div class="gylink"><small>Your tracking link</small><code>https://<b>${esc(u.split('/')[0])}</b>/${esc(u.split('/').slice(1).join('/'))}</code><button class="gybtn pri gyfull" data-a="copy" data-v="${esc(lk)}">${ic('copy',14)} Copy link</button></div>
+ <div class="gyrl"><div data-a="toast" data-v="The landing page preview isn’t in the simulator.">${pxi('globe',16)}<span>${esc(o.lp)}</span>${ic('right',14)}</div><div data-a="toast" data-v="The phone preview isn’t in the simulator.">${pxi('dev',16)}<span>Preview on phone</span>${ic('down',14)}</div></div>
+ <div class="gyrl"><div data-a="toast" data-v="Source tags aren’t in the simulator yet.">${pxi('tag',16)}<span>Source tag</span></div><div data-a="toast" data-v="Advanced parameters aren’t in the simulator yet."><span>Advanced Parameters<br><small style="color:#8b8b94">Add optional sub-values to this tracking link.</small></span>${ic('down',14)}</div></div>
+ <h3 style="font-size:15px;margin:16px 0 4px">Send conversions to your tools</h3><p class="gysub" style="font-size:12.5px">Optional. Send your conversions to your own Facebook pixel, or to whatever tracker you already use.</p><div class="gytr"><span class="on" data-a="toast" data-v="Pixel setup isn’t part of this mission. On TikTok, Glitchy runs without a pixel.">Glitchy Tracker</span><span data-a="toast" data-v="Pixel setup isn’t part of this mission. On TikTok, Glitchy runs without a pixel.">3rd Party Tracker</span></div></aside></div>`;
+}
+function gyLevels(){
+ const x=PROG.xp,i=rankOf(x),n=RANKS[i+1],pct=n?Math.round((x-RANKS[i][0])/(n[0]-RANKS[i][0])*100):100;
+ return `<h1 class="gyh1">Practice ranks</h1><p class="gysub">${RANKS[i][1]} ✦ ${fint(x)} XP earned in the simulator. This is separate from your real Glitchy level.</p>
+ <div class="gypath">${RANKS.map((r,j)=>`<div class="gypn ${j<=i?'on':''} ${j===i?'here':''}">${j===i?'<em>You are here</em>':''}<i>${pxi(r[2],22)}</i><u></u><b>${r[1]}</b><small>${fint(r[0])} XP</small></div>`).join('')}</div>
+ <div class="gynext">${n?`<small>Next rank</small><b>${n[1]}</b><span class="gysub">${fint(n[0]-x)} XP to go</span><div class="gypb"><i style="width:${pct}%"></i></div>`:`<small>Top rank</small><b>${RANKS[i][1]}</b><span class="gysub">You’ve maxed out the practice ranks.</span>`}</div>
+ <h2 class="gyh2" style="margin-top:28px">Badges</h2><div class="gybdg">${BADGES.map(b=>`<div class="${PROG.b[b[0]]?'on':''}"><i>${pxi(b[3],18)}</i><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>
+ <h2 class="gyh2" style="margin-top:28px">How to earn XP</h2><ul class="gyxp"><li><b>Finish a mission:</b> 40 to 60 XP the first time, 10 XP after that</li><li><b>Quiz answer right on the first try:</b> 10 XP (4 XP on the second try)</li><li><b>A day in profit:</b> 15 XP</li><li><b>New badge:</b> 20 XP</li></ul><p class="gyfine">Progress is saved in this browser only.</p>`;
+}
+
+/* ===================== Day quiz: read TikTok and Glitchy side by side ===================== */
+function qzShuffle(a,R){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qzOpts(c,cands,f,R){const seen=new Set([f(c)]),out=[{t:f(c),ok:true}];for(const v of cands){const s=f(v);if(!seen.has(s)&&out.length<4){seen.add(s);out.push({t:s})}}
+ let k=1;while(out.length<4&&k<40){const st=Math.max(1,Math.abs(c)*.35),v=c+(k%2?1:-1)*st*Math.ceil(k/2);const s=f(v);if(!seen.has(s)){seen.add(s);out.push({t:s})}k++}return qzShuffle(out,R)}
+function mkQuiz(L){
+ const o=M.sales.offer,r=L.days[L.days.length-1],day=L.day,R=rng(L.seed+day*577),t=tot(L);
+ const credited=L.d.a.url.trim().startsWith(o.link),prof=r.rev-r.spend,tp=t.rev-t.spend,cpc=r.clicks?r.spend/r.clicks:0,bud=parseFloat(L.d.g.budget)||0,qs=[];
+ const money=v=>gyMoney(v),num=v=>fint(v),pct=v=>fmt(v)+'%';
+ const qSpend={q:'How much did TikTok charge you today?',where:'TikTok Ads Manager → Campaigns → Cost',at:'tt',el:'tt-cost',opts:qzOpts(r.spend,[bud,r.rev,cpc],money,R),ex:`Cost is what TikTok actually spent: ${money(r.spend)}. Your $${fmt(bud)} daily budget is only the most it can spend.`};
+ const qConv={q:'How many conversions did Glitchy credit you today?',where:'Glitchy → Home → Conversions',at:'gy',el:'gy-conv',opts:qzOpts(r.conv,[Math.round(r.clicks),r.gclk||Math.round(r.clicks*.9),0],num,R),ex:`Glitchy shows ${num(r.conv)}. TikTok’s Results column shows ${num(r.clicks)} because you optimized for Clicks. With no pixel, TikTok never sees a conversion. Conversions and earnings only live in Glitchy.`};
+ const qProf={q:prof>=0?'Today made money. How much profit?':'Today lost money. How much?',where:'Glitchy Earnings minus TikTok Cost',at:'gy',el:'gy-earn',opts:qzOpts(prof,[r.rev,-r.spend,r.spend-r.rev],money,R),ex:`Glitchy earnings ${money(r.rev)} minus TikTok cost ${money(r.spend)} = ${money(prof)}.`};
+ const qGap=credited?{q:'TikTok shows more clicks than Glitchy. Why?',where:'Compare TikTok Clicks with Glitchy Clicks',at:'gy',el:'gy-clicks',opts:qzShuffle([{t:'Some people tap the ad but leave before your link loads, so Glitchy never sees them',ok:true},{t:'Glitchy only counts clicks that converted'},{t:'TikTok counts every click twice'},{t:'Your proxy blocked some visitors'}],R),ex:`TikTok counted ${num(r.clicks)} clicks, Glitchy ${num(r.gclk)}. A small gap is normal. A big gap means something between the ad and your link is broken.`}
+  :{q:'Glitchy shows 0 clicks. What went wrong?',where:'Compare TikTok Clicks with Glitchy Clicks',at:'gy',el:'gy-clicks',opts:qzShuffle([{t:'The Website URL in your ad isn’t your Glitchy tracking link',ok:true},{t:'TikTok hasn’t sent the clicks to Glitchy yet'},{t:'The offer was paused'},{t:'Your proxy is in the wrong country'}],R),ex:'TikTok sent people somewhere else, so Glitchy never saw them and nothing was credited to you. Always paste the tracking link from Glitchy → Offers exactly.'};
+ if(day===1)qs.push(qSpend,qConv,qProf,qGap);
+ else{
+  qs.push({q:`What’s your total profit after ${day} days?`,where:'Glitchy (1W or All) Earnings minus total Cost in TikTok',at:'gy',el:'gy-range',opts:qzOpts(tp,[prof,t.rev,-t.spend],money,R),ex:`All Glitchy earnings ${money(t.rev)} minus all TikTok cost ${money(t.spend)} = ${money(tp)}.`});
+  if(r.gclk){const cv=r.conv/r.gclk*100;qs.push({q:'What’s your conversion rate (CVR) in Glitchy today?',where:'Glitchy → Home → Conversions, small number next to it',at:'gy',el:'gy-conv',opts:qzOpts(cv,[r.clicks?r.conv/r.clicks*100:0,r.imp?r.clicks/r.imp*100:0,cv*2],pct,R),ex:`Conversions ÷ Glitchy clicks: ${num(r.conv)} ÷ ${num(r.gclk)} = ${pct(cv)}. Each click earned you ${money(r.rev/r.gclk)} (EPC).`})}
+  else qs.push(qGap);
+  const roi=t.spend?tp/t.spend:0,A=['Leave it running for now','Raise the budget a little','Turn it off and test a new creative','Change targeting, budget and creative all at once'];
+  let ok,why;
+  if(!credited){ok=2;why='Nothing is being credited to you. Stop spending, put your Glitchy link in the Website URL, and relaunch.'}
+  else if(day<3){ok=0;why=`It’s day ${day}. TikTok is still learning, and costs usually drop. Give a new ad group about 3 days before you judge it.`}
+  else if(roi>=.15){ok=1;why=`After ${day} days you’re up ${fmt(roi*100,0)}% on what you spent. Raise the budget slowly so TikTok doesn’t reset its learning.`}
+  else if(roi<=-.25){ok=2;why=`After ${day} days you’re down ${fmt(-roi*100,0)}%. This creative isn’t working. Turn it off and test a new angle.`}
+  else{ok=0;why=`After ${day} days you’re close to break-even (${roi<0?'−':''}${fmt(Math.abs(roi*100),0)}%). Give it one more day before you decide.`}
+  qs.push({q:'Looking at both dashboards, what’s the right move?',where:'Total profit and how many days it ran',at:'gy',el:'gy-range',opts:qzShuffle(A.map((x,j)=>({t:x,ok:j===ok})),R),ex:why+' Changing everything at once means you never learn what worked.'});
+ }
+ return{day,qs,i:0,st:{},first:0,xp:0,on:false,fin:false};
+}
+function qzHTML(){
+ const q=S.qz,n=q.qs.length;
+ if(q.fin)return `<div class="csec">Day ${q.day} quiz</div><div class="ct">${q.first}/${n} right on the first try</div><div class="cp">${q.xp?`+${q.xp} XP. `:''}${q.first===n?'Perfect read. You know where every number lives.':'The debrief shows where every number comes from.'}</div><div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="deb">Open debrief</button><button class="btn sm" data-a="${S.view==='glitchy'?'gyBack':'gyOpen'}">${S.view==='glitchy'?'TikTok Ads Manager':'Glitchy dashboard'}</button></div>`;
+ const Q=q.qs[q.i],st=q.st[q.i]||{w:[],ok:false};
+ return `<div class="csec">Day ${q.day} quiz · ${q.i+1} of ${n}</div><div class="ct">${esc(Q.q)}</div>${S.hints||st.w.length?`<div class="qw">${ic('target',14)}<span>Where to look: ${esc(Q.where)}</span></div>`:''}
+ <div class="qo">${Q.opts.map((o,j)=>`<button class="qb ${st.ok&&o.ok?'ok':''} ${st.w.includes(j)?'no':''}" data-a="qzPick" data-v="${j}" ${st.ok||st.w.includes(j)?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+ ${st.ok?`<div class="qx">${st.xp?`<b>+${st.xp} XP.</b> `:''}${esc(Q.ex)}</div>`:st.w.length?`<div class="qx no">Not quite. Look again.</div>`:''}
+ <div class="qft">${st.ok?`<button class="btn sm pri" data-a="qzNext">${q.i+1<n?'Next question':'Finish quiz'}</button>`:''}<span class="sp"></span><button class="lnk sm" data-a="qzSkip">Skip quiz</button></div>`;
+}
+function dayHTML(){
+ const L=S.launch,n=S.qz?S.qz.qs.length:0;
+ return `<div class="mbg"></div><div class="mod" role="dialog" aria-label="Day ${L.day} results are in"><div class="mh"><div><div class="csec">Simulator · Day ${L.day}</div><h2>24 hours later</h2></div></div>
+ <p class="mut">${L.day===1?'Your ad ran for a day. Before the debrief, read the numbers yourself, the way you will every morning for real.':`Day ${L.day} is done. Quick check before the debrief.`}</p>
+ <div class="cmp2"><div><b>${ic('camp',16)} TikTok Ads Manager</b><span>What you spent: Cost, clicks, CPC. No pixel, so TikTok can’t see conversions.</span></div><div><b>${pxi('tag',16)} Glitchy</b><span>What you earned: clicks that reached your link, conversions, earnings.</span></div></div>
+ <p class="sm mut">${n} questions. They show up in the coach panel, so you can switch between both dashboards while you answer. Every first-try answer earns 10 XP.</p>
+ <div class="mf"><button class="lnk" data-a="qzSkip">Skip to debrief</button><span class="sp"></span><button class="btn pri big" data-a="qzGo">Start the quiz</button></div></div>`;
+}
+function dayAwards(L,r){if(r.spend>0&&r.rev-r.spend>0){once('g'+L.day,15,'Day in profit');badge('green')}if(L.day>=3)badge('three')}
+Object.assign(ACT,{
+ gyOpen(){S.gy=S.gy||freshGY();S.gy.page='home';S.view='glitchy';S.f.gy=true;render();top0()},
+ gyBack(){S.view='campaigns';S.ui.ctab=S.ui.ctab||'campaign';render();top0()},
+ gyNav(v){if(['home','offers','levels'].includes(v)){S.gy.page=v;render();top0()}else toast('Not in the simulator. Home, Offers and Levels work here.')},
+ gyRange(v){S.gy.range=v;render()},
+ gyTv(v){S.gy.tv=v;render()},
+ gyOffer(v){if(v==='1229'){S.gy.page='offer';render();top0()}else toast('In the simulator you run the Shein $750 offer. Open that one.')},
+ qzGo(){if(!S.qz)return;S.qz.on=true;S.ov=null;S.coachMin=false;S.tipHide=null;render()},
+ qzPick(v){const q=S.qz;if(!q||q.fin)return;const j=+v,Q=q.qs[q.i],st=q.st[q.i]||(q.st[q.i]={w:[],ok:false,xp:0});if(st.ok||st.w.includes(j))return;
+  if(Q.opts[j].ok){st.ok=true;st.xp=st.w.length===0?10:st.w.length===1?4:0;if(!st.w.length)q.first++;q.xp+=st.xp;if(st.xp)gainXP(st.xp,st.w.length?'Second try':'Right first try')}else st.w.push(j);render()},
+ qzNext(){const q=S.qz;if(!q)return;if(q.i+1<q.qs.length){q.i++;S.tipHide=null;render();return}q.fin=true;const L=S.launch;if(L){L.qd=L.qd||{};L.qd[q.day]=1}if(q.first===q.qs.length)badge('eye');render()},
+ qzSkip(){const q=S.qz,L=S.launch;if(q){q.on=false;q.fin=true;q.skip=true}if(L){L.qd=L.qd||{};L.qd[L.day]=1}S.ov=L&&L.day?{t:'deb'}:null;render()},
+ progReset(){if(!S.rp){S.rp=true;render();setTimeout(()=>{if(S.rp){S.rp=false;if(S.view==='home')render()}},4000);return}S.rp=false;PROG.xp=0;PROG.b={};PROG.done={};saveProg();toast('Progress reset');render()}
+});
 
 render();
 }
