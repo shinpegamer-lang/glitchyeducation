@@ -441,36 +441,38 @@ body[data-v=phone] main{margin-left:0;padding-top:0}
 @media(max-width:900px){body[data-v=phone] .coach{top:8px;bottom:auto;left:8px;right:8px;width:auto;max-height:206px}body[data-v=phone] .coach .cl{display:none}body[data-v=phone] .mwrap{place-items:start center;padding-top:222px}}
 </style>
 <style>
-/* ===== Proxy mission: fake desktop, NodeMaven, AdsPower ===== */
+/* ===== Proxy mission: fake Windows desktop, NodeMaven, AdsPower ===== */
 body[data-v=desktop]{background:#1d2340;overflow:hidden}
 body[data-v=desktop] .top,body[data-v=desktop] .rail{display:none}
 body[data-v=desktop] main{margin-left:0;padding-top:0}
-body[data-v=desktop] .coach{right:10px;left:auto;bottom:84px;z-index:85}
-.pxdk{position:fixed;inset:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c1c1e;background:radial-gradient(120% 90% at 15% 10%,#6d83ff 0%,#3b4bc9 38%,#24205f 70%,#16122f 100%)}
-.pxdk::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 85%,#ff7ab733,transparent 70%),radial-gradient(50% 40% at 70% 20%,#5ee1ff22,transparent 70%);pointer-events:none}
-.mb{position:absolute;top:0;left:0;right:0;height:26px;background:#ffffff38;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:13px;z-index:5;text-shadow:0 0 1px #0003}
-.mb b{font-weight:700}.mb .mbm{opacity:.95}.mb .sp{flex:1}
-.mb .mbi{display:inline-flex;align-items:center;gap:5px}
-.mb .clipc{background:#ffffff40;border-radius:5px;padding:1px 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
-.dock{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;background:#ffffff33;border:1px solid #ffffff4d;border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:5}
-.dock .di{position:relative;width:50px;height:50px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:transform .15s;box-shadow:0 2px 6px #0003}
-.dock .di:hover{transform:translateY(-4px)}
-.dock .di::after{content:attr(data-n);position:absolute;bottom:62px;left:50%;transform:translateX(-50%);background:#1c1c1ee6;color:#fff;font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.dock .di:hover::after{opacity:1}
-.dock .di.run::before{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff}
-.dock .sep{width:1px;background:#ffffff59;margin:4px 2px}
-.di.files{background:linear-gradient(#5ac8fa,#1e7cf2)}.di.brw{background:#fff}.di.aps{background:linear-gradient(#2f6bff,#0a3fd8)}.di.set{background:linear-gradient(#9a9aa0,#5d5d63)}.di.trash{background:#ffffff26;box-shadow:none}
-.dkdesk{position:absolute;left:0;right:0;top:26px;bottom:72px}
-.win{position:absolute;background:#fff;border-radius:11px;box-shadow:0 22px 70px #00000073,0 0 0 1px #00000038;display:flex;flex-direction:column;overflow:hidden}
+body[data-v=desktop] .coach{right:10px;left:auto;bottom:58px;z-index:85}
+.pxdk{position:fixed;inset:0;overflow:hidden;font-family:"Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;color:#1c1c1e;background:radial-gradient(110% 90% at 30% 110%,#7aa7ff 0%,#3f6fe0 30%,#1d3a9e 60%,#0f1d55 100%)}
+.pxdk::after{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 75% 30%,#8fd3ff33,transparent 70%),radial-gradient(40% 40% at 20% 20%,#c7b6ff26,transparent 70%);pointer-events:none}
+.dkdesk{position:absolute;left:0;right:0;top:0;bottom:48px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:48px;background:#eef1f8eb;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border-top:1px solid #ffffffa0;display:flex;align-items:center;z-index:5}
+.tbc{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);display:flex;gap:3px;align-items:center}
+.tbi{position:relative;width:42px;height:40px;border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.tbi:hover{background:#ffffffb0}
+.tbi.run::after{content:"";position:absolute;bottom:2px;left:50%;width:6px;height:3px;margin-left:-3px;border-radius:2px;background:#8a8f99}
+.tbi.act{background:#ffffffc8}.tbi.act::after{width:16px;margin-left:-8px;background:#0067c0}
+.tbg{width:26px;height:26px;border-radius:6px;display:grid;place-items:center}
+.tbg.tst{color:#0067c0}.tbg.files{color:#e8a317}.tbg.brw{color:#2a6df4;background:#fff;border-radius:50%;box-shadow:0 1px 2px #0003}.tbg.aps{background:linear-gradient(#3a6cff,#1f45e8);color:#fff}.tbg.sun{background:linear-gradient(#ffb547,#ff7a1a);color:#fff;border-radius:50%}
+.tbs{height:32px;border-radius:16px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;color:#5b5f68;font-size:13px;width:170px;margin:0 6px;border:1px solid #dfe3ea;cursor:text}
+.tray{margin-left:auto;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:12px;color:#1c1c1c;position:relative;z-index:1}
+.tray .clk{text-align:right;line-height:1.3}
+.tray .clipc{background:#fff;border:1px solid #d6dbe6;border-radius:6px;padding:3px 9px;display:inline-flex;gap:5px;align-items:center;font-size:12px}
+.win{position:absolute;background:#fff;border-radius:8px;box-shadow:0 18px 60px #00000066,0 0 0 1px #0000003d;display:flex;flex-direction:column;overflow:hidden}
 .win.min{display:none}
-.wt{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;cursor:default;user-select:none;-webkit-user-select:none}
-.tl{display:flex;gap:8px;align-items:center}.tl i{width:12px;height:12px;border-radius:50%;display:block;cursor:pointer;border:.5px solid #0002}
-.tl i:nth-child(1){background:#ff5f57}.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
-.win:not(.front) .tl i{background:#d6d6d6}
-.wt .wn{font-weight:600;font-size:13px;color:#2b2b2b}
+.wt{height:32px;flex:none;display:flex;align-items:center;gap:8px;cursor:default;user-select:none;-webkit-user-select:none}
+.wsp{flex:1;align-self:stretch}
+.wc{display:flex;align-self:stretch;margin-left:auto;flex:none}
+.wc i{width:44px;display:grid;place-items:center;color:#2b2b2b;cursor:default}
+.wc i:hover{background:#0000000f}.wc i.x:hover{background:#e81123;color:#fff}
+.win:not(.front) .wc i{color:#8a8a8a}
 .wbody{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 /* browser chrome */
-.bw .wt{height:38px;background:#dfe3ea;padding-right:6px}
+.bw .wt{height:38px;background:#dfe3ea;padding-left:8px}
+.win:not(.front).bw .wt{background:#eceef2}
 .btab{align-self:flex-end;height:30px;background:#fff;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:12px;min-width:170px;max-width:230px;margin-left:6px;color:#222}
 .btab .fav{width:14px;height:14px;border-radius:4px;background:#0f4c4d;flex:none;display:grid;place-items:center}.btab .fav::after{content:"";width:6px;height:6px;border:1.5px solid #7fe0d6;border-radius:2px}
 .btab span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -577,107 +579,184 @@ body[data-v=desktop] .coach{right:10px;left:auto;bottom:84px;z-index:85}
 .nmod dl{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:13px;margin:12px 0}.nmod dd{margin:0;text-align:right}.nmod .nmbig{font-size:26px;color:#186767;font-weight:500}
 .nmchart{height:200px;border:1px solid #ececec;background:#f7f7f7;border-radius:16px;padding:14px;display:flex;flex-direction:column}
 .nmchart b{font-weight:500;padding-bottom:10px;border-bottom:1px solid #ececec}.nmchart svg{flex:1;width:100%}
-/* ===== AdsPower ===== */
-.aw .wt{background:#fff;height:30px}
-.ap{flex:1;min-height:0;display:flex;flex-direction:column;background:#f4f6fb;position:relative;font-size:13px;color:#1b1f2a}
-.aps{flex:1;min-height:0;overflow:auto;padding:12px 16px 20px}
-.aph{display:flex;align-items:flex-start;justify-content:space-between;margin:4px 0 12px}
-.aph h2{margin:0;font-size:19px;font-weight:700}.aph small{display:flex;align-items:center;gap:4px;color:#7b8194;font-size:11.5px;margin-top:3px}
-.aph .r{display:flex;gap:8px}.aph .r span{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #e3e7ef;display:grid;place-items:center;color:#333;cursor:pointer}
-.apc{background:#fbfcff;border:1px solid #e4e8f0;border-radius:12px;box-shadow:0 1px 3px #1b2a5a0f;padding:10px 12px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer}
-.apc:hover{background:#fff;border-color:#cfd8ea}
-.apc .gl{width:28px;height:28px;border-radius:50%;background:#c8ddf7;color:#fff;display:grid;place-items:center;flex:none}
-.apc .gl::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}
-.aptx{flex:1;min-width:0;line-height:1.45}.aptx b{font-size:13.5px}.aptx div{font-size:11.5px;color:#30364a}.aptx .apdt{color:#7b8194}
-.apc .rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.apc .rt .ic{display:flex;align-items:center;gap:8px}
-.apc .os{width:16px;height:16px;border-radius:50%;background:#2f45d8;color:#fff;font-size:7px;font-weight:700;display:grid;place-items:center}
-.apc .win4{width:12px;height:12px;display:grid;grid-template-columns:1fr 1fr;gap:1.5px}.apc .win4 i{background:#3354e0;border-radius:1px}
-.apc .chev{width:20px;height:20px;border-radius:50%;background:#eef2ff;color:#2a4cf0;display:grid;place-items:center}
-.apc .pcb{font-size:9.5px;color:#f07c1a;background:#fff1e3;border-radius:5px;padding:1px 6px;display:inline-flex;align-items:center;gap:3px;font-weight:600}
-.apc.op .aptx b::after{content:"Opened";margin-left:8px;font-size:10px;color:#12a150;background:#e5f7ec;border-radius:5px;padding:1px 6px;font-weight:600;vertical-align:1px}
-.apend{text-align:center;color:#7b8194;font-size:11px;margin:12px 0}
-.fab{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}
-.fab .fm{width:40px;height:40px;border-radius:50%;background:#0a58f8;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px #0a58f84d}
-.fab .fm.x{background:#e8eefc;color:#2a4cf0;box-shadow:none}
-.fab .fs{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #e3e7ef;display:grid;place-items:center;color:#30364a;cursor:pointer;box-shadow:0 2px 6px #1b2a5a14}
-.fab .fs:hover{background:#eef2ff;color:#2a4cf0}
-.aptoast{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:#fff;border-radius:16px;padding:7px 14px;font-weight:600;font-size:12px;box-shadow:0 4px 16px #1b2a5a26;z-index:4;white-space:nowrap}
-.apnh{display:flex;align-items:center;gap:10px;padding:10px 16px 6px;background:#f4f6fb;flex:none}
-.apnh .bk{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #e3e7ef;display:grid;place-items:center;cursor:pointer}
-.apnh b{font-size:14.5px}
-.aplab{font-size:12px;font-weight:600;color:#59607a;margin:12px 2px 7px}
-.apcard{background:#fff;border:1px solid #e4e8f0;border-radius:12px;overflow:visible}
-.apr{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border-bottom:1px solid #eef1f6;position:relative}
-.apr:last-child{border-bottom:0}
-.apr>label,.apr>.lb{flex:none;font-size:12.5px;color:#1b1f2a}.apr .req{color:#e5484d}
-.apr .v{margin-left:auto;display:flex;align-items:center;gap:6px;color:#59607a;font-size:12.5px;cursor:pointer;white-space:nowrap}
-.apr input.rv{flex:1;border:0;background:none;text-align:right;font:inherit;font-size:12.5px;outline:none;color:#1b1f2a;min-width:0}
-.apr input.rv::placeholder{color:#a3a9ba}
-.apr .plus{color:#2a4cf0;cursor:pointer;display:grid;place-items:center}
-.apr.col{flex-direction:column;align-items:stretch;padding:8px 12px;gap:4px}
-.apr.col .lb{display:flex;align-items:center;gap:6px}
-.apua{font-size:11.5px;line-height:1.4;color:#30364a;word-break:break-all}
-.apr.col input{border:0;outline:none;font:inherit;font-size:11.5px;color:#30364a;background:none;padding:0}
-.apr.col input::placeholder{color:#8b91a5}
-.shf{color:#2a4cf0;cursor:pointer;display:inline-flex}
-.apseg{display:flex;background:#eceff4;border-radius:9px;padding:3px;margin:10px 12px 4px}
-.apseg span{flex:1;text-align:center;height:28px;line-height:28px;border-radius:7px;color:#59607a;font-weight:500;cursor:pointer;font-size:12.5px}
-.apseg span.on{background:#e6effe;color:#2a4cf0;box-shadow:inset 0 0 0 1px #b8cdfb}
-.apin{display:flex;gap:6px;padding:4px 12px}
-.apin input{height:32px;border:1px solid #e3e7ef;background:#f7fafc;border-radius:7px;padding:0 9px;font:inherit;font-size:12px;color:#1b1f2a;outline:none;min-width:0}
-.apin input:focus{border-color:#7fa2fb;background:#fff}
-.apin input::placeholder{color:#a3a9ba}
-.apin .h{flex:1}.apin .p{width:70px;flex:none}.apin .u{flex:1}
-.apin.err input{border-color:#f3b7b9}
-.apchk{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;margin:6px 12px 10px;border:1px solid #dbe3f3;background:#f7f9fe;border-radius:8px;color:#2a4cf0;font-weight:600;cursor:pointer;font-size:12.5px}
-.apchk.ld{color:#a3b4e6;cursor:progress}
-.apres{padding:0 12px 10px;font-size:11.5px;line-height:1.45;font-weight:500}
-.apres.ok{color:#2fb34a}.apres.bad{color:#e5484d}.apres.warn{color:#c27c0e}
-.apmenu.menu{left:auto;max-height:none;padding:4px}
-.apmenu{position:absolute;right:8px;top:calc(100% - 4px);background:#fff;border-radius:10px;box-shadow:0 8px 26px #1b2a5a33;border:1px solid #e4e8f0;padding:4px;z-index:20;min-width:110px}
-.apmenu div{padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.apmenu div:hover{background:#eef2ff}.apmenu div.sel{color:#2a4cf0;font-weight:600}
-.aptabs{margin:0;padding:10px 12px}.aptabs textarea{width:100%;height:64px;border:1px solid #e3e7ef;background:#f7fafc;border-radius:7px;padding:8px 10px;font:inherit;font-size:11.5px;resize:none;outline:none;color:#30364a}
-.aptabs textarea::placeholder{color:#8b91a5}
-.apadv{display:flex;align-items:center;padding:10px 12px;cursor:pointer}.apadv b{font-size:12.5px;display:block}.apadv small{color:#7b8194;font-size:11px}.apadv svg{margin-left:auto;color:#59607a}
-.apsave{flex:none;padding:8px 16px 12px;background:#f4f6fb}
-.apsave button{width:100%;height:36px;border:0;border-radius:9px;background:#0a58f8;color:#fff;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
-.apsave button:hover{background:#004ce0}
-.apdim{position:absolute;inset:0;background:#3c3d4280;z-index:6;display:grid;place-items:center}
-.apload{background:#e9eaee;border-radius:14px;padding:14px 26px;text-align:center;min-width:140px;box-shadow:0 6px 20px #0003}
-.apload b{display:block;font-size:13.5px;margin-bottom:6px}.apload div{color:#3555c8;font-size:12px;line-height:1.5}
-.apload.bad div{color:#e5484d}
-.apload button{margin-top:10px;border:0;background:#0a58f8;color:#fff;border-radius:8px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
-.apsheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(380px,82%);height:72%;background:#f3f4f8;border-radius:16px 16px 0 0;z-index:7;display:flex;flex-direction:column;padding:8px 12px 12px;box-shadow:0 -6px 30px #0003}
-.apsheet .grab{width:36px;height:4px;border-radius:2px;background:#c5c7cf;margin:0 auto 8px}
-.apsheet h4{margin:0 0 10px;text-align:center;font-size:13.5px}
-.apsheet .gl2{background:#e6e8ee;border-radius:12px;padding:4px}
-.apsheet .gl2 div{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;font-size:12.5px;cursor:pointer;border-radius:8px}
-.apsheet .gl2 div:hover{background:#dde0e8}.apsheet .gl2 svg{color:#2a4cf0}
-.apsheet .none{text-align:center;color:#7b8194;font-size:11px;padding:8px}
-.apsheet .apgs{margin-top:auto;height:34px;border-radius:17px;background:#d9e6ff;display:flex;align-items:center;gap:8px;padding:0 12px;color:#7b8194;font-size:12px}
-.apsheetbg{position:absolute;inset:0;z-index:6;background:#0000}
-.prof{flex:1;min-height:0;display:flex;flex-direction:column;background:#f4f6fc}
-.prhd{background:#213af6;color:#fff;padding:12px 16px 12px;flex:none;display:flex;align-items:flex-start}
-.prhd b{font-size:19px;display:block;letter-spacing:.01em}.prhd small{font-size:11.5px;opacity:.9}
-.prhd .op{margin-left:auto;background:#fff;color:#12a150;border-radius:9px;padding:2px 8px;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
-.prhd .op i{width:6px;height:6px;border-radius:50%;background:#12a150}
-.prhd.bad{background:#c8323a}
-.prb{flex:1;min-height:0;overflow:auto;padding:12px 14px}
-.bscan{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:8px 10px;cursor:pointer;margin-bottom:12px}
-.bscan i{width:26px;height:26px;border-radius:7px;background:#1b1f2a;color:#fff;font-size:8px;font-style:normal;font-weight:700;display:grid;place-items:center}
-.bscan b{font-size:12.5px;display:block}.bscan small{font-size:10.5px;color:#7b8194}.bscan svg{margin-left:auto;color:#59607a}
-.prs{font-size:12.5px;font-weight:600;margin:10px 0 8px;border-left:3px solid #2a4cf0;padding-left:7px}
-.prt{background:#fff;border:1px solid #e4e8f0;border-radius:10px;overflow:hidden;margin-bottom:12px}
-.prt div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:6px 10px;font-size:11.5px}
-.prt div:nth-child(odd){background:#f4f4ff}
-.prt div span:first-child{color:#59607a;text-align:right}.prt div span:last-child{word-break:break-word}
-.prbar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid #e4e8f0;background:#fff}
-.prbar .bk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#59607a;cursor:pointer}
-.prbar input{flex:1;height:28px;border-radius:14px;background:#f1f3f8;border:0;text-align:center;font:inherit;font-size:12px;outline:none}
-.prbar span.ic2{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#59607a}
-.pastechip{margin:2px 12px 6px;display:inline-flex;align-items:center;gap:6px;border:1px dashed #8aa6ff;color:#2a4cf0;background:#f1f5ff;border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer;font-weight:600}
+/* ===== AdsPower (Windows desktop app) ===== */
+.aw .wbody{background:#f4f5f8}
+.awapp{flex:1;min-height:0;display:flex;flex-direction:column;background:#f4f5f8;color:#1f2329;font-size:13px;position:relative;container-type:inline-size}
+.awhd{height:46px;padding:0 0 0 14px;gap:8px;background:#f4f5f8}
+.awlogo{display:flex;align-items:center;gap:7px;width:186px;flex:none}
+.awlogo i{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#3a6cff,#1b3fe0);color:#fff;display:grid;place-items:center}
+.awlogo b{font-size:18px;font-weight:700;letter-spacing:-.01em;color:#1f2329}
+.awpromo{height:30px;border-radius:6px;background:linear-gradient(90deg,#12184a,#3b1e8f 55%,#6d2bd9);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.04em;display:flex;align-items:center;padding:0 14px;margin-left:auto;white-space:nowrap;cursor:pointer}
+.awpromo em{font-style:normal;color:#ffd54a;margin-left:6px;font-size:14px}
+.awhi{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #e6e8ef;display:grid;place-items:center;color:#2b5cf0;cursor:pointer;flex:none}
+.awav{width:32px;height:32px;border-radius:50%;background:#c9cfde;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.awhm{width:30px;display:grid;place-items:center;color:#59607a;flex:none;cursor:pointer}
+.awhd .wc{margin-left:0}
+.awrow{flex:1;min-height:0;display:flex}
+.awside{width:200px;flex:none;display:flex;flex-direction:column;padding:4px 10px 10px;overflow:auto}
+.awnp{display:flex;height:38px;border-radius:7px;overflow:hidden;background:#2348f6;color:#fff;margin-bottom:10px;flex:none}
+.awnp1{flex:1;display:flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;font-size:13.5px}
+.awnp1:hover{background:#1b3de0}
+.awnp2{width:38px;display:grid;place-items:center;border-left:1px solid #ffffff4d;cursor:pointer}
+.awnav div{height:36px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:7px;color:#2b2f38;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.awnav div:hover{background:#eceff6}.awnav div.on{background:#dfe5ff;color:#2348f6}
+.awnav div svg{flex:none;color:#4a5160}.awnav div.on svg{color:#2348f6}
+.awnav .awg{height:28px;font-size:11.5px;color:#8a90a0;margin-top:6px;justify-content:space-between;cursor:default}.awnav .awg:hover{background:none}
+.awbag{margin-left:auto;width:24px;height:24px;border-radius:6px;border:1px solid #dfe3ec;display:grid;place-items:center;color:#2348f6;background:#fff}
+.awar{margin-left:auto;color:#9aa0ad}
+.awai{margin-left:4px;font-size:10.5px;font-style:italic;font-weight:700;color:#3b5bf5;background:#e6ebff;border-radius:5px;padding:1px 6px}
+.awref{margin-top:auto;border:1px solid #c9b2ff;border-radius:8px;overflow:hidden;font-size:11.5px;background:#fff;flex:none}
+.awrh{background:linear-gradient(90deg,#7a2df5,#b232e8);color:#fff;font-weight:700;padding:5px 9px;display:flex;justify-content:space-between}
+.awrb{padding:8px 9px;color:#3a3f4b;line-height:1.45}
+.awacct{display:flex;align-items:center;gap:6px;justify-content:space-between}.awacct em{font-style:normal;color:#3b5bf5;background:#eef1ff;border-radius:5px;padding:0 6px;display:inline-flex;align-items:center;gap:3px}
+.awfree{display:inline-block;color:#3b5bf5;border:1px solid #c8d2ff;border-radius:5px;padding:0 6px;margin:3px 0}
+.awgmf{color:#2348f6;font-weight:600;margin-top:4px}
+.awrbtn{display:flex;gap:6px;justify-content:flex-end;margin:6px 0 4px}.awrbtn span{border-radius:5px;padding:2px 9px;background:#d9d6ff;color:#4b3bd1;font-weight:600}.awrbtn span.up{background:#1d1a7a;color:#fff}
+.awq{display:flex;justify-content:space-between;color:#5b6070;border-top:1px solid #eee;padding-top:4px}.awq span{color:#2348f6}
+.awmain{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 10px 10px 4px}
+.awwarn{display:flex;align-items:center;gap:8px;background:#fff8e6;border:1px solid #fde9b8;color:#e29a0b;border-radius:7px;padding:6px 12px;margin-bottom:8px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.awsetpw{background:#f6c344;color:#fff;font-weight:700;border-radius:4px;padding:2px 8px;font-size:11.5px}
+.awpg{color:#9aa0ad;font-size:12px}
+.awcard{flex:1;min-height:0;background:#fff;border-radius:8px;display:flex;flex-direction:column;position:relative;box-shadow:0 1px 2px #1b2a5a0d}
+.awtabs{display:flex;align-items:center;gap:22px;padding:0 14px;height:44px;border-bottom:1px solid #eef0f4;flex:none}
+.awtabs>span:not(.awbtn):not(.sp):not(.awnp-mini){height:44px;display:flex;align-items:center;color:#4a5160;cursor:pointer;border-bottom:2px solid transparent;font-size:13.5px}
+.awtabs>span.on{color:#2348f6;border-bottom-color:#2348f6;font-weight:600}
+.awtabs .sp{flex:1}
+.awbtn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid #d9dde6;border-radius:6px;background:#fff;color:#2b2f38;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.awbtn:hover{border-color:#2348f6;color:#2348f6}
+.awbtn.ai{color:#7b4dfa;border-color:#c9b8ff}
+.awnp-mini{display:none;height:30px;align-items:center;padding:0 12px;border-radius:6px;background:#2348f6;color:#fff;font-weight:600;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.awfil{display:flex;gap:10px;padding:12px 14px 6px;flex:none}
+.awsel{height:34px;border:1px solid #d9dde6;border-radius:6px;background:#fff;display:inline-flex;align-items:center;gap:8px;padding:0 10px;color:#2b2f38;font-size:13px;cursor:pointer;white-space:nowrap}
+.awsel.awbig{display:flex;width:100%;max-width:350px;justify-content:space-between}.awsel .sp{flex:1}
+.awsel.open{border-color:#2348f6}
+.awsel svg{color:#9aa0ad}
+.awsel.grow{flex:1;max-width:none;justify-content:space-between}
+.awsearch{flex:1;height:34px;border:1px solid #d9dde6;border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#a3a9b8;max-width:600px}.awsearch .sp{flex:1}.awsearch svg{color:#59607a}
+.awtool{display:flex;gap:8px;align-items:center;padding:8px 14px;flex:none}
+.awopenall{height:34px;padding:0 12px;border-radius:6px;background:#a8b9ff;color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.awtb{width:34px;height:34px;border:1px solid #d9dde6;border-radius:6px;display:grid;place-items:center;color:#59607a;position:relative;flex:none}
+.awtb.awred::after{content:"";position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;background:#f0445a}
+.awtool .sp{flex:1}
+.awtw{flex:1;min-height:0;overflow:auto;padding:0 14px}
+.awt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.awt th{background:#f6f7fb;color:#8a90a0;font-weight:500;text-align:left;height:40px;padding:0 10px;white-space:nowrap;position:sticky;top:0;z-index:1}
+.awt td{height:56px;padding:0 10px;border-bottom:1px solid #f0f1f5;color:#2b2f38;white-space:nowrap}
+.awt tr:hover td{background:#fafbfe}
+.awt .awop{position:sticky;right:0;background:#fff;box-shadow:-6px 0 8px -6px #0000001f;width:120px}
+.awt th.awop{background:#f6f7fb}
+.awcb{display:inline-block;width:14px;height:14px;border:1.5px solid #2348f6;border-radius:3px;vertical-align:middle}
+.awnm{display:inline-flex;align-items:center;gap:6px}.awnm svg:first-child{color:#2348f6}.awnm svg:last-child{color:#2348f6}
+.awip{line-height:1.3}.awip small{display:block;color:#6b7180;font-size:11.5px;padding-left:38px}
+.awsw{color:#9aa0ad;margin-right:6px}.awpx{color:#18a058;margin-right:4px;vertical-align:-2px}
+.awopen{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:7px;background:#2348f6;color:#fff;font-weight:600;cursor:pointer;font-size:12.5px}
+.awopen:hover{background:#1b3de0}.awopen.ld{background:#a8b9ff;cursor:progress}.awopen.cl{background:#fff;color:#e5484d;border:1px solid #f3b7b9}
+.awdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#f0445a;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 3px #fde2e4}
+.awkb{margin-left:14px;color:#2b2f38;vertical-align:middle;display:inline-flex}
+.awq2{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:min(600px,90%);background:#fff;border-radius:8px;box-shadow:0 6px 24px #1b2a5a2e;border-left:3px solid #2348f6;padding:12px 16px;z-index:5}
+.awq2>div:first-child{display:flex;justify-content:space-between;margin-bottom:8px}.awcan{color:#c0c4cf}
+.awprog{background:#eef1fb;border-radius:4px;padding:6px;text-align:center;color:#2348f6;display:flex;align-items:center;justify-content:center;gap:6px}
+.awfoot{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#4a5160;font-size:12.5px;flex:none}.awfoot .sp{flex:1}
+.awpgbox{border:1px solid #d9dde6;border-radius:6px;padding:4px 26px}
+.awsel.sm{height:30px}
+.awtoast{position:absolute;left:50%;top:40px;transform:translateX(-50%);background:#f0fbea;border:1px solid #c6edb0;color:#52a52c;border-radius:6px;padding:6px 14px;font-size:13px;display:flex;align-items:center;gap:6px;z-index:9;box-shadow:0 4px 14px #0000001a;white-space:nowrap}
+.awerr{position:absolute;left:50%;top:40px;transform:translateX(-50%);background:#fff1f1;border:1px solid #f7c2c2;color:#e5484d;border-radius:6px;padding:7px 14px;font-size:12.5px;display:flex;align-items:flex-start;gap:6px;z-index:9;box-shadow:0 4px 14px #0000001a;max-width:80%}
+.awfrow{flex:1;min-height:0;display:flex;gap:10px}
+.awform{flex:1;min-width:0;overflow:auto;padding:14px 10px 30px 14px;position:relative}
+.awr{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px;position:relative}
+.awr>label{width:110px;flex:none;text-align:right;color:#4a5160;font-size:13px;line-height:34px}
+.awr>label em{color:#e5484d;font-style:normal}
+.awv{flex:1;min-width:0;position:relative}
+.awr.rel .awv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.awin{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #d9dde6;border-radius:6px;padding:0 10px;background:#fff;max-width:520px;color:#9aa0ad}
+.awin.w{max-width:350px}
+.awin input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:13px;color:#1f2329;background:none}
+.awin input::placeholder,.awhp input::placeholder,.awta::placeholder{color:#a9aebb}
+.awin:focus-within,.awhp:focus-within{border-color:#2348f6}
+.awin.awname{border-color:#2348f6}
+.awcnt{font-size:11.5px;color:#b0b5c1;white-space:nowrap}
+.awin.uav span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2b2f38}
+.awin .shf,.awlink{color:#2348f6;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.awlink{font-size:12.5px;margin-top:6px}
+.awv>.awlink{display:flex;justify-content:flex-end;max-width:520px}
+.awbr{display:flex;gap:10px;flex-wrap:wrap}
+.awbr span{height:38px;border:1px solid #d9dde6;border-radius:6px;display:inline-flex;align-items:center;gap:7px;padding:0 0 0 10px;color:#2b2f38;position:relative;cursor:pointer}
+.awbr span b{border-left:1px solid #e3e6ee;height:100%;width:30px;display:grid;place-items:center;color:#9aa0ad;margin-left:6px}
+.awbr span.on{border-color:#2348f6;background:#f3f6ff}
+.awbr span.beta::before{content:"Beta";position:absolute;top:-8px;left:12px;font-size:9.5px;background:#fff;border:1px solid #d9dde6;border-radius:4px;padding:0 4px;color:#6b7180}
+.awbr i{width:18px;height:18px;border-radius:50%;background:conic-gradient(#2348f6,#6bd0ff,#2348f6);flex:none}.awbr i.fb{background:conic-gradient(#2a64ff,#6c3cf5,#2a64ff)}
+.awnote{font-size:11.5px;color:#2348f6;margin-top:4px}
+.awv .awnote:not(:first-child){color:#a3a9b8;line-height:1.5;max-width:520px}
+.awos{display:flex;gap:8px;flex-wrap:wrap}
+.awos span{height:34px;border:1px solid #d9dde6;border-radius:6px;display:inline-flex;align-items:center;gap:6px;padding:0 8px;color:#4a5160;cursor:pointer;font-size:12.5px}
+.awos span i{width:12px;height:12px;border:1.5px solid #9aa0ad;border-radius:3px}
+.awos span.on{border-color:#2348f6;background:#f3f6ff;color:#2348f6}.awos span.on i{border-color:#2348f6;background:#2348f6}
+.awua{display:flex;gap:10px}.awua .awin{flex:1}
+.awgrp{display:flex;gap:10px;max-width:520px}
+.awdiv{display:flex;align-items:center;gap:10px;color:#a3a9b8;font-size:12px;margin:18px 0 14px}.awdiv::after{content:"";flex:1;height:1px;background:#eceef3}
+.awseg{display:inline-flex;background:#f2f3f7;border-radius:7px;padding:3px;gap:2px;flex-wrap:wrap}
+.awseg span{height:30px;padding:0 10px;font-size:12.5px;border-radius:5px;display:inline-flex;align-items:center;color:#2b2f38;cursor:pointer;font-size:13px;white-space:nowrap}
+.awseg span.on{background:#fff;color:#2348f6;box-shadow:0 1px 2px #0000001a}
+.awpset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.awpset .awseg{flex-wrap:nowrap}.awsq{width:32px;height:32px;border:1px solid #2348f6;border-radius:6px;display:grid;place-items:center;color:#2348f6}
+.awhp{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #d9dde6;border-radius:6px;padding:0 10px;width:350px;max-width:100%;background:#fff;color:#9aa0ad}
+.awhp input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:13px;color:#1f2329;background:none}
+.awhp input.p{flex:none;width:62px}
+.awhp.err{border-color:#f3b7b9}
+.awcp{color:#2348f6;display:inline-flex}
+.awparsed{flex-basis:100%;color:#52b52c;font-size:12px;display:flex;align-items:center;gap:5px;margin-top:-4px}
+.awres{flex-basis:100%;font-size:12px;line-height:1.5;font-weight:500}
+.awres.ok{color:#8dc21f}.awres.bad{color:#e5484d}.awres.warn{color:#d68a00}
+.awmenu.menu{left:0;right:auto;top:38px;width:350px;max-height:none;padding:6px;border-radius:6px;box-shadow:0 6px 20px #1b2a5a26;border:1px solid #e3e6ee;z-index:20}
+.awmenu div{height:34px;display:flex;align-items:center;padding:0 12px;border-radius:5px;cursor:pointer;color:#2b2f38}
+.awmenu div:hover{background:#f1f4ff}.awmenu div.sel{color:#2348f6}
+.awdash{height:40px;border:1px dashed #9fb2ff;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:6px;color:#2b2f38;cursor:pointer;max-width:490px}
+.awdash svg{color:#2348f6}
+.awta{width:100%;max-width:410px;height:80px;border:1px solid #d9dde6;border-radius:6px;padding:8px 10px;font:inherit;font-size:13px;resize:none;outline:none;color:#1f2329}
+.awradio{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:#2b2f38}
+.awradio span{width:14px;height:14px;border-radius:50%;border:1.5px solid #c3c8d4;display:inline-block}.awradio span.on{border:4px solid #2348f6}
+.awtg{display:flex;flex-wrap:wrap;gap:10px 18px;max-width:520px}
+.awtg span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#2b2f38}
+.awtg i{width:32px;height:18px;border-radius:9px;background:#2348f6;position:relative;flex:none}.awtg i::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.awtg.off i{background:#e3e6ee}.awtg.off i::after{right:auto;left:2px}.awtg.off span{color:#4a5160;max-width:420px}
+.awgl{background:#f6f7fa;border-radius:8px;padding:12px;margin-top:10px;max-width:500px;display:flex;flex-direction:column;gap:10px}
+.awgl>div{display:flex;align-items:center;gap:12px}.awgl label{width:70px;text-align:right;color:#4a5160}.awgl .awsel,.awgl .awin{flex:1;max-width:none}
+.awgl .awin span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2b2f38}
+.awmore{color:#8a90a0;font-size:12px;margin:0 0 10px 126px;display:flex;align-items:center;gap:4px}
+.awup{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#eef6ff,#f7fbff,#fffbea);border-radius:6px;padding:12px;margin:6px 0 14px;color:#2b2f38}
+.awup svg{color:#2348f6}.awup span{background:linear-gradient(90deg,#ffb000,#ff8a00);color:#fff;font-weight:700;border-radius:4px;padding:2px 12px;font-size:12px}
+.awov{width:200px;flex:none;padding:14px 12px 10px 0;overflow:auto}
+.awov .awsel{width:100%;margin-bottom:12px}
+.awovc{background:#f8f8fa;border-radius:8px;padding:12px}
+.awovc b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.awovc .awlink{margin:0 0 10px}
+.awovc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;font-size:11.5px}
+.awovc dl{grid-template-columns:78px minmax(0,1fr)}.awovc dt{color:#8a90a0}.awovc dd{margin:0;text-align:right;color:#2b2f38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.awovc dd.ua{white-space:normal;word-break:break-all;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.awfoot2{flex:none;display:flex;align-items:center;gap:16px;padding:10px 14px 12px;border-top:1px solid #eef0f4}
+.awok{height:36px;padding:0 26px;border:0;border-radius:6px;background:#2348f6;color:#fff;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.awok:hover{background:#1b3de0}
+.awcancel{color:#6b7180;cursor:pointer}
+@container (max-width:860px){.awov{display:none}}
+@container (max-width:700px){.awside{display:none}.awnp-mini{display:inline-flex}.awpromo{display:none}.awr>label{width:84px;font-size:12px}.awmore{margin-left:100px}}
+@container (max-width:520px){.awr{flex-direction:column;gap:4px}.awr>label{text-align:left;line-height:1.4;width:auto}.awhi,.awav{display:none}.awtabs{gap:14px}.awtabs .awbtn{display:none}}
+/* profile browser (SunBrowser) */
+.pbtag{height:22px;border-radius:5px;background:#ff8a1a;color:#fff;font-weight:700;font-size:12px;padding:0 8px;display:inline-flex;align-items:center;margin-right:2px;flex:none}
+.btab .fav.sun{background:linear-gradient(#ffb547,#ff7a1a);border-radius:50%}.btab .fav.sun::after{display:none}
+.pbbody{background:#f4f6fb}
+.pbx{flex:1;min-height:0;overflow:auto;padding:22px}
+.pbh{max-width:760px;margin:0 auto 14px;background:#2348f6;color:#fff;border-radius:12px;padding:18px 20px;display:flex;align-items:flex-start;gap:12px}
+.pbh small{opacity:.85;font-size:12px}.pbh b{display:block;font-size:26px;letter-spacing:.01em;margin:2px 0}.pbh span{font-size:13.5px;opacity:.95}
+.pbh.bad{background:#c8323a}
+.pbok{margin-left:auto;background:#fff;color:#12a150;border-radius:9px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pbg{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pbc{background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:12px 14px}
+.pbc h5{margin:0 0 8px;font-size:13.5px;border-left:3px solid #2348f6;padding-left:8px}
+.pbc div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:5px 0;font-size:12.5px;border-bottom:1px solid #f1f2f6}
+.pbc div:last-child{border-bottom:0}.pbc div span:first-child{color:#6b7180}.pbc div span:last-child{word-break:break-word}
+.pbscan{max-width:760px;margin:14px auto 0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.pbscan i{width:30px;height:30px;border-radius:7px;background:#1b1f2a;color:#fff;font-size:9px;font-style:normal;font-weight:700;display:grid;place-items:center}
+.pbscan b{display:block;font-size:13px}.pbscan small{color:#7b8194}.pbscan svg{margin-left:auto;color:#59607a}
+@media(max-width:700px){.pbg{grid-template-columns:minmax(0,1fr)}}
+.pastechip{margin:0;display:inline-flex;align-items:center;gap:6px;border:1px dashed #8aa6ff;color:#2a4cf0;background:#f1f5ff;border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer;font-weight:600}
 .dkwarn{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:18px 20px;max-width:340px;text-align:center;z-index:4;font-size:14px}
 /* debrief rows reuse .dbr if present; local style */
 .pxchk{display:flex;flex-direction:column;gap:8px;margin:14px 0}
@@ -692,12 +771,13 @@ body[data-v=desktop] .coach{right:10px;left:auto;bottom:84px;z-index:85}
 .mini-dk .w1 u span{height:8px;border-radius:3px;background:#e8e8e8}.mini-dk .w1 u span.t{background:#d3e8e8;width:60%}
 .mini-dk .w2{position:absolute;right:8%;top:24%;width:38%;height:62%;background:#f4f6fb;border-radius:7px;box-shadow:0 8px 22px #0005;padding:16px 8px 8px;display:flex;flex-direction:column;gap:5px}
 .mini-dk .w2 span{height:16px;border-radius:5px;background:#fff;border:1px solid #e4e8f0}.mini-dk .w2 em{margin-top:auto;height:12px;border-radius:4px;background:#0a58f8}
-.mini-dk .dkb{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:40%;height:12px;border-radius:6px;background:#ffffff4d}
+.mini-dk .dkb{position:absolute;left:0;right:0;bottom:0;height:12px;background:#eef1f8d9}
 @container (max-width:620px){.nmcols,.nmgr,.nmcards,.nmprice{grid-template-columns:minmax(0,1fr)}.nmanti .g{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.nmside{display:none}}
-@media(max-width:760px){.mb .mbm,.mb .clipc{display:none}}
-@media(max-width:999px){body[data-v=desktop] .coach{top:30px;bottom:auto;left:8px;right:8px;width:auto;max-height:150px}body[data-v=desktop] .coach .cl{display:none}}
 
+
+@media(max-width:600px){.tbc{position:static;transform:none;margin-left:6px}.tray>span:not(.clk){display:none}.tray{padding:0 8px;font-size:11px}}
+@media(max-width:999px){body[data-v=desktop] .coach{top:8px;bottom:auto;left:8px;right:8px;width:auto;max-height:150px}body[data-v=desktop] .coach .cl{display:none}.tbs{display:none}.tray .clipc{display:none}}
 /* device switch prompts */
 .gobar{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:250px}
 .gobar .gb{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 4px 14px #0000001f;color:var(--ink)}
@@ -1529,6 +1609,17 @@ addEventListener('scroll',rePlace,{passive:true,capture:true});addEventListener(
 /* ===================== Proxy mission: desktop + NodeMaven + AdsPower ===================== */
 M.proxy={k:'proxy',title:'Set up a proxy profile',sub:'Make a US residential proxy in NodeMaven, put it in a new AdsPower profile, then open it and check the IP.',time:'About 6 minutes'};
 const PXI={
+ wmin:'<path d="M5 12h14"/>',wmax:'<rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/>',wx:'<path d="M6 6l12 12M18 6 6 18"/>',
+ apps:'<g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></g>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ prof:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',puz:'<path d="M9 4h4v3a2 2 0 1 0 4 0V4h3v6h-3a2 2 0 1 0 0 4h3v6H9v-3a2 2 0 1 0-4 0v3H4V10h3a2 2 0 1 0 0-4H4V4z"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
+ sync:'<rect x="3" y="4" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><path d="M15 4h4v4M9 20H5v-4"/>',rpa:'<rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M2 10v4M22 10v4"/>',
+ imp:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.5 13v7M13 16.5h7"/>',
+ xc:'<circle cx="12" cy="12" r="8"/><path d="m9 9 6 6M15 9l-6 6"/>',up:'<path d="M12 15V4M7 9l5-5 5 5M5 20h14"/>',share:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ dots:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></g>',mon:'<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+ edit2:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',pxy:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" fill-opacity=".25"/><path d="M9 12h6"/>',
+ spin:'<path d="M12 3a9 9 0 1 0 9 9" />',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
  db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
  term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>',
@@ -1588,16 +1679,17 @@ const pxNow=tz=>{try{return new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'n
 const pxCap=s=>String(s).replace(/\b\w/g,c=>c.toUpperCase());
 
 function pxLayout(){
- const W=innerWidth,H=innerHeight-26-72,side=W>=1000?330:0,aw=W-side;
- if(W<1000){const y=W<760?186:170;return{br:{open:true,min:false,x:0,y,w:W,h:H-y,z:2},ap:{open:false,min:false,x:Math.max(0,W-460),y,w:Math.min(W,460),h:H-y,z:1}}}
- const bw=Math.min(1120,aw-24-(aw>=1000?150:0)),bh=Math.max(420,H-14),apw=Math.min(540,Math.max(400,Math.round(aw*.44))),aph=Math.min(760,Math.max(420,H-14));
- return{br:{open:true,min:false,x:12,y:7,w:bw,h:bh,z:2},ap:{open:false,min:false,x:Math.max(12,aw-apw-14),y:7,w:apw,h:aph,z:1}};
+ const W=innerWidth,H=innerHeight-48,side=W>=1000?330:0,aw=W-side;
+ if(W<1000){const y=W<760?168:158,g={x:0,y,w:W,h:Math.max(360,H-y)};return{br:{open:true,min:false,...g,z:2},ap:{open:false,min:false,...g,z:1},pb:{open:false,min:false,...g,z:1}}}
+ const bw=Math.min(1120,aw-24-(aw>=1000?150:0)),bh=Math.max(420,H-14),apw=Math.min(1000,aw-24-(aw>=1000?110:0)),aph=Math.max(420,H-14),pbw=Math.min(900,aw-80);
+ return{br:{open:true,min:false,x:12,y:7,w:bw,h:bh,z:2},ap:{open:false,min:false,x:Math.max(12,aw-apw-12),y:7,w:apw,h:aph,z:1},pb:{open:false,min:false,x:Math.max(12,Math.round((aw-pbw)/2)+40),y:26,w:pbw,h:Math.max(400,H-52),z:1}};
 }
+const UA_WIN=['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.42 Safari/537.36','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.85 Safari/537.36','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.6998.166 Safari/537.36'];
+const pxCode=()=>'k'+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 const freshPX=()=>({win:pxLayout(),front:'br',
  nm:{page:'overview',tab:'auth',info:true,cfg:{country:'United Kingdom',region:'England',city:'Random',proto:'HTTP',filter:'Quality (default)',loc:'ISP',isp:'Random',sess:'Sticky',stick:NM_STICK[0],ttl:'3600'},fmt:'Host:Port',view:'table',sids:[pxSid()],pw:pxLetters(10),checked:{},copied:null,plan:'monthly',gb:2},
- ap:{scr:'list',fab:false,list:[{id:211,name:'warmup-02',ip:'',cc:'',date:'',os:'pc'},{id:210,name:'test',ip:'71.182.228.131',cc:'us',date:'2026-11-11 17:15:06',os:'pc'}],next:212,f:null,sheet:false,toast:'',load:null,prof:null},
+ ap:{scr:'list',list:[{id:210,code:'k15swst7',name:'test',ip:'71.182.228.131',cc:'us'}],next:211,f:null,toast:'',err:'',q:null,pb:null,sec:'general'},
  gen:{},copies:[],f:{}});
-
 /* ---------- NodeMaven helpers ---------- */
 function nmUser(sid,cfg){const c=cfg||S.px.nm.cfg;let u=NM_ACCT;const cc=NM_CC[c.country];if(cc)u+='-country-'+cc;
  if(cc&&c.region!=='Random')u+='-region-'+pxSlug(c.region);
@@ -1616,11 +1708,11 @@ const pxHostN=h=>{const p=pxParse(h);return(p?p.host:String(h||'')).trim()};
 function pxCfgFor(user,port){const X=S.px;for(let i=X.copies.length-1;i>=0;i--){const c=X.copies[i];if(c.user===user&&c.port===String(port))return c.cfg}const g=X.gen[user];return g?{...g,proto:String(port)==='1080'?'SOCKS5':'HTTP'}:null}
 function pxGood(g){return!!g&&g.country==='United States'&&g.region==='Random'&&g.proto==='HTTP'&&g.sess==='Sticky'&&g.stick===NM_STICK[0]}
 function pxClipOk(){const p=pxParse(S.clip);if(!p||!p.user)return false;const g=pxCfgFor(p.user,p.port);return pxGood(g)&&p.pass===S.px.nm.pw&&p.host===NM_HOST&&p.port==='8080'}
-function pxValidate(o){if(o.ptype==='Local')return{local:true};const host=pxHostN(o.host);
+function pxValidate(o){if(apLocal(o.ptype))return{local:true};const host=pxHostN(o.host);
  if(!host)return{ok:false,msg:'Enter the host address first.'};
  if(host!==NM_HOST)return{ok:false,msg:'Proxy check failed: can’t reach that host.'};
  const g=S.px.gen[(o.user||'').trim()];if(!g||(o.pass||'').trim()!==S.px.nm.pw)return{ok:false,msg:'Proxy check failed: wrong proxy account or password.'};
- const want={HTTP:'8080',SOCKS5:'1080'}[o.ptype];if(!want||String(o.port).trim()!==want)return{ok:false,msg:`Proxy check failed: proxy type ${o.ptype} doesn’t match port ${String(o.port).trim()||'(empty)'}. In NodeMaven, HTTP is port 8080 and SOCKS5 is port 1080.`};
+ const want={HTTP:'8080',SOCKS5:'1080',Socks5:'1080'}[o.ptype];if(!want||String(o.port).trim()!==want)return{ok:false,msg:`Proxy check failed: proxy type ${o.ptype} doesn’t match port ${String(o.port).trim()||'(empty)'}. In NodeMaven, HTTP is port 8080 and SOCKS5 is port 1080.`};
  return{ok:true,user:o.user.trim(),g}}
 function pxGeo(user){const g=S.px.gen[user]||{country:'United States',region:'Random',city:'Random'};
  const sid=(user.match(/-sid-([0-9a-f]+)/)||[])[1];const r=pxRng(pxHash(sid||(user+Date.now()+Math.random())));
@@ -1631,25 +1723,36 @@ function pxGeo(user){const g=S.px.gen[user]||{country:'United States',region:'Ra
  const cn=Object.keys(NM_CC).find(k=>NM_CC[k]===cc)||'United States';
  return{ip,cc,cn,state:b[0],city:b[1],tz:b[2],zip:b[3],coords:b[4],lang:cc==='gb'?'en-GB,en':'en-US,en'}}
 
-/* ---------- desktop ---------- */
-function pxFront(k){const X=S.px;X.front=k;X.win[k].z=Math.max(X.win.br.z,X.win.ap.z)+1}
+/* ---------- desktop (Windows) ---------- */
+function pxFront(k){const X=S.px;X.front=k;X.win[k].z=Math.max(...Object.values(X.win).map(w=>w.z))+1}
+function pxTop(ex){const X=S.px;let b=null;for(const[k,w]of Object.entries(X.win))if(k!==ex&&w.open&&!w.min&&(!b||w.z>X.win[b].z))b=k;return b}
+const WC=k=>`<span class="wc"><i data-a="pxWin" data-v="min:${k}" title="Minimise">${pxi('wmin',14,1.3)}</i><i data-a="pxWin" data-v="max:${k}" title="Maximise">${pxi('wmax',12,1.3)}</i><i class="x" data-a="pxWin" data-v="close:${k}" title="Close">${pxi('wx',14,1.3)}</i></span>`;
+const pxClock=()=>{const d=new Date();return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'<br>'+d.toLocaleDateString('en-GB')};
+function pbProf(){const X=S.px;return X.ap.list.find(x=>x.id===X.ap.pb)}
 function deskHTML(){const X=S.px;if(!X)return'';
- const app=X.win[X.front]&&X.win[X.front].open&&!X.win[X.front].min?X.front:null;
- const menus=app==='br'?['File','Edit','View','History','Bookmarks','Profiles','Tab','Window','Help']:app==='ap'?['File','Edit','View','Window','Help']:['File','Edit','View','Go','Window','Help'];
- const d=new Date(),clk=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ const act=k=>X.win[k].open&&!X.win[k].min&&X.front===k;
+ const tbi=(k,cls,n,inner,tip)=>`<span class="tbi ${X.win[k].open?'run':''} ${act(k)?'act':''}" data-a="pxDock" data-v="${k}" title="${esc(n)}" ${tip?`data-tip="${tip}"`:''}><span class="tbg ${cls}">${inner}</span></span>`;
  const clipc=S.clip?`<span class="clipc" title="${esc(S.clip)}">${pxi('clip',13)} Copied: ${esc(X.clipKind||'text')}</span>`:'';
- return `<div class="pxdk"><div class="mb"><span class="mbi">${pxi('apl',15)}</span><b>${app==='br'?'Browser':app==='ap'?'AdsPower':'Files'}</b>${menus.map(m=>`<span class="mbm">${m}</span>`).join('')}<span class="sp"></span>${clipc}<span class="mbi">${pxi('wifi',15)}</span><span class="mbi">${pxi('bat',18)}</span><span id="mbclk">${clk}</span></div>
- <div class="dkdesk">${brWin()}${apWin()}</div>
- <div class="dock"><span class="di files" data-a="pxDock" data-v="files" data-n="Files">${pxi('fold',26,1.6).replace('currentColor','#fff')}</span><span class="di brw ${X.win.br.open?'run':''}" data-a="pxDock" data-v="br" data-n="Browser" data-tip="dock-br"><span style="color:#2a6df4">${pxi('compass',34,1.4)}</span></span><span class="di aps ${X.win.ap.open?'run':''}" data-a="pxDock" data-v="ap" data-n="AdsPower" data-tip="dock-ap"><span style="color:#fff">${pxi('apl',30,1.6)}</span></span><span class="di set" data-a="pxDock" data-v="set" data-n="Settings"><span style="color:#fff">${pxi('gear',26,1.6)}</span></span><span class="sep"></span><span class="di trash" data-a="pxDock" data-v="trash" data-n="Trash"><span style="color:#fff">${pxi('trash',26,1.5)}</span></span></div></div>`}
+ const pb=pbProf();
+ return `<div class="pxdk"><div class="dkdesk">${brWin()}${apWin()}${pbWin()}</div>
+ <div class="tb"><div class="tbc"><span class="tbi" data-a="pxDock" data-v="start" title="Start"><span class="tbg tst">${pxi('apps',20,1.6)}</span></span><span class="tbs" data-a="pxDock" data-v="search">${ic('search',15)} Search</span><span class="tbi" data-a="pxDock" data-v="files" title="File Explorer"><span class="tbg files">${pxi('fold',21,1.7)}</span></span>${tbi('br','brw','Browser',pxi('compass',22,1.5),'dock-br')}${tbi('ap','aps','AdsPower',pxi('apl',19,1.8),'dock-ap')}${X.win.pb.open&&pb?tbi('pb','sun','SunBrowser · '+pb.id+' '+(pb.name||''),pxi('globe',18,1.7)):''}</div>
+ <div class="tray">${clipc}<span>${pxi('wifi',16)}</span><span>${pxi('bat',19)}</span><span class="clk" id="tbclk">${pxClock()}</span></div></div></div>`}
 function winAttrs(k,cls){const w=S.px.win[k];return `class="win ${cls} ${S.px.front===k?'front':''} ${w.min?'min':''}" data-w="${k}" style="left:${w.x}px;top:${w.y}px;width:${w.w}px;height:${w.h}px;z-index:${w.z}"`}
-const tl=k=>`<span class="tl"><i data-a="pxWin" data-v="close:${k}" title="Close"></i><i data-a="pxWin" data-v="min:${k}" title="Minimise"></i><i data-a="pxWin" data-v="max:${k}" title="Zoom"></i></span>`;
 function brWin(){const X=S.px,w=X.win.br;if(!w.open)return'';const n=X.nm,pg=n.page==='proxy'&&n.tab==='pricing'?'pp':n.page;
  const [title,path]={overview:['Dashboard','dashboard'],proxy:['Proxy setup','proxy/default'],pp:['Proxy pricing','proxies-pricing'],pricing:['Dashboard','pricing']}[pg]||['Dashboard','dashboard'];
- return `<div ${winAttrs('br','bw')}><div class="wt">${tl('br')}<div class="btab"><span class="fav"></span><span>${title}</span>${ic('x',12)}</div><span class="bplus">+</span></div>
+ return `<div ${winAttrs('br','bw')}><div class="wt"><div class="btab"><span class="fav"></span><span>${title}</span>${ic('x',12)}</div><span class="bplus">+</span><span class="wsp"></span>${WC('br')}</div>
  <div class="btb"><span class="nb">${pxi('back',16)}</span><span class="nb">${pxi('fwd',16)}</span><span class="nb" data-a="nmReload" title="Reload">${ic('refresh',15)}</span><div class="omni">${pxi('lock',13)}<span>dashboard.nodemaven.com/<em>${path}</em></span></div><span class="nb">${pxi('star',15)}</span><span class="nb">${pxi('kebab',15)}</span></div>
  <div class="wbody">${nmHTML()}</div></div>`}
-function apWin(){const X=S.px,w=X.win.ap;if(!w.open)return'';return `<div ${winAttrs('ap','aw')}><div class="wt">${tl('ap')}<span class="wn">AdsPower</span></div><div class="wbody">${apHTML()}</div></div>`}
-
+function apWin(){const X=S.px,w=X.win.ap;if(!w.open)return'';return `<div ${winAttrs('ap','aw')}><div class="wbody">${apHTML()}</div></div>`}
+function pbWin(){const X=S.px,w=X.win.pb,p=pbProf();if(!w.open||!p)return'';
+ return `<div ${winAttrs('pb','bw pbw')}><div class="wt"><span class="pbtag">${p.id}</span><div class="btab"><span class="fav sun"></span><span>Start page</span>${ic('x',12)}</div><span class="bplus">+</span><span class="wsp"></span>${WC('pb')}</div>
+ <div class="btb"><span class="nb">${pxi('back',16)}</span><span class="nb">${pxi('fwd',16)}</span><span class="nb">${ic('refresh',15)}</span><div class="omni">${pxi('lock',13)}<input data-px="url" value="start.adspower.net" style="flex:1;border:0;background:none;font:inherit;outline:none;min-width:0" autocomplete="off"></div><span class="nb">${pxi('kebab',15)}</span></div>
+ <div class="wbody pbbody">${pbHTML(p)}</div></div>`}
+function pbHTML(p){const g=p.geo,loc=!g,rows=a=>a.map(([k,v])=>`<div><span>${k}</span><span>${esc(v)}</span></div>`).join('');
+ return `<div class="pbx" data-keep="pb"><div class="pbh ${loc?'bad':''}"><div><small>${loc?'No proxy in this profile':'IP address of this profile'}</small><b>${loc?'Your real IP':g.ip}</b><span>${loc?'TikTok would see where you really are':`${pxFlag(g.cc)} ${g.cn} · ${pxCap(g.city)}, ${pxCap(g.state)}`}</span></div>${loc?'':'<span class="pbok">● Proxy connected</span>'}</div>
+ <div class="pbg"><div class="pbc"><h5>Profile</h5>${rows([['No.',p.id],['ID',p.code],['Name',p.name||'-'],['Group','Ungrouped'],['Proxy type',loc?'No proxy (Local network)':p.ptype],['IP checker','IP2Location']])}</div>
+ <div class="pbc"><h5>Fingerprint</h5>${rows([['Browser','SunBrowser [Chrome 135]'],['Operating system','Windows'],['User-Agent',p.ua||UA_WIN[0]],['Timezone',loc?'Same as your computer':`${g.tz} · local time ${pxNow(g.tz).slice(11,16)}`],['Language',loc?'Same as your computer':g.lang],['WebRTC','Disabled'],['Location','[Ask] Based on IP']])}</div></div>
+ <div class="pbscan" data-a="pxToast" data-v="BrowserScan scores the profile’s fingerprint. Not part of this mission."><i>Scan</i><div><b>BrowserScan</b><small>Check this profile’s fingerprint score</small></div>${ic('right',14)}</div></div>`}
 /* ---------- NodeMaven UI ---------- */
 function nmHTML(){const X=S.px,n=X.nm;
  const side=[['Manage'],['house','Pricing','pricing'],['gauge','Overview','overview'],['Proxies'],['globe','Residential & Mobile','proxy','nm-res'],['db','Dedicated ISP','x'],['Tools'],['term','Scraping browser','x'],['eye','AI Brand Visibility','x','',1],['User'],['gift','Get FREE traffic','x'],['doc','Documentation','x'],['Promotions'],['tag','Black Friday winners','x']];
@@ -1695,49 +1798,81 @@ function nmSetup(){const X=S.px,n=X.nm,c=n.cfg,regs=NM_REG[c.country]||['Random'
  <div class="nmlist"><div class="nmlh"><div class="nmsel" style="width:120px">${nmSel('nm-fmt','',n.fmt,['Host:Port','Protocol']).replace('<div class="nml"></div>','')}</div><span class="nmbtn">Proxies quantity <span class="nmq"><i data-a="nmQty" data-v="-">−</i><b>${n.sids.length}</b><i data-a="nmQty" data-v="+">+</i></span></span><span class="sp" style="flex:1"></span><span class="nmbtn sq ${n.view==='table'?'on':''}" data-a="nmView" data-v="table" title="Table">${pxi('tbl',15)}</span><span class="nmbtn sq ${n.view==='list'?'on':''}" data-a="nmView" data-v="list" title="List">${pxi('lst',15)}</span><span class="nmbtn sq" data-a="nmCopyAll" title="Copy all proxies">${ic('copy',15)}${n.copied==='all'?'<span class="copied">Copied</span>':''}</span><span class="nmbtn sq" data-a="nmRegen" title="Regenerate proxy list">${ic('refresh',15)}</span><span class="nmbtn" data-a="pxToast" data-v="Exporting files isn’t part of the simulator. Use Copy.">Export ${ic('down',14)}</span></div><div class="nmrows">${rows}</div></div></div>
  <div class="nmanti"><h3 class="nmsec">Open in Anti-detect browser</h3><div class="g">${[['AdsPower','#2f5bff'],['Dolphin{anty}','#8a3ffc'],['BitBrowser','#2563eb'],['MostLogin','#1f9d73'],['GeeLark','#14a3e8'],['DICloak','#222']].map(([t,col])=>`<div data-a="pxToast" data-v="${t==='AdsPower'?'This button only opens AdsPower’s download page. AdsPower is already installed: open it from the dock.':'Glitchy uses AdsPower.'}"><i style="background:${col}"></i><span>${t}</span>${ic('right',14)}</div>`).join('')}</div></div>`}
 
-/* ---------- AdsPower UI ---------- */
-const AP_TYPES=['Local','HTTP','HTTPS','SOCKS5','SSH'];
-const freshAPF=()=>({group:'Ungrouped',name:'',ua:UA_IPH[0],cookie:'',mode:'Custom',ptype:'Local',lookup:'IP2Location',host:'',port:'',user:'',pass:'',tabs:'',res:null,chk:false});
-function apHTML(){const A=S.px.ap;let h=A.scr==='new'?apNewHTML():A.scr==='prof'?apProfHTML():apListHTML();
- if(A.toast)h+=`<div class="aptoast">${esc(A.toast)}</div>`;
- if(A.load){const p=A.list.find(x=>x.id===A.load.id);h+=`<div class="apdim"><div class="apload ${A.load.st==='bad'?'bad':''}"><b>${esc(p?p.name||String(p.id):'')}</b>${A.load.st==='bad'?`<div>${esc(A.load.msg)}</div><button data-a="apLoadX">OK</button>`:'<div>Checking connection<br>Starting profile...</div>'}</div></div>`}
- return `<div class="ap">${h}</div>`}
+/* ---------- AdsPower UI (Windows desktop app) ---------- */
+const AP_TYPES=['No proxy (Local network)','Socks5','HTTPS','HTTP','SSH'];
+const apLocal=t=>!t||t==='Local'||String(t).startsWith('No proxy');
+const freshAPF=()=>({name:'',ua:UA_WIN[0],cookie:'',remark:'',ptype:AP_TYPES[0],host:'',port:'',user:'',pass:'',chg:'',tabs:'',res:null,chk:false,parsed:false});
+const AP_TOAST='Not part of this mission.';
+function apHTML(){const A=S.px.ap,T=v=>`data-a="pxToast" data-v="${v||AP_TOAST}"`;
+ const hd=`<div class="wt awhd"><div class="awlogo"><i>${pxi('apl',15,2)}</i><b>AdsPower</b></div><span class="awpromo" ${T()}>BLACK FRIDAY · BIGGEST SAVINGS <em>60%</em></span><span class="awhi" ${T()}>${pxi('globe',16)}</span><span class="awhi" ${T()}>${pxi('wifi',16)}</span><span class="awhi" ${T()}>${ic('refresh',15)}</span><span class="awhi" ${T()}>${pxi('lst',15)}</span><span class="awhi" ${T()}>${pxi('bell',15)}</span><span class="awav">T</span><span class="awhm" ${T()}>${ic('menu',18)}</span>${WC('ap')}</div>`;
+ const nav=[['prof','Profiles',1],['globe','Proxies',0,`<span class="awbag">${pxi('bag',13)}</span>`],['puz','Extensions'],['cloud','Cloud Phone',0,'<span class="awar">→</span>']];
+ const side=`<div class="awside"><div class="awnp"><span class="awnp1" data-a="apNew" data-tip="ap-new">New Profile</span><span class="awnp2" ${T('Batch import isn’t part of this mission.')}>${pxi('imp',16)}</span></div>
+ <div class="awnav">${nav.map(([i,t,on,x])=>`<div class="${on?'on':''}" ${on?'data-a="apBack"':T()}>${pxi(i,17)}${t}${x||''}</div>`).join('')}<div class="awg">Automation ${ic('down',12)}</div><div ${T()}>${pxi('bot',17)}Mr. Power<span class="awai">AI Agent</span></div><div ${T()}>${pxi('sync',17)}Synchronizer</div><div ${T()}>${pxi('rpa',17)}RPA</div><div ${T()}>${pxi('rpa',17)}RPA Plus</div></div>
+ <div class="awref"><div class="awrh">Referral bonus <span>→</span></div><div class="awrb"><div class="awacct"><span>trainee_glitch…</span><em>${pxi('house',11)} Default</em></div><span class="awfree">Free</span> -<div class="awgmf">Get more features</div>Data sync across devices, team collaboration, and other advanced features.<div class="awrbtn"><span>Try Free</span><span class="up">Upgrade</span></div><div class="awq">Lifetime quota <span>Buy ›</span></div></div></div></div>`;
+ const warn=`<div class="awwarn">${ic('warn',14)} You haven’t set a login password. Go to [Settings] to set one now. <span class="awsetpw">Set password</span><span class="sp" style="flex:1"></span><span class="awpg">‹ 1/2 ›</span></div>`;
+ return `<div class="awapp">${hd}<div class="awrow">${side}<div class="awmain">${warn}<div class="awcard">${A.scr==='new'&&A.f?apFormHTML():apListHTML()}</div></div></div>${A.toast?`<div class="awtoast">${ic('check',14)} ${esc(A.toast)}</div>`:''}${A.err?`<div class="awerr">${ic('warn',14)} <span>${esc(A.err)}</span></div>`:''}</div>`}
 function apListHTML(){const A=S.px.ap,mine=A.list.filter(p=>p.mine),last=mine.length?mine[0].id:null;
- const cards=A.list.map(p=>`<div class="apc ${p.opened?'op':''}" data-a="apOpen" data-v="${p.id}" ${p.id===last?'data-tip="ap-card"':''}><span class="gl"></span><div class="aptx"><b>${p.id}（${esc(p.name||'-')}）</b><div>${p.ip?(p.cc?`${pxFlag(p.cc)} ${p.cc.toUpperCase()} (${p.ip})`:'No proxy (your real IP)'):'-'}</div><div class="apdt">${p.date||'-'}</div></div><div class="rt"><span class="ic">${p.os==='pc'?'<span class="win4"><i></i><i></i><i></i><i></i></span>':'<span class="os">iOS</span>'}<span class="chev">${ic('right',12)}</span></span>${p.os==='pc'?`<span class="pcb">PC</span>`:''}</div></div>`).join('');
- return `<div class="aps" data-keep="ap-list"><div class="aph"><div><h2>Profiles</h2><small>${pxi('layers',12)} ${A.list.length} profiles</small></div><div class="r"><span data-a="pxToast" data-v="Billing isn’t part of this mission.">${pxi('wallet',16)}</span><span data-a="pxToast" data-v="Settings aren’t part of this mission.">${pxi('gear',16)}</span></div></div>${cards}<div class="apend">No more profiles</div></div>
- <div class="fab">${A.fab?`<span class="fs" data-a="pxToast" data-v="Sorting isn’t part of this mission.">${pxi('filt',15)}</span><span class="fs" data-a="pxToast" data-v="Device settings aren’t part of this mission.">${pxi('dev',15)}</span><span class="fs" data-a="apNew" data-tip="ap-new" title="New profile">${ic('plus',16)}</span><span class="fm x" data-a="apFab">${ic('x',16)}</span>`:`<span class="fm" data-a="apFab" data-tip="ap-fab">${ic('menu',18)}</span>`}</div>`}
-function apNewHTML(){const A=S.px.ap,f=A.f;
- const row=(l,v,a,tip)=>`<div class="apr"><span class="lb">${l}</span><span class="v" data-a="${a||'pxToast'}" data-v="${esc(tip||'Leave the defaults. “Based on IP” means AdsPower matches it to your proxy.')}">${v}</span></div>`;
- const ptm=S.open==='ap-ptype'?`<div class="apmenu menu">${AP_TYPES.map(t=>`<div class="${t===f.ptype?'sel':''}" data-a="apSet" data-v="ptype|${t}">${t}</div>`).join('')}</div>`:'';
- const lkm=S.open==='ap-lookup'?`<div class="apmenu menu">${['IP2Location','IPApi','IPInfo'].map(t=>`<div class="${t===f.lookup?'sel':''}" data-a="apSet" data-v="lookup|${t}">${t}</div>`).join('')}</div>`:'';
- const loc=f.ptype==='Local';
- const res=f.res?`<div class="apres ${f.res.cls}">${f.res.lines.map(l=>esc(l)).join('<br>')}</div>`:'';
- return `<div class="apnh"><span class="bk" data-a="apBack">${ic('left',16)}</span><b>New profile</b></div><div class="aps" data-keep="ap-new">
- <div class="aplab">Basic info</div><div class="apcard">
-  <div class="apr"><span class="lb">Group <span class="req">*</span></span><span class="v" data-a="apGroup">${esc(f.group)} ${ic('right',13)}</span><span class="plus" data-a="pxToast" data-v="Ungrouped is fine for practice.">${ic('plus',15)}</span></div>
-  <div class="apr" data-tip="ap-name"><span class="lb">Profile name</span><input class="rv" data-b="px.ap.f.name" value="${esc(f.name)}" placeholder="Enter profile name" autocomplete="off"></div>
-  <div class="apr col"><span class="lb">User-Agent <span class="shf" data-a="apUA" title="New User-Agent">${pxi('shuf',14)}</span></span><div class="apua">${esc(f.ua)}</div></div>
-  <div class="apr col"><span class="lb">Cookie</span><input data-b="px.ap.f.cookie" value="${esc(f.cookie)}" placeholder="JSON, Netscape, Name=Value (optional)" autocomplete="off"></div></div>
- <div class="aplab">Proxy settings</div><div class="apcard">
-  <div class="apseg"><span class="on">Custom</span><span data-a="pxToast" data-v="Added lists proxies you saved in AdsPower. Glitchy pastes a fresh proxy into every profile, so stay on Custom.">Added</span><span data-a="pxToast" data-v="Dynamic is for rotating proxy APIs. Stay on Custom.">Dynamic</span></div>
-  <div class="apr" data-tip="ap-ptype"><span class="lb">Proxy type</span><span class="v" data-a="dd" data-v="ap-ptype">${f.ptype} ${pxi('updn',13)}</span>${ptm}</div>
-  <div class="apr"><span class="lb">IP lookup channel</span><span class="v" data-a="dd" data-v="ap-lookup">${f.lookup} ${pxi('updn',13)}</span>${lkm}</div>
-  ${loc?'':`<div class="apin ${f.res&&f.res.cls==='bad'?'err':''}"><input class="h" data-b="px.ap.f.host" value="${esc(f.host)}" placeholder="Enter host address" data-tip="ap-host" autocomplete="off" spellcheck="false"><input class="p" data-b="px.ap.f.port" value="${esc(f.port)}" placeholder="Port" autocomplete="off"></div><div class="apin ${f.res&&f.res.cls==='bad'?'err':''}"><input class="u" data-b="px.ap.f.user" value="${esc(f.user)}" placeholder="Proxy account (optional)" autocomplete="off" spellcheck="false"><input class="u" data-b="px.ap.f.pass" value="${esc(f.pass)}" placeholder="Proxy password (optional)" autocomplete="off" spellcheck="false"></div>${S.clip&&!f.host?`<span class="pastechip" data-a="apPaste">${pxi('clip',13)} Paste what you copied (Ctrl+V / Cmd+V)</span>`:''}`}
-  <div class="apchk ${f.chk?'ld':''}" data-a="apCheck" data-tip="ap-check">${pxi('sig',14)} ${loc?'Check network':'Check proxy'}</div>${res}</div>
- <div class="aplab">Account platform</div><div class="apcard"><div class="apr"><span class="plus">${ic('plus',14)}</span><span class="lb">Add account</span><span class="v" data-a="pxToast" data-v="You add the TikTok login here later. Not part of this mission.">(optional) ${ic('right',13)}</span></div></div>
- <div class="aplab">Tabs</div><div class="apcard aptabs"><textarea data-b="px.ap.f.tabs" placeholder="Enter URLs (one URL per line)&#10;www.google.com&#10;www.facebook.com">${esc(f.tabs)}</textarea></div>
- <div class="aplab">Base environment</div><div class="apcard">${row('Operating system','iOS 17.0.1')}${row('Timezone',`Based on IP ${pxi('updn',13)}`)}${row('Languages',`Based on IP ${ic('right',13)}`)}${row('Geolocation','Based on IP')}${row('WebRTC',`Disabled ${pxi('updn',13)}`)}${row('CPU',`Real ${pxi('updn',13)}`)}${row('WebGL metadata',`Custom ${pxi('updn',13)}`)}${row('&nbsp;&nbsp;Vendor',`Apple Inc. ${pxi('updn',13)}`)}${row('&nbsp;&nbsp;Renderer',`Apple GPU <span class="shf">${pxi('shuf',13)}</span>`)}</div>
- <div class="apcard" style="margin-top:12px"><div class="apadv" data-a="pxToast" data-v="Leave the advanced fingerprint settings on default."><div><b>Advanced fingerprint settings</b><small>Adjust browser fingerprint information</small></div>${ic('down',15)}</div></div></div>
- <div class="apsave"><button data-a="apSave" data-tip="ap-save">Save</button></div>
- ${A.sheet?`<div class="apsheetbg" data-a="apSheetX"></div><div class="apsheet"><div class="grab"></div><h4>Select group</h4><div class="gl2"><div data-a="apSheetX">Ungrouped ${ic('check',15)}</div><div class="none">No more groups</div></div><div class="apgs">${ic('search',14)} Enter group name</div></div>`:''}`}
-function apProfHTML(){const A=S.px.ap,p=A.list.find(x=>x.id===A.prof);if(!p)return apListHTML();const g=p.geo,loc=!g;
- const rows=(a)=>a.map(([k,v])=>`<div><span>${k}</span><span>${esc(v)}</span></div>`).join('');
- return `<div class="prof"><div class="prhd ${loc?'bad':''}"><div><b>${loc?'Your real IP':g.ip}</b><small>${loc?'No proxy: TikTok sees where you really are':`${g.cn} / ${g.city}`}</small></div><span class="op"><i></i>Opened</span></div>
- <div class="prb" data-keep="ap-prof"><div class="bscan" data-a="pxToast" data-v="BrowserScan scores the profile’s fingerprint. Not part of this mission."><i>Scan</i><div><b>BrowserScan</b><small>View browser score</small></div>${ic('right',14)}</div>
- <div class="prs">Account info</div><div class="prt">${rows([['Name',p.name||'--'],['Launch time',p.launch],['Group','--'],['Profile ID',p.pid],['Platform 1','--'],['Account 1','--'],['2FA code 1','--'],['Proxy type',loc?'No proxy (Local)':(p.ptype==='HTTP'?'Http Proxy':p.ptype==='SOCKS5'?'Socks5 Proxy':p.ptype)],['IP lookup channel','IP2Location'],['Remark','--'],['Tags','--']])}</div>
- <div class="prs">Fingerprint info</div><div class="prt">${rows([['Operating system','iOS 17.0.1'],['User Agent',UA_IPAD],['Languages',loc?'Same as your computer':g.lang],['Postal code',loc?'Your real postal code':g.zip],['Timezone',loc?'Same as your computer':`${g.tz} Local time: ${pxNow(g.tz)}`]])}</div></div>
- <div class="prbar"><span class="bk" data-a="apBackList" title="Back to profiles">${ic('left',16)}</span><input placeholder="Search or enter URL" data-px="url" autocomplete="off"><span class="ic2">${pxi('tabs',15)}</span><span class="ic2">${ic('more',15)}</span></div></div>`}
-
+ const rows=A.list.map(p=>{const q=A.q&&A.q.id===p.id;const ip=p.ip?(p.cc?`${p.ip}<small>${p.cc.toUpperCase()} - ${({us:'USA',gb:'GBR'})[p.cc]||p.cc.toUpperCase()}</small>`:`${esc(p.ip)}<small>No proxy</small>`):`-<small>-</small>`;
+  return `<tr><td><span class="awcb"></span></td><td>${p.id}</td><td></td><td>${p.code}</td><td>Ungrouped</td><td><span class="awnm">${pxi('mon',14)} ${esc(p.name||'-')} ${pxi('edit2',12)}</span></td><td class="awip"><span class="awsw">⇄</span><span class="awpx">${pxi('pxy',13)}</span>${ip}</td><td class="awop"><span class="awopen ${q?'ld':''} ${p.running?'cl':''}" data-a="${p.running?'apClose':'apOpen'}" data-v="${p.id}" ${p.id===last?'data-tip="ap-card"':''}>${q?pxi('spin',13):p.running?'':pxi('shield',13)} ${p.running?'Close':'Open'}</span>${p.fail?'<span class="awdot"></span>':''}<span class="awkb">${pxi('kebab',15)}</span></td></tr>`}).join('');
+ const tools=['bot','grid','xc','up','imp','share','trash'];
+ return `<div class="awtabs"><span class="on">Profiles</span><span data-a="pxToast" data-v="${AP_TOAST}">Groups</span><span data-a="pxToast" data-v="${AP_TOAST}">Trash</span><span class="sp"></span><span class="awnp-mini" data-a="apNew" data-tip="ap-new">+ New Profile</span><span class="awbtn ai">${pxi('bot',14)} AI automation</span><span class="awbtn">${pxi('doc',14)} Help Center</span></div>
+ <div class="awfil"><span class="awsel">All groups ${ic('down',13)}</span><span class="awsearch">${ic('search',15)} Search or add a filter<span class="sp"></span>${pxi('filt',15)}</span></div>
+ <div class="awtool"><span class="awopenall">${pxi('wmax',13)} Open</span>${tools.map(i=>`<span class="awtb">${pxi(i,15)}</span>`).join('')}<span class="awtb awred">${pxi('dots',15)}</span><span class="sp"></span><span class="awtb">${pxi('tag',15)}</span><span class="awtb">${ic('refresh',15)}</span></div>
+ <div class="awtw" data-keep="ap-list"><table class="awt"><thead><tr><th><span class="awcb"></span></th><th>No. ⇅</th><th>+</th><th>ID</th><th>Group</th><th>Name ⇅</th><th>Last IP</th><th class="awop">Operation</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${A.q?`<div class="awq2"><div><span>0 profiles are waiting to be opened</span><span class="awcan">● Cancel</span></div><div class="awprog">${pxi('spin',13)} ${A.q.id} ${A.q.st==='start'?'Starting browser':'Obtaining data'}</div></div>`:''}
+ <div class="awfoot"><span class="sp"></span>Total: ${A.list.length} <span class="awpgbox">1</span> /1 <span class="awsel sm">50/page ${ic('down',12)}</span></div>`}
+function apFormHTML(){const A=S.px.ap,f=A.f,loc=apLocal(f.ptype),secs=[['general','General'],['proxy','Proxy'],['platform','Platform'],['fingerprint','Fingerprint'],['advanced','Advanced']];
+ const seg=(opts,on,msg)=>`<div class="awseg">${opts.map(o=>`<span class="${o===on?'on':''}" data-a="pxToast" data-v="${esc(msg||'Leave this on the default.')}">${o}</span>`).join('')}</div>`;
+ const row=(label,inner,o={})=>`<div class="awr ${o.cls||''}" ${o.tip?`data-tip="${o.tip}"`:''}><label>${o.req?'<em>*</em> ':''}${label}</label><div class="awv">${inner}</div></div>`;
+ const ptm=S.open==='ap-ptype'?`<div class="menu awmenu">${AP_TYPES.map(t=>`<div class="${t===f.ptype?'sel':''}" data-a="apSet" data-v="ptype|${t}">${t}</div>`).join('')}</div>`:'';
+ const res=f.res?`<div class="awres ${f.res.cls}">${f.res.lines.map(l=>esc(l)).join('<br>')}</div>`:'';
+ const chk=lbl=>`<span class="awbtn" data-a="apCheck" data-tip="ap-check">${f.chk?pxi('spin',13)+' ':''}${lbl}</span>`;
+ const left=`<div class="awform" data-keep="ap-form">
+ <div class="awsec" id="aws-general">
+  ${row('Name',`<div class="awin awname"><input data-b="px.ap.f.name" value="${esc(f.name)}" placeholder="Optional: profile name" maxlength="100" autocomplete="off"><span class="awcnt">${f.name.length} / 100</span></div>`,{tip:'ap-name'})}
+  ${row('Browser',`<div class="awbr"><span class="on" data-a="pxToast" data-v="Leave SunBrowser selected."><i></i>SunBrowser<b>${ic('down',13)}</b></span><span data-a="pxToast" data-v="Leave SunBrowser selected."><i class="fb"></i>FlowerBrowser<b>${ic('down',13)}</b></span><span class="beta" data-a="pxToast" data-v="Leave SunBrowser selected."><i></i>SunBrowser Flash<b>${pxi('dl',13)}</b></span></div><div class="awnote">Chrome 135 kernel</div>`)}
+  ${row('OS',`<div class="awos">${['Windows','macOS','Linux','Android','iOS'].map((o,i)=>`<span class="${i===0?'on':''}" data-a="pxToast" data-v="Leave Windows selected."><i></i>${o}${ic('down',12)}</span>`).join('')}</div>`)}
+  ${row('User-Agent',`<div class="awua"><span class="awsel">All ${ic('down',13)}</span><span class="awin uav"><span>${esc(f.ua)}</span>${pxi('doc',14)}<span class="shf" data-a="apUA" title="New User-Agent">${pxi('shuf',15)}</span></span></div>`)}
+  ${row('Group',`<div class="awgrp"><span class="awsel grow">Ungrouped ${ic('down',13)}</span><span class="awsel">${pxi('tag',14)} Tags ${ic('down',13)}</span></div>`,{req:1})}
+  ${row('Cookie',`<div class="awin"><input data-b="px.ap.f.cookie" value="${esc(f.cookie)}" placeholder="Formats: JSON, Netscape, Name=Value" autocomplete="off"></div><div class="awlink">${ic('plus',13)} Merge cookie</div>`)}
+  ${row('Remark',`<div class="awin"><input data-b="px.ap.f.remark" value="${esc(f.remark)}" placeholder="Enter remark" autocomplete="off"><span class="awcnt">0 / 2000</span></div>`)}
+ </div>
+ <div class="awsec" id="aws-proxy"><div class="awdiv">Proxy</div>
+  ${row('Proxy setting',`<div class="awpset">${seg(['Custom','Saved proxies','Rotating proxy','Proxy provider'],'Custom','Glitchy pastes a fresh NodeMaven proxy into every profile, so stay on Custom.')}<span class="awsq">${pxi('bag',14)}</span></div>`)}
+  ${row('Proxy type',`<div class="awsel awbig ${S.open==='ap-ptype'?'open':''}" data-a="dd" data-v="ap-ptype">${esc(f.ptype)} ${ic(S.open==='ap-ptype'?'up':'down',14)}</div>${ptm}${loc?chk('Check the network')+res:''}`,{tip:'ap-ptype',cls:'rel'})}
+  ${row('IP checker',`<div class="awsel awbig" data-a="pxToast" data-v="Leave IP checker on IP2Location.">IP2Location <span class="sp"></span>${ic('info',14)} ${ic('down',14)}</div>`)}
+  ${loc?'':`${row('Host:Port',`<div class="awhp ${f.res&&f.res.cls==='bad'?'err':''}"><input data-b="px.ap.f.host" value="${esc(f.host)}" placeholder="Please enter host" data-tip="ap-host" autocomplete="off" spellcheck="false"><span>:</span><input class="p" data-b="px.ap.f.port" value="${esc(f.port)}" placeholder="Port" autocomplete="off">${ic('info',14)}</div>${chk('Check proxy')}<span class="awcp">${pxi('doc',15)}</span>${f.parsed?`<div class="awparsed">${ic('check',12)} Proxy parsed. Please confirm.</div>`:''}${S.clip&&!f.host?`<span class="pastechip" data-a="apPaste">${pxi('clip',13)} Paste what you copied (Ctrl+V)</span>`:''}${res}`,{cls:'rel hp'})}
+  ${row('Proxy username',`<div class="awin w"><input data-b="px.ap.f.user" value="${esc(f.user)}" placeholder="Enter username (optional)" autocomplete="off" spellcheck="false"></div>`)}
+  ${row('Proxy password',`<div class="awin w"><input data-b="px.ap.f.pass" value="${esc(f.pass)}" placeholder="Enter password (optional)" autocomplete="off" spellcheck="false"></div>`)}
+  ${row('Change IP URL',`<div class="awin w"><input data-b="px.ap.f.chg" value="${esc(f.chg)}" placeholder="Enter the IP change URL (optional)" autocomplete="off">${ic('refresh',14)}${ic('info',14)}</div>`)}`}
+ </div>
+ <div class="awsec" id="aws-platform"><div class="awdiv">Platform</div>
+  ${row('Platform',`<div class="awdash" data-a="pxToast" data-v="You add the TikTok login here later. Not part of this mission.">${ic('plus',14)} Add platform account</div>`)}
+  ${row('Tabs',`<textarea class="awta" data-b="px.ap.f.tabs" placeholder="Enter URLs (one URL per line)&#10;www.google.com&#10;www.facebook.com">${esc(f.tabs)}</textarea>`)}
+ </div>
+ <div class="awsec" id="aws-fingerprint"><div class="awdiv">Fingerprint</div>
+  ${row('WebRTC',seg(['Forward','Replace','Real','Disabled','Proxy UDP'],'Disabled'))}
+  ${row('Timezone',seg(['Based on IP','Real','Custom'],'Based on IP','Leave Based on IP: AdsPower matches the timezone to your proxy.'))}
+  ${row('Location',seg(['Based on IP','Custom','Block'],'Based on IP')+`<div class="awradio"><span class="on"></span>Ask each time <span></span>Always allow</div>`)}
+  ${row('Language',seg(['Based on IP','Custom'],'Based on IP'))}
+  ${row('Display language',seg(['Based on language','Real','Custom'],'Based on language'))}
+  ${row('Screen resolution',seg(['Random','Predefined','Custom'],'Predefined')+`<div class="awsel awbig" style="margin-top:8px">1920 × 1200 <span class="sp"></span>${ic('info',14)} ${ic('down',14)}</div>`)}
+  ${row('Fonts',`<div style="display:flex;align-items:center;gap:10px">${seg(['Default','Custom'],'Custom')}<span class="awlink" style="margin:0">${pxi('shuf',13)} Change</span></div><div class="awnote">Arial,Calibri,Cambria Math,Cambria,Candara,Comic Sans MS,Consolas,Constantia,Corbel,Courier New,Ebrima,Franklin… (458)</div>`)}
+  ${row('Hardware noise',`<div class="awtg">${['Canvas','WebGL image','AudioContext','Media device [Auto]','ClientRects','SpeechVoices'].map(t=>`<span><i></i>${t}</span>`).join('')}</div>`)}
+  ${row('WebGL metadata',seg(['Real','Custom'],'Custom')+`<div class="awgl"><div><label>Vendor</label><span class="awsel awbig">Google Inc. (NVIDIA) <span class="sp"></span>${ic('down',13)}</span></div><div><label>Renderer</label><span class="awin"><span>ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 6GB Direct3D11 vs_5_0 ps_5_0, D3D11)</span>${pxi('shuf',14)}</span></div></div>`)}
+  ${row('WebGPU',seg(['Based on WebGL','Real','Disabled'],'Based on WebGL'))}
+  <div class="awmore">Show more ${ic('down',12)}</div>
+ </div>
+ <div class="awsec" id="aws-advanced"><div class="awdiv">Advanced</div>
+  ${row('Extension',`<div class="awsel awbig">Use team's extensions <span class="sp"></span>${ic('down',14)}</div><div class="awnote">The enabled extensions from [Extensions - Team] will be installed in the profile.</div>`)}
+  <div class="awup">${pxi('shield',15)} Pay to unlock all features and work more efficiently! <span>Upgrade</span></div>
+  ${row('Data sync',seg(['Use global settings','Customize'],'Use global settings'))}
+  ${row('Browser settings',seg(['Use global settings','Customize'],'Use global settings'))}
+  ${row('Random fingerprint',`<div class="awtg off"><span><i></i>Enabled: New fingerprint will be randomly generated on each startup, ignoring some existing settings.</span></div>`)}
+ </div></div>`;
+ const ovr=[['Browser','SunBrowser [Chrome 135]'],['User-Agent',f.ua],['WebRTC','Disabled'],['Timezone','Based on IP'],['Location','[Ask] Based on IP'],['Language','Based on IP'],['Display language','Based on language'],['Screen resolution','1920 × 1200'],['Fonts','Custom'],['Proxy',loc?'No proxy':f.ptype+(f.host?' · '+pxHostN(f.host):'')]];
+ const ov=`<div class="awov"><div class="awsel awbig">${pxi('doc',14)} Preferences <span class="sp"></span>${ic('down',13)}</div><div class="awovc"><b>Overview</b><div class="awlink" data-a="apUA">${pxi('shuf',13)} New fingerprint</div><dl>${ovr.map(([k,v])=>`<dt>${k}</dt><dd class="${k==='User-Agent'?'ua':''}" title="${esc(v)}">${esc(v)}</dd>`).join('')}</dl></div></div>`;
+ return `<div class="awtabs fm">${secs.map(([k,t])=>`<span class="${A.sec===k?'on':''}" data-a="apSec" data-v="${k}">${t}</span>`).join('')}<span class="sp"></span><span class="awbtn ai">${pxi('bot',14)} AI creation</span><span class="awbtn">${pxi('doc',14)} Help Center</span></div><div class="awfrow">${left}${ov}</div><div class="awfoot2"><button class="awok" data-a="apSave" data-tip="ap-save">OK</button><span class="awcancel" data-a="apBack">Cancel</span></div>`}
 /* ---------- tasks ---------- */
 function pxTasks(){const X=S.px;if(!X)return[];const c=X.nm.cfg,A=X.ap,f=A.f,mine=A.list.filter(p=>p.mine),saved=mine.length>0,opened=mine.some(p=>p.opened),clip=pxClipOk(),aft=clip||saved,T=[];
  const add=(sec,id,t,tip,a,done)=>T.push({sec,id,t,tip,a,done:!!done});
@@ -1748,31 +1883,31 @@ function pxTasks(){const X=S.px;if(!X)return[];const c=X.nm.cfg,A=X.ap,f=A.f,min
  add('NodeMaven','n4','Keep Protocol on HTTP','Glitchy uses HTTP. AdsPower must use the same type later.',['nm-proto'],c.proto==='HTTP'||aft);
  add('NodeMaven','n5','Keep Session type on Sticky','Sticky keeps the same IP for as long as possible. Leave it on “Keep IP as long as possible”.',['nm-sess'],(c.sess==='Sticky'&&c.stick===NM_STICK[0])||aft);
  add('NodeMaven','n6','Copy the proxy','Click Copy on the proxy row. It copies host, port, username and password in one line.',['nm-copy'],aft);
- add('AdsPower','a1','Open AdsPower from the dock','It’s the blue app at the bottom of the screen.',['dock-ap'],X.win.ap.open||saved);
- add('AdsPower','a2','Start a new profile','Click the blue menu button, then +.',['ap-new','ap-fab'],A.scr==='new'||saved);
+ add('AdsPower','a1','Open AdsPower from the taskbar','It’s the blue icon in the taskbar at the bottom of the screen.',['dock-ap'],X.win.ap.open||saved);
+ add('AdsPower','a2','Click New Profile','The blue button at the top left of AdsPower.',['ap-new'],A.scr==='new'||saved);
  add('AdsPower','a3','Name the profile','Use something you’ll recognise later, like “Testerup US 1”.',['ap-name'],(f&&f.name.trim())||saved);
- add('AdsPower','a4','Set Proxy type to HTTP','Same type as in NodeMaven. Local means no proxy at all.',['ap-ptype'],(f&&f.ptype==='HTTP')||saved);
- add('AdsPower','a5','Paste the proxy into the host field','Click “Enter host address” and paste: Ctrl+V on Windows, Cmd+V on Mac. AdsPower splits it into host, port, account and password.',['ap-host'],fOk||saved);
- add('AdsPower','a6','Click Check proxy','You should see a US IP in green. If it’s red, check the proxy type and what you pasted.',['ap-check'],(f&&f.res&&f.res.ok)||saved);
- add('AdsPower','a7','Save the profile','Save is the blue button at the bottom.',['ap-save'],saved);
- add('Test it','t1','Open the profile','Click your new profile in the list. AdsPower checks the connection, then opens it.',['ap-card'],opened);
+ add('AdsPower','a4','Set Proxy type to HTTP','Scroll down to Proxy. Same type as in NodeMaven. “No proxy (Local network)” means no proxy at all.',['ap-ptype'],(f&&f.ptype==='HTTP')||saved);
+ add('AdsPower','a5','Paste the proxy into Host:Port','Click “Please enter host” and press Ctrl+V. AdsPower splits it into host, port, username and password and says “Proxy parsed”.',['ap-host'],fOk||saved);
+ add('AdsPower','a6','Click Check proxy','You should see “Connection test passed!” with a US location. If it’s red, check the proxy type and what you pasted.',['ap-check'],(f&&f.res&&f.res.ok)||saved);
+ add('AdsPower','a7','Click OK to save the profile','OK is the blue button at the bottom left of the form.',['ap-save'],saved);
+ add('Test it','t1','Open the profile','Click Open on your new profile. AdsPower starts a browser that runs on your proxy.',['ap-card'],opened);
  add('Test it','t2','Read your profile check','It pops up once the profile is open: is the IP really in the US?',[],X.f.deb);
  return T}
 function pxShowme(c){const X=S.px,a=c.a[0]||'';
  if(a.startsWith('nm-')){const w=X.win.br;w.open=true;w.min=false;pxFront('br');if(a!=='nm-res'&&(X.nm.page!=='proxy'||X.nm.tab!=='auth')){X.nm.page='proxy';X.nm.tab='auth'}}
  else if(a.startsWith('ap-')&&X.win.ap.open){X.win.ap.min=false;pxFront('ap');if(a==='ap-card'&&X.ap.scr!=='list')X.ap.scr='list'}
  if(c.id==='t2'&&!S.ov){const p=X.ap.list.find(x=>x.mine&&x.opened);if(p){S.ov={t:'pxdeb',id:p.id}}}
- render();requestAnimationFrame(()=>{const el=vis(c.a);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+ render();requestAnimationFrame(()=>{const el=vis(c.a);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})})}
 function pxAnchor(el,cur){if(!el){const a=(cur.a[0]||'');return a.startsWith('nm-')?vis(['dock-br']):a.startsWith('ap-')?vis(['dock-ap']):null}
  const w=el.closest('.win');if(w&&!w.classList.contains('front'))return vis([w.dataset.w==='br'?'dock-br':'dock-ap'])||el;return el}
 
 /* ---------- briefing & debrief ---------- */
 function pxBriefHTML(){return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>Set up a proxy profile</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
  <p class="mut">Every TikTok ad account lives in its own AdsPower profile, and every profile gets its own US proxy. To TikTok, each account then looks like a different person in the US.</p>
- <div class="offer"><div>Proxy</div><div>NodeMaven, Residential</div><div>Protocol</div><div>HTTP</div><div>Country</div><div>United States</div><div>Region and City</div><div>Random, so your Business Centers don’t all come from one state</div><div>Session type</div><div>Sticky, “Keep IP as long as possible”</div><div>AdsPower</div><div>New profile, Proxy type HTTP, paste host:port:username:password</div><div>Rule</div><div>One profile, one proxy. Click Regenerate in NodeMaven before you make the next profile.</div></div>
- <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Practice computer with a made-up NodeMaven login (2 GB of traffic) and AdsPower already installed. Nothing here connects to the real services.</p></div>`}
+ <div class="offer"><div>Proxy</div><div>NodeMaven, Residential</div><div>Protocol</div><div>HTTP</div><div>Country</div><div>United States</div><div>Region and City</div><div>Random, so your Business Centers don’t all come from one state</div><div>Session type</div><div>Sticky, “Keep IP as long as possible”</div><div>AdsPower</div><div>New Profile, Proxy type HTTP, paste host:port:username:password into Host:Port, Check proxy, OK</div><div>Rule</div><div>One profile, one proxy. Click Regenerate in NodeMaven before you make the next profile.</div></div>
+ <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Practice Windows computer with a made-up NodeMaven login (2 GB of traffic) and AdsPower already installed. Nothing here connects to the real services.</p></div>`}
 function pxChecks(p){const out=[],add=(t,h,d)=>out.push({t,h,d});
- if(p.ptype==='Local'){add('bad','No proxy','Proxy type was Local, so this profile uses your own internet. TikTok sees your real IP and location, and links every account you open this way to you.')}
+ if(apLocal(p.ptype)){add('bad','No proxy','Proxy type was “No proxy (Local network)”, so this profile uses your own internet. TikTok sees your real IP and location, and links every account you open this way to you.')}
  else{const g=p.cfg||S.px.gen[p.user]||{};
   if(g.country==='United States')add('ok','United States IP','Matches the offer GEO, so the account looks American.');else add('bad',`IP in ${g.country==='Random'?'a random country':g.country}`,'Glitchy runs US offers from US accounts. TikTok would see this account sitting outside the US. Set Country to United States.');
   if(g.region==='Random')add('ok','Region on Random','Matches the Glitchy standard: your Business Centers won’t all come from the same state.');else if(g.country==='United States')add('warn',`Region set to ${g.region}`,'Glitchy leaves Region and City on Random. If every profile uses the same state, all your Business Centers come from that one state.');
@@ -1780,7 +1915,7 @@ function pxChecks(p){const out=[],add=(t,h,d)=>out.push({t,h,d});
   else if(g.sess==='Rotating')add('bad','Rotating session','The IP changes with every request. TikTok sees the account jump between IPs and flags it. Use Sticky.');
   else add('warn','No rotating','If this IP goes offline, the profile stops working until you make a new proxy. Sticky replaces it with a matching IP for you.');
   if(p.ptype==='HTTP')add('ok','HTTP proxy','Same type in NodeMaven and AdsPower.');else add('warn',`${p.ptype} proxy`,'It works, but Glitchy uses HTTP everywhere, so problems are easy to spot.');
-  const dup=S.px.ap.list.find(x=>x.mine&&x.id!==p.id&&x.user===p.user&&x.ptype!=='Local');
+  const dup=S.px.ap.list.find(x=>x.mine&&x.id!==p.id&&x.user===p.user&&!apLocal(x.ptype));
   if(dup)add('bad',`Same proxy as profile ${dup.id}`,'Two profiles on one session ID share an IP, so TikTok sees one person. Click Regenerate in NodeMaven, then copy again for every new profile.');
   add(p.checkedOk?'ok':'warn',p.checkedOk?'Checked before saving':'Saved without checking','Check proxy catches typos and wrong proxy types before you ever open TikTok.')}
  if(p.name)add('ok',`Named “${p.name}”`,'Easy to match this profile to its ad account later.');else add('warn','No profile name','Name each profile after its ad account or offer, so you never mix them up.');
@@ -1795,16 +1930,9 @@ function pxdebHTML(){const p=S.px.ap.list.find(x=>x.id===S.ov.id);if(!p)return''
 let pxTok=0;const pxLater=(ms,fn)=>{const t=pxTok;setTimeout(()=>{if(t===pxTok&&S.m==='proxy'&&S.px)fn()},ms)};
 function pxCopy(text,kind,key){S.clip=text;for(const l of String(text).split('\n')){const q=pxParse(l);if(q&&q.user)S.px.copies.push({user:q.user,port:String(q.port),cfg:{...S.px.nm.cfg}})}S.px.clipKind=kind;try{navigator.clipboard&&navigator.clipboard.writeText(text).catch(()=>{})}catch(_){}
  if(key){S.px.nm.copied=key;pxLater(1300,()=>{if(S.px.nm.copied===key){S.px.nm.copied=null;document.querySelectorAll('.copied').forEach(e=>e.remove())}})}render()}
-function pxApToast(m){const A=S.px.ap;A.toast=m;pxLater(2200,()=>{if(A.toast===m){A.toast='';document.querySelectorAll('.aptoast').forEach(e=>e.remove())}})}
+function pxApToast(m){const A=S.px.ap;A.toast=m;pxLater(2200,()=>{if(A.toast===m){A.toast='';document.querySelectorAll('.awtoast').forEach(e=>e.remove())}})}
 Object.assign(ACT,{
  pxToast(v){toast(v)},
- pxDock(v){const X=S.px;if(v==='br'||v==='ap'){const w=X.win[v];if(!w.open){w.open=true;w.min=false;if(v==='ap'){X.ap.scr=X.ap.scr||'list'}}else if(w.min)w.min=false;pxFront(v);render();return}
-  toast(v==='trash'?'Trash is empty.':v==='set'?'Computer settings aren’t part of this mission.':'Nothing you need in Files for this mission.')},
- pxWin(v){const[a,k]=v.split(':'),X=S.px,w=X.win[k];
-  if(a==='close'){w.open=false;S.open=null;if(k==='ap'){X.ap.fab=false}const o=k==='br'?'ap':'br';if(X.win[o].open&&!X.win[o].min)X.front=o}
-  else if(a==='min'){w.min=true;const o=k==='br'?'ap':'br';if(X.win[o].open&&!X.win[o].min)X.front=o}
-  else{if(w.prev){Object.assign(w,w.prev);w.prev=null}else{w.prev={x:w.x,y:w.y,w:w.w,h:w.h};const H=innerHeight-26-72;Object.assign(w,{x:0,y:0,w:innerWidth,h:H})}pxFront(k)}
-  render()},
  nmNav(v){const n=S.px.nm;if(v==='x'){toast('Not part of this mission.');return}n.page=v;if(v==='proxy'){n.tab='auth';S.px.f.nmRes=true}S.open=null;render()},
  nmTab(v){const n=S.px.nm;if(v==='auth'||v==='pricing'){n.tab=v;S.open=null;render()}else toast('Not part of this mission.')},
  nmSet(v){const i=v.indexOf('|'),id=v.slice(0,i),val=v.slice(i+1),c=S.px.nm.cfg;S.open=null;
@@ -1823,54 +1951,67 @@ Object.assign(ACT,{
  nmCheck(v){const n=S.px.nm,u=nmUser(n.sids[+v]);n.checked[u]={st:'ld'};S.open=null;render();pxLater(1200,()=>{n.checked[u]={st:'ok',g:pxGeo(u),lat:900+Math.floor(Math.random()*1100)};S.open='nm-pop'+v;render()})},
  nmPop(v){S.open=S.open==='nm-pop'+v?null:'nm-pop'+v;render()},
  nmPlan(v){S.px.nm.plan=v;render()},nmGb(v){S.px.nm.gb=+v;render()},
- apFab(){S.px.ap.fab=!S.px.ap.fab;render()},
- apNew(){const A=S.px.ap;A.scr='new';A.fab=false;A.f=freshAPF();S.open=null;render()},
- apBack(){const A=S.px.ap;A.scr='list';A.f=null;A.sheet=false;S.open=null;render()},
- apGroup(){S.px.ap.sheet=true;render()},apSheetX(){S.px.ap.sheet=false;render()},
- apSet(v){const[k,val]=v.split('|'),f=S.px.ap.f;S.open=null;if(k==='lookup'&&val!=='IP2Location'){toast('Leave IP lookup channel on IP2Location.');}f[k]=val;if(k==='ptype')f.res=null;render()},
- apUA(){const f=S.px.ap.f;f.ua=UA_IPH[(UA_IPH.indexOf(f.ua)+1)%UA_IPH.length];render()},
- apPaste(){const f=S.px.ap.f;if(!S.clip)return;f.host=S.clip;const p=pxParse(S.clip);if(p&&p.user!==undefined){f.port=p.port;f.user=p.user;f.pass=p.pass}f.res=null;render()},
- apCheck(){const A=S.px.ap,f=A.f;if(!f||f.chk)return;f.host=pxHostN(f.host)||f.host;f.chk=true;f.res=null;render();
+});
+Object.assign(ACT,{
+ pxDock(v){const X=S.px;if(X.win[v]){const w=X.win[v];if(!w.open){w.open=true;w.min=false}else if(w.min)w.min=false;else if(X.front===v){w.min=true;X.front=pxTop(v)||v;render();return}pxFront(v);render();return}
+  toast(v==='files'?'Nothing you need in File Explorer for this mission.':'You won’t need the Start menu for this mission.')},
+ pxWin(v){const[a,k]=v.split(':'),X=S.px,w=X.win[k];
+  if(a==='close'){w.open=false;S.open=null;if(k==='pb'){const p=pbProf();if(p)p.running=false;X.ap.pb=null}X.front=pxTop(k)||X.front}
+  else if(a==='min'){w.min=true;X.front=pxTop(k)||X.front}
+  else{if(w.prev){Object.assign(w,w.prev);w.prev=null}else{w.prev={x:w.x,y:w.y,w:w.w,h:w.h};Object.assign(w,{x:0,y:0,w:innerWidth,h:innerHeight-48})}pxFront(k)}
+  render()},
+ apNew(){const A=S.px.ap;if(A.q)return;A.scr='new';A.f=freshAPF();A.sec='general';S.open=null;render()},
+ apBack(){const A=S.px.ap;A.scr='list';A.f=null;S.open=null;render()},
+ apSec(v){const A=S.px.ap;A.sec=v;const f=document.querySelector('.awform'),s=document.getElementById('aws-'+v);if(f&&s)f.scrollTo({top:s.offsetTop-6,behavior:'smooth'});document.querySelectorAll('.awtabs.fm span[data-v]').forEach(t=>t.classList.toggle('on',t.dataset.v===v))},
+ apSet(v){const i=v.indexOf('|'),k=v.slice(0,i),val=v.slice(i+1),f=S.px.ap.f;S.open=null;if(!f)return;f[k]=val;if(k==='ptype')f.res=null;render()},
+ apUA(){const f=S.px.ap.f;if(!f)return;f.ua=UA_WIN[(UA_WIN.indexOf(f.ua)+1)%UA_WIN.length];toast('New fingerprint generated.');render()},
+ apPaste(){const f=S.px.ap.f;if(!f||!S.clip)return;const p=pxParse(S.clip);if(p&&p.user!==undefined){f.host=p.host;f.port=p.port;f.user=p.user;f.pass=p.pass;f.parsed=true}else f.host=S.clip;f.res=null;render()},
+ apCheck(){const A=S.px.ap,f=A.f;if(!f||f.chk)return;if(!apLocal(f.ptype))f.host=pxHostN(f.host)||f.host;f.chk=true;f.res=null;render();
   pxLater(1100,()=>{f.chk=false;const r=pxValidate(f);
-   if(r.local)f.res={cls:'warn',lines:['Your own connection, no proxy.','TikTok would see your real IP and location.']};
-   else if(!r.ok)f.res={cls:'bad',lines:[r.msg]};
-   else{const g=pxGeo(r.user);f.res={ok:true,cls:'ok',lines:[`IP:${g.ip}`,`Geolocation:${g.cc.toUpperCase()} / ${g.state} / ${g.city}`,`Coordinates:${g.coords}`,`Postal code:${g.zip}`]};f.checkedUser=r.user}
+   if(r.local)f.res={cls:'warn',lines:['Connection test passed!','This is your own network, not a proxy.','TikTok would see your real IP and location.']};
+   else if(!r.ok)f.res={cls:'bad',lines:['Connection test failed!',r.msg]};
+   else{const g=pxGeo(r.user);f.res={ok:true,cls:'ok',lines:['Connection test passed!',`IP:${g.ip}`,`Location:${g.cc} / ${g.state} / ${g.city}`,`Latitude and longitude:${g.coords}`,`ZIP code:${g.zip}`]};f.checkedUser=r.user}
    render()})},
  apSave(){const X=S.px,A=X.ap,f=A.f;if(!f)return;
   if(S.hints){const c=pxTasks().find(t=>!t.done&&['a3','a4','a5','a6'].includes(t.id));if(c){S.tipHide=null;toast('Coach: first, '+c.t.charAt(0).toLowerCase()+c.t.slice(1)+'.');ACT.showme();return}}
-  const id=A.next++;A.list.unshift({id,name:f.name.trim(),mine:true,os:'ios',ptype:f.ptype,host:pxHostN(f.host),port:String(f.port).trim(),user:String(f.user).trim(),pass:String(f.pass).trim(),checkedOk:!!(f.res&&f.res.ok&&f.checkedUser===String(f.user).trim()),cfg:pxCfgFor(String(f.user).trim(),String(f.port).trim()),ip:'',cc:'',date:'',pid:id+'/'+pxLetters(8)});
-  A.scr='list';A.f=null;A.fab=false;A.sheet=false;S.open=null;pxApToast('Profile created');render()},
- apOpen(v){const X=S.px,A=X.ap,p=A.list.find(x=>x.id===+v);if(!p)return;
+  const id=A.next++,user=String(f.user).trim(),port=String(f.port).trim();
+  A.list.unshift({id,code:pxCode(),name:f.name.trim(),mine:true,ptype:f.ptype,host:pxHostN(f.host),port,user,pass:String(f.pass).trim(),ua:f.ua,checkedOk:!!(f.res&&f.res.ok&&f.checkedUser===user),cfg:apLocal(f.ptype)?null:pxCfgFor(user,port),ip:'',cc:''});
+  A.scr='list';A.f=null;S.open=null;pxApToast('Successfully created 1');render()},
+ apOpen(v){const X=S.px,A=X.ap,p=A.list.find(x=>x.id===+v);if(!p||A.q)return;
   if(!p.mine){toast('That’s an old practice profile. Open the one you just made.');return}
-  if(p.opened){A.prof=p.id;A.scr='prof';render();return}
-  A.load={id:p.id,st:'ld'};render();
-  pxLater(1600,()=>{const r=pxValidate(p);
-   if(!r.local&&!r.ok){A.load={id:p.id,st:'bad',msg:'Proxy connection failed. Check this profile’s proxy settings.'};render();return}
-   p.geo=r.local?null:pxGeo(p.user);p.opened=true;p.launch=pxNow(Intl.DateTimeFormat().resolvedOptions().timeZone);p.date=p.launch;if(p.geo){p.ip=p.geo.ip;p.cc=p.geo.cc}else{p.ip='your IP';p.cc=''}
-   A.load=null;A.prof=p.id;A.scr='prof';render();pxLater(1700,()=>{if(!S.ov){S.ov={t:'pxdeb',id:p.id};render()}})})},
- apLoadX(){S.px.ap.load=null;render()},
- apBackList(){S.px.ap.scr='list';render()}
+  A.err='';A.q={id:p.id,st:'data'};render();
+  pxLater(900,()=>{if(A.q){A.q.st='start';render()}});
+  pxLater(1900,()=>{A.q=null;const r=pxValidate(p);
+   if(!r.local&&!r.ok){p.fail=true;const m=`${p.id} Failed to start browser (Error: Proxy connection failed. Check this profile’s proxy settings.)`;A.err=m;render();pxLater(5000,()=>{if(A.err===m){A.err='';document.querySelectorAll('.awerr').forEach(e=>e.remove())}});return}
+   const prev=pbProf();if(prev)prev.running=false;
+   p.fail=false;p.geo=r.local?null:pxGeo(p.user);p.opened=true;p.running=true;p.launch=pxNow(Intl.DateTimeFormat().resolvedOptions().timeZone);if(p.geo){p.ip=p.geo.ip;p.cc=p.geo.cc}else{p.ip='Your real IP';p.cc=''}
+   A.pb=p.id;const w=X.win.pb;w.open=true;w.min=false;pxFront('pb');render();pxLater(1700,()=>{if(!S.ov){S.ov={t:'pxdeb',id:p.id};render()}})})},
+ apClose(v){const X=S.px,A=X.ap,p=A.list.find(x=>x.id===+v);if(!p)return;p.running=false;if(A.pb===p.id){X.win.pb.open=false;A.pb=null;X.front=pxTop('pb')||'ap'}render()}
 });
 function pxInput(t,b){const f=S.px&&S.px.ap.f;if(!f)return;
+ if(b==='px.ap.f.name'){const n=t.closest('.awname')&&t.closest('.awname').querySelector('.awcnt');if(n)n.textContent=t.value.length+' / 100'}
  if(['px.ap.f.host','px.ap.f.port','px.ap.f.user','px.ap.f.pass'].includes(b)){
-  if(f.res){f.res=null;document.querySelectorAll('.apres').forEach(e=>e.remove());document.querySelectorAll('.apin.err').forEach(e=>e.classList.remove('err'))}
-  if(b==='px.ap.f.host'){const p=pxParse(t.value);if(p&&p.user!==undefined){f.port=p.port;f.user=p.user;f.pass=p.pass;for(const k of['port','user','pass']){const i=document.querySelector(`[data-b="px.ap.f.${k}"]`);if(i)i.value=f[k]}}const ch=document.querySelector('.pastechip');if(ch&&t.value)ch.remove()}}}
+  if(f.res){f.res=null;document.querySelectorAll('.awres').forEach(e=>e.remove());document.querySelectorAll('.awhp.err').forEach(e=>e.classList.remove('err'))}
+  if(b==='px.ap.f.host'){const p=pxParse(t.value);
+   if(p&&p.user!==undefined){f.host=p.host;f.port=p.port;f.user=p.user;f.pass=p.pass;f.parsed=true;t.value=p.host;try{t.setSelectionRange(p.host.length,p.host.length)}catch(_){}
+    for(const k of['port','user','pass']){const i=document.querySelector(`[data-b="px.ap.f.${k}"]`);if(i)i.value=f[k]}
+    if(!document.querySelector('.awparsed')){const d=document.createElement('div');d.className='awparsed';d.innerHTML=ic('check',12)+' Proxy parsed. Please confirm.';const v=t.closest('.awv');const btn=v&&v.querySelector('.awcp');if(btn)btn.after(d)}}
+   const ch=document.querySelector('.pastechip');if(ch&&t.value)ch.remove()}}}
 document.addEventListener('focusout',e=>{const t=e.target;if(S.m==='proxy'&&t.dataset&&t.dataset.b==='px.ap.f.host'&&S.px.ap.f){const h=pxHostN(t.value);if(h&&h!==t.value){S.px.ap.f.host=h;t.value=h}}});
 document.addEventListener('keydown',e=>{if(S.m!=='proxy')return;const t=e.target;
  if(t.dataset&&t.dataset.px==='url'&&e.key==='Enter'){e.preventDefault();toast('Browsing isn’t part of this mission. Your profile is ready for TikTok.');return}
  if(!S.clip||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='v'||!t.closest||!t.closest('.pxdk')||!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;
  e.preventDefault();const s=t.selectionStart??t.value.length,en=t.selectionEnd??t.value.length;t.value=t.value.slice(0,s)+S.clip+t.value.slice(en);const c=s+S.clip.length;try{t.setSelectionRange(c,c)}catch(_){}t.dispatchEvent(new Event('input',{bubbles:true}))},true);
+document.addEventListener('scroll',e=>{const f=e.target;if(!f||!f.classList||!f.classList.contains('awform')||!S.px||!S.px.ap.f)return;let cur='general';for(const s of f.querySelectorAll('.awsec'))if(s.offsetTop-f.scrollTop<=60)cur=s.id.slice(4);if(S.px.ap.sec!==cur){S.px.ap.sec=cur;document.querySelectorAll('.awtabs.fm span[data-v]').forEach(t=>t.classList.toggle('on',t.dataset.v===cur))}},true);
 /* window focus + drag */
 let pxDrag=null;
 document.addEventListener('pointerdown',e=>{if(S.view!=='desktop'||!S.px)return;const w=e.target.closest('.win');if(!w)return;const k=w.dataset.w,X=S.px;
- if(X.front!==k){pxFront(k);document.querySelectorAll('.win').forEach(x=>{x.classList.toggle('front',x.dataset.w===k);x.style.zIndex=X.win[x.dataset.w].z});const mb=document.querySelector('.mb b');if(mb)mb.textContent=k==='br'?'Browser':'AdsPower';rePlace()}
- const bar=e.target.closest('.wt');if(bar&&!e.target.closest('.tl i')&&!e.target.closest('[data-a]')){const st=X.win[k];pxDrag={k,el:w,sx:e.clientX,sy:e.clientY,x:st.x,y:st.y};e.preventDefault()}},true);
-document.addEventListener('pointermove',e=>{if(!pxDrag)return;const st=S.px.win[pxDrag.k];st.x=Math.round(Math.min(innerWidth-80,Math.max(80-st.w,pxDrag.x+e.clientX-pxDrag.sx)));st.y=Math.round(Math.min(innerHeight-140,Math.max(0,pxDrag.y+e.clientY-pxDrag.sy)));pxDrag.el.style.left=st.x+'px';pxDrag.el.style.top=st.y+'px';rePlace()});
+ if(X.front!==k){pxFront(k);document.querySelectorAll('.win').forEach(x=>{x.classList.toggle('front',x.dataset.w===k);x.style.zIndex=X.win[x.dataset.w].z});document.querySelectorAll('.tbi[data-v]').forEach(t=>t.classList.toggle('act',t.dataset.v===k));rePlace()}
+ const bar=e.target.closest('.wt');if(bar&&!e.target.closest('.wc')&&!e.target.closest('[data-a]')&&!e.target.closest('input')){const st=X.win[k];pxDrag={k,el:w,sx:e.clientX,sy:e.clientY,x:st.x,y:st.y};e.preventDefault()}},true);
+document.addEventListener('pointermove',e=>{if(!pxDrag)return;const st=S.px.win[pxDrag.k];st.x=Math.round(Math.min(innerWidth-80,Math.max(80-st.w,pxDrag.x+e.clientX-pxDrag.sx)));st.y=Math.round(Math.min(innerHeight-120,Math.max(0,pxDrag.y+e.clientY-pxDrag.sy)));pxDrag.el.style.left=st.x+'px';pxDrag.el.style.top=st.y+'px';rePlace()});
 document.addEventListener('pointerup',()=>{pxDrag=null});
-setInterval(()=>{const c=document.getElementById('mbclk');if(c){const d=new Date();c.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}},20000);
+setInterval(()=>{const c=document.getElementById('tbclk');if(c)c.innerHTML=pxClock()},20000);
 document.addEventListener('mouseover',e=>{const q=e.target.closest&&e.target.closest('.qi');document.querySelectorAll('.nmtip').forEach(t=>{if(!q||!q.contains(t))t.hidden=true});if(q){const t=q.querySelector('.nmtip');if(t&&t.hidden){t.hidden=false;const r=q.getBoundingClientRect();t.style.position='fixed';t.style.left=Math.min(innerWidth-270,Math.max(8,r.left-20))+'px';t.style.top=(r.bottom+6)+'px';t.style.zIndex=60}}});
-
-
 
 /* device switch prompts */
 const DV_PC='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>';
