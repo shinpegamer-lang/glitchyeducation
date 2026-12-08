@@ -697,6 +697,21 @@ body[data-v=desktop] .coach{right:10px;left:auto;bottom:84px;z-index:85}
 @media(max-width:900px){.nmside{display:none}}
 @media(max-width:760px){.mb .mbm,.mb .clipc{display:none}}
 @media(max-width:999px){body[data-v=desktop] .coach{top:30px;bottom:auto;left:8px;right:8px;width:auto;max-height:150px}body[data-v=desktop] .coach .cl{display:none}}
+
+/* device switch prompts */
+.gobar{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:250px}
+.gobar .gb{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 4px 14px #0000001f;color:var(--ink)}
+.gobar .gb:hover{border-color:var(--acc);color:var(--acc)}
+.gobar.hot .gb{background:var(--acc);color:#fff;border-color:var(--acc);animation:pul 1.3s infinite}
+.gobar .gn{background:#fff;border-radius:12px;padding:10px 13px;font-size:13.5px;box-shadow:0 4px 14px #0000001a;line-height:1.4;color:var(--ink2)}
+.gobar .gn b{display:flex;align-items:center;gap:6px;color:var(--ok);margin-bottom:2px}
+@media(max-width:900px){.gobar{left:50%;top:auto;bottom:14px;transform:translateX(-50%);align-items:center;max-width:none;width:max-content}.gobar .gn{display:none}.gobar:not(.hot){display:none}}
+.mod.gomod{width:min(450px,calc(100vw - 24px));text-align:center;padding:28px 26px 22px}
+.gomod h2{margin:4px 0 8px}.gomod p{margin:0 auto 8px;max-width:360px}
+.goart{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 14px;color:var(--acc)}
+.goart .dv{width:74px;height:74px;border-radius:18px;background:var(--accs);display:grid;place-items:center}
+.goart .ar{color:var(--ink3)}
+.gomod .mf{justify-content:center}
 </style>
 <div id="coach"></div>
 <div class="tip" id="tip" hidden></div>
@@ -823,7 +838,7 @@ function phoneTasks(add,sec){
 function sparkTasks(){
  const c=S.cl,T=[],add=(sec,id,t,tip,an,done)=>T.push({sec,id,t,tip,a:[].concat(an),done:!!done});
  phoneTasks(add,'On your phone');
- add('In Ads Manager','m1','Switch to your computer','Use the Computer button at the bottom of this panel. Your code is copied.','dev-pc',S.f.pc);
+ add('In Ads Manager','m1','Switch to your computer','Click Back to computer next to the phone. Your code is copied.',['go-pc','dev-pc'],S.f.pc);
  add('In Ads Manager','m2','Open Creative Library','Hover the left menu, then Assets, then Creative Library.',['nav-creative','nav-assets'],S.f.cl);
  add('In Ads Manager','m3','Click Add authorized TikTok post','Top right of Creative Library.','cl-add',(S.ov&&S.ov.t==='auth')||c.added);
  add('In Ads Manager','m4','Paste your code and click Continue','Ctrl+V or Cmd+V. You can add up to 20 codes at once, one per line.','cl-code',c.added);
@@ -859,9 +874,9 @@ function tasks(){
   add('Ad','a2','Create an Instant Form','Ask for name, email and phone, and paste the privacy policy link from the Brief.','form',!!a.form)}
  const nPosts=S.cl.posts.filter(id=>m.cr.some(c=>c.id===id)).length;
  add('Ad','a3','Click + Add under Creative assets','The posts list is empty. You need a Spark code from your phone first.','creative',S.f.crOpened||nPosts>=1);
- add('Spark code','s0','Switch to your phone','Use the Phone button at the bottom of this panel. Ads Manager stays open where you left it.','dev-phone',S.f.phone||nPosts>=1);
+ add('Spark code','s0','Switch to your phone','Click Switch to phone in the pop-up, or the Phone button at the bottom of this panel. Ads Manager stays open where you left it.','dev-phone',S.f.phone||nPosts>=1);
  if(nPosts<1)phoneTasks(add,'Spark code');
- add('Spark code','s9','Switch back to your computer','Use the Computer button. Your code is copied.','dev-pc',S.f.pc||nPosts>=1);
+ add('Spark code','s9','Switch back to your computer','Click Back to computer next to the phone. Your code is copied.',['go-pc','dev-pc'],S.f.pc||nPosts>=1);
  add('Ad, continued','a4','Click Add post and paste your code','Ctrl+V or Cmd+V in the box, then Continue.',['cr-addpost','creative'],nPosts>=1);
  add('Ad, continued','a4b','Select your post and click Save','Glitchy runs one creative per ad, so you always know which video made money.','creative',a.creatives.length===1);
  add('Ad, continued','a6','Click Publish all','TikTok reviews every new ad before it runs.','publish',!!L);
@@ -1191,7 +1206,7 @@ function phoneHTML(){
   <div class="mfoot"><button class="msave" data-a="ph" data-v="save" data-tip="ph-save" ${q.dirty&&!p.saving?'':'disabled'}>${p.saving?'<span class="mspin"></span>':'Save'}</button></div>${sheet}${dlg}</div>`;
  }
  const t=p.toast?`<div class="mtst">${ic('check',14)} ${esc(p.toast)}</div>`:'';
- return `<div class="mwrap"><div class="mph">${scr.replace(/<\/div>$/,t+'</div>')}</div></div>`;
+ return `<div class="mwrap">${gobarHTML()}<div class="mph">${scr.replace(/<\/div>$/,t+'</div>')}</div></div>`;
 }
 /* ---------- Creative Library ---------- */
 function clHTML(){
@@ -1224,7 +1239,7 @@ function authHTML(){
  <div class="row" style="justify-content:space-between;margin-top:8px"><span class="mut sm" id="authn">${n}/20 codes</span>${S.clip&&!o.text.trim()?`<span class="chip add" data-a="pasteClip">${ic('copy',12)} Paste copied code</span>`:''}</div>
  <div class="mf"><span class="lnk sm" data-a="authHelp">How do I get TikTok post code?</span><span class="sp"></span><button class="btn" data-a="close">Cancel</button><button class="btn pri" id="authgo" data-a="authGo" ${o.text.trim()?'':'disabled'}>Continue</button></div></div>`;
 }
-function ovHTML(){const o=S.ov;if(!o)return'';return({auth:authHTML,brief:briefHTML,params:paramsHTML,cr:crHTML,form:formHTML,pub:pubHTML,review:reviewHTML,deb:debHTML,pxdeb:pxdebHTML}[o.t]||(()=>''))()}
+function ovHTML(){const o=S.ov;if(!o)return'';return({auth:authHTML,brief:briefHTML,params:paramsHTML,cr:crHTML,form:formHTML,pub:pubHTML,review:reviewHTML,deb:debHTML,pxdeb:pxdebHTML,gophone:gophoneHTML,gopc:gopcHTML}[o.t]||(()=>''))()}
 
 /* ---------- simulation ---------- */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1360,10 +1375,10 @@ const ACT={
   else if(v==='onlyNo'){p.dlg=null}
   else if(v==='save'){if(!q.dirty||p.saving)return;p.saving=true;render();setTimeout(()=>{p.saving=false;q.dirty=false;q.saved=true;if(q.auth)q.hasCode=true;mt('Saved')},800);return}
   else if(v==='manage'){p.sheet='manage'}
-  else if(v==='copy'){p.sheet=null;q.copied=true;S.clip=S.codes[p.cur];try{navigator.clipboard.writeText(S.clip).catch(()=>{})}catch(e){}mt('Video code copied');return}
+  else if(v==='copy'){p.sheet=null;q.copied=true;S.clip=S.codes[p.cur];try{navigator.clipboard.writeText(S.clip).catch(()=>{})}catch(e){}mt('Video code copied');setTimeout(()=>{if(S.view==='phone'&&!S.ov){S.ov={t:'gopc'};render()}},900);return}
   else if(v==='delcode'){p.sheet=null;q.hasCode=false;q.copied=false;S.clip='';S.codes[p.cur]=genCode();q.dirty=true;mt('Video code deleted');return}
   render()},
- dev(v){if(v==='phone'){if(S.view!=='phone')S.pcState={view:S.view,ov:S.ov&&['cr','auth'].includes(S.ov.t)?S.ov:null};S.view='phone';S.ov=null;S.f.phone=true}
+ dev(v){if(v==='phone'){const o0=S.ov&&S.ov.t==='gophone'?S.ov.back:S.ov;if(S.view!=='phone')S.pcState={view:S.view,ov:o0&&['cr','auth'].includes(o0.t)?o0:null};S.view='phone';S.ov=null;S.f.phone=true}
   else{if(anyCopied())S.f.pc=true;if(S.view==='phone'){const st=S.pcState||{view:S.d?'create':'dashboard',ov:null};S.view=st.view;S.ov=st.ov;S.pcState=null}}S.open=null;render();if(!S.ov)top0()},
  clp(v){S.cl.page=v;if(v==='posts')S.cl.tab=S.cl.tab||'all';render();top0()},
  cltab(v){S.cl.tab=v;render()},
@@ -1413,7 +1428,7 @@ const ACT={
  addcp(){S.ov.cp.push({k:'',v:''});render();requestAnimationFrame(()=>{const i=document.querySelectorAll('.cprow input[data-b$=".k"]');if(i.length)i[i.length-1].focus()})},
  delcp(v){S.ov.cp.splice(+v,1);render()},
  applyParams(){const a=S.d.a;a.utm={...S.ov.utm};a.params=S.ov.cp.filter(p=>p.k.trim()&&p.v.trim()).map(p=>({k:p.k.trim(),v:p.v.trim()}));S.ov=null;render();toast('URL parameters applied')},
- crOpen(){S.f.crOpened=true;S.ov={t:'cr',tab:'posts',sel:[...S.d.a.creatives]};render()},
+ crOpen(){const first=!S.f.crOpened;S.f.crOpened=true;S.ov={t:'cr',tab:'posts',sel:[...S.d.a.creatives]};if(first&&!S.f.phone&&!anyCopied()&&!S.cl.posts.length)S.ov={t:'gophone',back:S.ov};render()},
  crTab(v){S.ov.tab=v;render()},
  crPick(v){const s=S.ov.sel;S.ov.sel=s.includes(v)?s.filter(x=>x!==v):[...s,v];render()},
  crSave(){S.d.a.creatives=[...S.ov.sel];delete S.err.creatives;S.ov=null;render()},
@@ -1855,6 +1870,16 @@ document.addEventListener('pointerup',()=>{pxDrag=null});
 setInterval(()=>{const c=document.getElementById('mbclk');if(c){const d=new Date();c.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}},20000);
 document.addEventListener('mouseover',e=>{const q=e.target.closest&&e.target.closest('.qi');document.querySelectorAll('.nmtip').forEach(t=>{if(!q||!q.contains(t))t.hidden=true});if(q){const t=q.querySelector('.nmtip');if(t&&t.hidden){t.hidden=false;const r=q.getBoundingClientRect();t.style.position='fixed';t.style.left=Math.min(innerWidth-270,Math.max(8,r.left-20))+'px';t.style.top=(r.bottom+6)+'px';t.style.zIndex=60}}});
 
+
+
+/* device switch prompts */
+const DV_PC='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>';
+const DV_PH='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>';
+const DV_AR='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function gophoneHTML(){return `<div class="mbg" data-a="goStay"></div><div class="mod gomod" role="dialog" aria-label="Get a Spark code"><div class="goart"><span class="dv">${DV_PC}</span><span class="ar">${DV_AR}</span><span class="dv">${DV_PH}</span></div><h2>Time to grab a Spark code</h2><p class="mut">Your TikTok posts list is empty. Spark codes come from the TikTok app on your phone, so let’s switch to the phone.</p><p class="mut">Once you’ve copied the code, the <b>Back to computer</b> button brings you right back to this screen.</p><div class="mf"><button class="btn" data-a="goStay">Stay here</button><button class="btn pri big" data-a="dev" data-v="phone" data-tip="go-phone">Switch to phone</button></div></div>`}
+function gopcHTML(){return `<div class="mbg" data-a="close"></div><div class="mod gomod" role="dialog" aria-label="Spark code copied"><div class="goart"><span class="dv">${DV_PH}</span><span class="ar">${DV_AR}</span><span class="dv">${DV_PC}</span></div><h2>Spark code copied</h2><p class="mut">Now go back to the computer and paste it into Ads Manager.</p><div class="mf"><button class="btn" data-a="close">Stay on phone</button><button class="btn pri big" data-a="dev" data-v="pc">Back to computer</button></div></div>`}
+function gobarHTML(){const hot=anyCopied();return `<div class="gobar ${hot?'hot':''}">${hot?`<div class="gn"><b>${ic('check',15)} Spark code copied</b>Paste it in Ads Manager on your computer.</div>`:''}<button class="gb" data-a="dev" data-v="pc" data-tip="go-pc">${ic('left',16)} Back to computer</button></div>`}
+ACT.goStay=()=>{S.ov=S.ov&&S.ov.back||null;render()};
 
 render();
 }
