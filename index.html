@@ -1019,6 +1019,33 @@ body.pcw .gyrp{top:calc(var(--wt) + 70px)}
 @media(max-width:600px){body.pcw[data-v=create] .coach{bottom:calc(var(--tb) + 80px)}}
 .urlpaste{margin-top:8px}
 </style>
+<style>
+/* ---------- home: mission path ---------- */
+.pstrip{list-style:none;display:flex;gap:6px;padding:0;margin:16px 0 0;overflow-x:auto}
+.pstrip li{flex:1 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;background:#fff}
+.pstrip li i{width:22px;height:22px;border-radius:50%;background:#f1f1f4;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.pstrip li.d i{background:#e8f7ee;color:#11663a}.pstrip li.n{border-color:var(--acc);color:var(--acc)}.pstrip li.n i{background:var(--acc);color:#fff}
+.pstrip li:hover{background:#fafaff}
+.hpath{margin-top:34px}
+.hpath h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.hpath+.mcards{margin-top:18px}
+.mstep{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--acc)}
+.mstep em{font-style:normal;margin-left:auto;font-weight:600;font-size:12px;border-radius:10px;padding:2px 9px;display:inline-flex;align-items:center;gap:4px}
+.mstep em.done{background:#e8f7ee;color:#11663a}.mstep em.next{background:var(--accs);color:var(--acc)}
+.mc.nx{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.mcarry{font-size:12.5px;color:var(--ink2);background:#f6f7f9;border-radius:8px;padding:8px 10px;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.mcarry svg{flex:none;margin-top:1px}
+.mini-gy{position:absolute;inset:0;background:#0a0a0c;padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
+.mini-gy b{grid-column:1/-1;color:#fff;font-style:italic;font-weight:900;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.mini-gy i{height:86px;border-radius:10px;background:linear-gradient(135deg,#2f8a46,#164d27);position:relative}
+.mini-gy i:nth-of-type(1){background:linear-gradient(135deg,#f5f5f5,#d9d9d9);box-shadow:0 0 0 2px #7c5cff}
+.mini-gy i:nth-of-type(3){background:linear-gradient(135deg,#3fd3f0,#0a8fc0)}
+.mini-gy i::after{content:"";position:absolute;left:8px;bottom:8px;width:34px;height:6px;border-radius:3px;background:#22c55e}
+.mini-rs{position:absolute;inset:0;background:#0a0a0c;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.mini-rs>div{background:#16161a;border-radius:10px;padding:8px 12px}
+.mini-rs span{display:block;color:#8b8b94;font-size:11px}.mini-rs b{color:#fff;font-style:italic;font-size:18px}.mini-rs b.g{color:#22c55e}
+.mini-rs svg{grid-column:1/-1;width:100%;height:78px}
+</style>
 <div id="pcf"></div>
 <div id="coach"></div>
 <div class="tip" id="tip" hidden></div>
@@ -1087,7 +1114,7 @@ const MACROS=['__CID__','__CID_NAME__','__AID__','__AID_NAME__','__CAMPAIGN_ID__
 const GOALN={value:'Value',conversion:'Conversion',lpv:'Landing page view',clicks:'Clicks',leads:'Leads',webeng:'Website engagements',conv:'Conversations'};
 
 const M={
- sales:{k:'sales',obj:'sales',title:'Launch a Sales campaign',sub:'Sales objective, Website destination, optimized for Clicks. Creatives come in with Spark codes. No pixel. Then read your results in Glitchy.',time:'About 12 minutes',
+ sales:{k:'sales',obj:'sales',title:'Launch a Sales campaign',sub:'Build the campaign in TikTok Ads Manager with your Glitchy link and your Spark video, then publish. No pixel.',time:'About 10 minutes',
   offer:{name:'Shein $750 Flash Poll',full:'Rewards US - Flash Poll - Dynamic - Shein $750 Shopping',id:1229,cat:'Sweepstakes',model:'CPA',unit:'conversion',payout:8,geo:'United States',geos:['United States','United Kingdom','Australia','Canada'],aud:'Adults only, 18+',agesTxt:'18+',ages:['18-24','25-34','35-44','45-54','55+'],gender:'all',budgetTxt:'Your call. TikTok\u2019s minimum is $20 a day.',link:'https://giftclick.org/?offer_id=1229&aff_id=5871',lp:'rewardsgiantusa.com',ctaFit:['Learn more','Sign up','Check it out','Shop now'],ints:['Shopping','Apparel & Accessories','Beauty & Personal Care'],cvr:.09},
   cr:[{id:'s1',t:'Trying the $750 Shein gift card poll',d:'0:12',g:['#ff9fb6','#a8304f'],ctr:1.15},{id:'s2',t:'POV: you found the Shein shopping poll',d:'0:09',g:['#c9a7ff','#5b3aa8'],ctr:1.1},{id:'s3',t:'FREE $750 Shein card for everyone, guaranteed',d:'0:07',g:['#ffd166','#b07d00'],risky:'Implies the prize is guaranteed'},{id:'s4',t:'Answering the one-question Shein poll',d:'0:15',g:['#7f8cff','#2b2f7a'],ctr:1.05},{id:'s5',t:'Screen-record: signing up step by step',d:'0:06',g:['#9fe3a6','#2f7a3a'],ctr:.95},{id:'s6',t:'What I’d buy with a $750 Shein card',d:'0:11',g:['#5fd3c4','#1d6f66'],ctr:1.2}]},
  lead:{k:'lead',obj:'lead',title:'Launch a Lead Gen campaign',sub:'Lead generation objective with a TikTok Instant Form. Creatives come in with Spark codes.',time:'About 12 minutes',
@@ -1095,8 +1122,8 @@ const M={
   cr:[{id:'l1',t:'How much I save on power every month',d:'0:14',g:['#ffe9a8','#c98d00'],ctr:1.15},{id:'l2',t:'Roof drone shot + free quote',d:'0:08',g:['#c4e4ff','#246ea8'],ctr:1.05},{id:'l3',t:'Get FREE government solar panels today',d:'0:10',g:['#ffd2c2','#b6461f'],risky:'Misleading government affiliation'},{id:'l4',t:'My electricity bill, side by side',d:'0:09',g:['#d6f1d9','#33823f'],ctr:1.1},{id:'l5',t:'Street interview: would you go solar?',d:'0:13',g:['#e2d4ff','#6145b5'],ctr:1.2},{id:'l6',t:'Savings calculator screen-record',d:'0:07',g:['#dde2ea','#4e5a71'],ctr:.95}]}
 };
 
-M.spark={k:'spark',title:'Get a Spark code',sub:'Authorize your TikTok video as an ad on your phone, copy its code, then add it in Ads Manager.',time:'About 5 minutes',
- vid:{name:'Glitchy Demo',handle:'glitchy.demo',cap:'POV: you found a side hustle that actually pays',views:75,likes:13,g:['#8b72d6','#1f1a3a']}};
+M.spark={k:'spark',title:'Get a Spark code',sub:'On your phone, authorize your TikTok video as an ad, copy its code, then add it in Ads Manager.',time:'About 5 minutes',
+ vid:{name:'Haul Diaries',handle:'hauldiaries.daily',cap:'Trying the $750 Shein gift card poll',views:1204,likes:96,g:['#ff9fb6','#a8304f']}};
 const genCode=()=>{const b=new Uint8Array(47);crypto.getRandomValues(b);return '#'+btoa(String.fromCharCode(...b))};
 const ACCT={sales:['Haul Diaries','hauldiaries.daily'],lead:['Brightroof','brightroof.solar']};
 const freshPhone=()=>({scr:'feed',sheet:null,dlg:null,saving:false,toast:'',seen:{},cur:null,vs:{}});
@@ -1161,12 +1188,13 @@ function tasks(){
  const add=(sec,id,t,tip,an,done)=>T.push({sec,id,t,tip,a:[].concat(an),done:!!done});
  const inGeo=g.locations.length===1&&g.locations[0]===o.geo;
  const agesOk=g.targeting==='manual'&&!g.ages.includes('all')&&g.ages.length>0&&g.ages.every(x=>o.ages.includes(x));
- if(k==='sales'){
-  add('Pick your offer','o1','Switch to Glitchy in the taskbar','Glitchy is open in your normal browser. TikTok runs in your AdsPower profile window (SunBrowser).','dock-gy',S.f.gy);
+ if(k==='sales'&&S.mk==='offer'){const Q=S.qz,qa=Q&&Q.kind==='offer'&&Q.on&&!Q.fin?Q.qs[Q.i]:null,onP=S.gy.page==='offer'&&S.gy.oid===o.id;
   add('Pick your offer','o2','Go to Offers','Every offer and its tracking link lives here.','gy-nav-offers',S.f.gyOffers);
   add('Pick your offer','o3',`Open ${o.name}`,'Check the payout, the countries it pays for and the terms before you run it.','gy-offer',S.f.gyOffer);
+  add('Pick your offer','o3q'+(qa?Q.i:''),'Answer 3 questions about the offer','Everything you need is on the offer page. The questions show up in this panel.',qa?(onP?[qa.el]:S.gy.page==='offers'?['gy-offer']:['gy-nav-offers']):['gy-offer'],S.f.offerQuiz);
+  if(qa){const lt=T[T.length-1];lt.tt=onP?'Your answer is here':'Open the Shein offer';lt.tp=onP?qa.where:'The answers are on its page.'}
   add('Pick your offer','o4','Copy your tracking link','This link is how Glitchy knows the clicks and conversions are yours.','gy-copy',S.f.gyCopy);
-  add('Pick your offer','o5','Switch back to TikTok in the taskbar','Click the SunBrowser icon. That’s your AdsPower profile, with its US proxy.','dock-tt',S.f.ttBack||S.f.camps);
+  return T;
  }
  add('Get there','n1','Open Campaigns from the left menu','Everything you launch lives in Campaigns. Hover the left menu to see the labels.','nav-campaigns',S.f.camps);
  add('Get there','n2','Click + Create','This opens the 3-part setup: campaign, then ad group, then ad.','create',S.f.create);
@@ -1184,11 +1212,14 @@ function tasks(){
  add('Ad group','g5',`Target ${o.geo} only`,`Check Locations under Audience targeting. ${o.geos&&o.geos.length>1?`The offer pays in ${o.geos.join(', ')}, but your proxy is in ${o.geo}, so run ${o.geo} only.`:`The offer only pays for ${o.geo} traffic.`}`,['locations','demo','manual'],inGeo);
  
  add('Ad group','g7','Click Continue','Last part: the ad itself.','continue',d.reached.ad);
+ if(k==='sales'){const u0=a.url.trim(),has=u0.startsWith(o.link),inG=S.view==='glitchy',onP=S.gy.page==='offer'&&S.gy.oid===o.id;
+  add('Ad','a0','Copy your tracking link in Glitchy',`Switch to Glitchy in the taskbar, open ${o.name} and click Copy link.`,!inG?['dock-gy']:onP?['gy-copy']:S.gy.page==='offers'?['gy-offer']:['gy-nav-offers'],has||S.f.gyCopy);
+  add('Ad','a0b','Switch back to TikTok in the taskbar','Click the SunBrowser icon: your AdsPower profile, with its US proxy.','dock-tt',has||(S.f.gyCopy&&!inG));}
  if(k==='sales'){const u=a.url.trim(),wrong=/^https:\/\/giftclick\.org\//.test(u)&&!u.startsWith(o.link);add('Ad','a1','Paste your tracking link into Website URL',wrong?`That’s another offer’s link. This mission runs ${o.name}: copy the link on its page in Glitchy.`:'Paste the link you copied in Glitchy: Ctrl+V on Windows, Cmd+V on Mac. Lost it? Copy it again in Glitchy → Offers. Leave Build URL parameters alone.','url',u.startsWith(o.link));if(wrong){const lt=T[T.length-1];lt.tt='That’s another offer’s link'}}
  else{add('Ad','a1','Choose your TikTok account as identity','This is the name people see on your ad.','identity',!!a.identity);
   add('Ad','a2','Create an Instant Form','Ask for name, email and phone, and paste the privacy policy link from the Brief.','form',!!a.form)}
  const nPosts=S.cl.posts.filter(id=>m.cr.some(c=>c.id===id)).length;
- add('Ad','a3','Click + Add under Creative assets','The posts list is empty. You need a Spark code from your phone first.','creative',S.f.crOpened||nPosts>=1);
+ add('Ad','a3','Click + Add under Creative assets',nPosts>=1?'Your video from the Spark code mission is already in TikTok posts.':'The posts list is empty. You need a Spark code from your phone first.','creative',S.f.crOpened||(nPosts>=1&&a.creatives.length>0));
  add('Spark code','s0','Switch to your phone','Click Switch to phone in the pop-up, or the Phone button at the bottom of this panel. Ads Manager stays open where you left it.','dev-phone',S.f.phone||nPosts>=1);
  if(nPosts<1)phoneTasks(add,'Spark code');
  add('Spark code','s9','Switch back to your computer','Click Back to computer next to the phone. Your code is copied.',['go-pc','dev-pc'],S.f.pc||nPosts>=1);
@@ -1200,6 +1231,9 @@ function tasks(){
   if(qa){id='l2q'+Q.i;if(qa.at==='gy'&&!inGy){an=['dock-gy'];tt='Switch to Glitchy in the taskbar';tp='Conversions and earnings live in Glitchy. TikTok can’t see them without a pixel.'}else if(qa.at==='gy'&&S.gy.page!=='home'){an=['gy-nav-home'];tt='Go to Home in Glitchy';tp='Your earnings, clicks and conversions are on the Home page.'}else if(qa.at==='tt'&&inGy){an=['dock-tt'];tt='Switch to TikTok in the taskbar';tp='Spend lives in TikTok Ads Manager, in your AdsPower profile window (SunBrowser).'}else{an=[qa.el];tt='Your answer is here';tp=qa.where}}
   add('Results',id,`Answer the day-${Q&&L&&Q.day===L.day?Q.day:1} quiz`,'Read your numbers in TikTok and in Glitchy. Switch windows with the taskbar. The questions show up in this panel.',an,L&&L.day>=1&&!live);const lt=T[T.length-1];lt.tt=tt;lt.tp=tp}
  add('Results','l3','Read your debrief, then close it','See what worked and what cost you money.','debrief',S.f.deb);
+ if(S.mk==='results'){add('Results','l4','Run it until day 3','Use Next day in the debrief or Fast-forward 24h. Judge a new ad group after about 3 days.','ff',L&&L.day>=3);
+  add('Results','l5','Make the day-3 call','Answer the day-3 quiz: keep it, scale it or turn it off.',['ff'],L&&L.qd&&L.qd[3])}
+ if(k==='sales')return T.filter(t=>S.mk==='results'?t.sec==='Results':t.sec!=='Results');
  return T;
 }
 
@@ -1232,8 +1266,8 @@ function homeHTML(){
  <div class="mcb"><h3>${m.title}</h3><p>${m.sub}</p><p class="sm">${m.time} · Offer: ${m.offer.name} (${m.offer.model} $${fmt(m.offer.payout)})</p><button class="btn pri big" data-a="start" data-v="${k}">Start mission</button></div></div>`};
  return `<div class="hm"><div class="hbar"><span class="logo">G</span>Glitchy Ads Lab</div>
  <h1 class="htitle">Launch your first TikTok campaign here, before you spend a dollar</h1>
- <p class="hsub">Every mission copies the real tools click for click: TikTok Ads Manager, the TikTok app, NodeMaven and AdsPower. Start with the proxy profile, then get a Spark code and launch.</p>
- ${progHTML()}<div class="mcards"><div class="mc"><div class="mini" aria-hidden="true"><div class="mini-dk"><div class="w1"><i></i><u><span class="t"></span><span></span><span></span><span></span></u></div><div class="w2"><span></span><span></span><span></span><em></em></div><div class="dkb"></div></div></div><div class="mcb"><h3>${M.proxy.title}</h3><p>${M.proxy.sub}</p><p class="sm">${M.proxy.time} · NodeMaven + AdsPower</p><button class="btn pri big" data-a="start" data-v="proxy">Start mission</button></div></div>${card('sales','Sales','Sales destination')}${card('lead','Lead generation','Instant Form')}<div class="mc"><div class="mini" aria-hidden="true" style="display:grid;place-items:center"><div class="mini-ph"><div class="r"><span>Ad authorization</span><i class="on"></i></div><div class="r"><span>Video code</span><em>Manage</em></div><div class="r"><span>Only show as ads</span><i class="on"></i></div></div></div><div class="mcb"><h3>${M.spark.title}</h3><p>${M.spark.sub}</p><p class="sm">${M.spark.time} · TikTok app + Ads Manager</p><button class="btn pri big" data-a="start" data-v="spark">Start mission</button></div></div></div>
+ <p class="hsub">Every mission copies the real tools click for click: Glitchy, NodeMaven, AdsPower, the TikTok app and TikTok Ads Manager. Follow the path from picking an offer to reading your results.</p>
+ ${progHTML()}${pathHTML()}
  <div class="hmode"><b>Mode</b><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided, with hints</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode, no hints</span></div></div>
  <div class="hw"><div>${ic('camp',22)}<div><b>Same screens as TikTok</b><p>Same menus, field names and button positions, so nothing moves when you switch to the real thing.</p></div></div><div>${ic('target',22)}<div><b>A coach points at the next click</b><p>Every step explains why, in Glitchy terms: proxies, Spark codes, tracking links, GEOs, no pixel.</p></div></div><div>${ic('ff',22)}<div><b>Fast-forward, then read your numbers</b><p>Compare TikTok with a practice Glitchy dashboard, answer a quick quiz, and earn XP and badges.</p></div></div></div>
  <p class="fine">Layouts copied from TikTok Ads Manager, NodeMaven and AdsPower as of December 2026. Training tool by Glitchy, not affiliated with any of them. The Sales mission uses a real Glitchy offer. Accounts and results are made up.</p></div>`;
@@ -1417,15 +1451,17 @@ function createHTML(){
 /* ---------- overlays ---------- */
 function briefHTML(){
  if(S.m==='proxy')return pxBriefHTML();
+ if(S.mk==='offer')return offerBriefHTML();
+ if(S.mk==='results')return resultsBriefHTML();
  if(S.m==='spark'){const v=M.spark.vid;return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>Get a Spark code</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
  <p class="mut">Glitchy affiliates never upload creatives. Every ad runs as a Spark Ad from a real TikTok post. You start on your phone, then finish in Ads Manager on your computer.</p>
- <div class="offer"><div>TikTok account</div><div>@${v.handle}</div><div>Video</div><div>“${esc(v.cap)}”</div><div>Ad account</div><div>GLITCHY_LAB_5871</div><div>Goal</div><div>Authorize the video as an ad, copy its code, and add it in Ads Manager’s Creative Library.</div></div>
+ <div class="offer"><div>TikTok account</div><div>@${v.handle}</div><div>Video</div><div>“${esc(v.cap)}”</div><div>Ad account</div><div>GLITCHY_LAB_5871</div><div>Goal</div><div>Authorize the video as an ad, copy its code, and add it in Ads Manager’s Creative Library. You’ll pick it when you build the campaign in step 4.</div></div>
  <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Made-up account and video for practice.</p></div>`}
  const m=M[S.m],o=m.offer,cp=v=>`<div class="cpy"><input class="inp" readonly value="${esc(v)}" aria-label="Copy value"><button class="btn" data-a="copy" data-v="${esc(v)}">${ic('copy',16)} Copy</button></div>`;
  return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Mission brief</div><h2>${m.title}</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
  <p class="mut">You’re a Glitchy affiliate running the offer below. Build the campaign in Ads Manager like you would for real. Nothing here spends money.</p>
  <div class="offer"><div>Offer</div><div><b>${o.name}</b></div><div>Payout</div><div>$${fmt(o.payout)} per ${o.unit} (${o.model})</div><div>GEO</div><div>${o.geos&&o.geos.length>1?`${o.geo} in this mission. The offer also pays in ${o.geos.filter(x=>x!==o.geo).join(', ')}.`:o.geo+' only'}</div><div>Audience</div><div>${o.aud}</div>${o.cap?`<div>Daily cap</div><div>${o.cap} conversions a day</div>`:''}<div>Daily budget</div><div>${o.budget?'$'+o.budget:o.budgetTxt}</div>
- ${S.m==='sales'?`<div>Tracking link</div><div>Get it in Glitchy: Offers → ${esc(o.name)} → Copy link</div><div>Your computer</div><div>TikTok Ads Manager is open in your AdsPower profile ${PROF_ID} (SunBrowser, US proxy). Glitchy is open in your normal browser. Switch with the taskbar.</div>`:`<div>Privacy policy</div><div>${cp(o.privacy)}</div>`}<div>TikTok account</div><div>@${ACCT[S.m][1]}, on your phone. You\u2019ll get the Spark code there when you add the creative.</div><div>Pixel</div><div>Not used. Glitchy tracks results on its side.</div></div>
+ ${S.m==='sales'?`<div>Tracking link</div><div>Get it in Glitchy: Offers → ${esc(o.name)} → Copy link</div><div>Your computer</div><div>TikTok Ads Manager is open in your AdsPower profile ${profId()}${CARRY.profile?' from step 2':', set up for you (build your own in step 2)'}. Glitchy is open in your normal browser. Switch with the taskbar.</div><div>Spark video</div><div>${CARRY.spark?'Authorized in step 3. It’s waiting in TikTok posts.':'You’ll get the code on your phone during this mission.'}</div>`:`<div>Privacy policy</div><div>${cp(o.privacy)}</div>`}<div>TikTok account</div><div>@${ACCT[S.m][1]}${S.m==='sales'&&CARRY.spark?'. Your video is already authorized as an ad.':', on your phone. You\u2019ll get the Spark code there when you add the creative.'}</div><div>Pixel</div><div>Not used. Glitchy tracks results on its side.</div></div>
  <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to Ads Manager'}</button></div><p class="fine">${S.m==='sales'?'Real offer from the Glitchy catalog (December 2026). The ad account, results and money are made up.':'Made-up offer for practice.'} You can reopen this brief from the coach.</p></div>`;
 }
 function paramsHTML(){
@@ -1658,10 +1694,10 @@ const top0=()=>scrollTo(0,0);
 const SECSTEP={Campaign:'campaign','Ad group':'adgroup',Ad:'ad','Spark code':'ad','Ad, continued':'ad'};
 function gate(){if(!S.hints||!S.d)return false;const st=S.d.step,c=tasks().find(t=>!t.done&&SECSTEP[t.sec]===st&&!['continue','publish'].includes(t.a[0]));if(!c)return false;S.tipHide=null;toast('Coach: first, '+c.t.charAt(0).toLowerCase()+c.t.slice(1)+'.');ACT.showme();return true}
 const ACT={
- start(v){S.qz=null;S.run={};S.rp=false;S.gy=freshGY();if(v==='proxy'){pxTok++;Object.assign(S,{m:'proxy',px:freshPX(),clip:'',d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:'desktop',ov:{t:'brief',first:1}});render();top0();return}
-  S.codes=M[v].cr?Object.fromEntries(M[v].cr.map(c=>[c.id,genCode()])):{spark:genCode()};S.pcState=null;Object.assign(S,{ph:freshPhone(),cl:freshCL(),clip:'',m:v,d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:v==='spark'?'phone':'dashboard',ov:{t:'brief',first:1},ui:freshUI()});render();top0()},
+ start(v){S.qz=null;S.run={};S.rp=false;S.gy=freshGY();S.mk=v;if(v==='proxy'){pxTok++;Object.assign(S,{m:'proxy',px:freshPX(),clip:'',d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:'desktop',ov:{t:'brief',first:1}});render();top0();return}
+  const eng=v==='offer'||v==='results'?'sales':v;S.codes=M[eng].cr?Object.fromEntries(M[eng].cr.map(c=>[c.id,genCode()])):{spark:genCode()};S.pcState=null;Object.assign(S,{ph:freshPhone(),cl:freshCL(),clip:'',m:eng,d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:v==='spark'?'phone':v==='offer'?'glitchy':'dashboard',ov:{t:'brief',first:1},ui:freshUI()});carryIn(v);render();top0()},
  home(){S.view='home';S.ov=null;S.open=null;render();top0()},
- retry(){ACT.start(S.m)},
+ retry(){ACT.start(mkey())},
  mode(v){S.hints=v==='on';render()},
  hints(){S.hints=!S.hints;render()},
  coachMin(){S.coachMin=!S.coachMin;coach();placeTip()},
@@ -1743,7 +1779,7 @@ const ACT={
  next(){if(gate())return;const d=S.d,st=d.step,e=validate(st);if(Object.keys(e).length)return showErrors(st,e);S.errSteps[st]=false;const nx=st==='campaign'?'adgroup':'ad';d.reached[nx]=true;d.step=nx;S.err={};S.open=null;render();top0()},
  publish(){if(gate())return;for(const st of['campaign','adgroup','ad']){const e=validate(st);if(Object.keys(e).length)return showErrors(st,e);S.errSteps[st]=false}
   S.err={};S.open=null;S.ov={t:'pub'};render();
-  setTimeout(()=>{S.launch={m:S.m,d:JSON.parse(JSON.stringify(S.d)),day:0,days:[],seed:Math.floor(Math.random()*9e5)+1e5};S.d=null;S.view='campaigns';S.ui.ctab='campaign';S.ov={t:'review'};render();top0();mDone(S.m,60);badge('launch');if(!S.hints)badge('solo')},1300)},
+  setTimeout(()=>{S.launch={m:S.m,d:JSON.parse(JSON.stringify(S.d)),day:0,days:[],seed:Math.floor(Math.random()*9e5)+1e5};S.d=null;S.view='campaigns';S.ui.ctab='campaign';S.ov={t:'review'};render();top0();if(S.m==='sales')carryOut('sales');mDone(S.m,60);badge('launch');if(!S.hints)badge('solo')},1300)},
  goCamps(){S.ov=null;S.view='campaigns';S.ui.ctab='campaign';render();top0()},
  exit(){S.view='campaigns';S.open=null;render();top0()},
  delDraft(){S.d=null;S.view='campaigns';S.open=null;S.err={};S.errSteps={};render();toast('Draft deleted');top0()},
@@ -1764,7 +1800,7 @@ const ACT={
  formSave(){const f=S.ov.f,fe={};if(!f.name.trim())fe.name='Enter a form name';if(!Object.values(f.q).some(Boolean))fe.q='Add at least 1 question';if(!f.privacy.trim())fe.privacy='Enter a privacy policy URL';else if(!/^https:\/\/\S+\.\S+/.test(f.privacy.trim()))fe.privacy='Enter a valid URL that starts with https://';
   S.ov.fe=fe;if(Object.keys(fe).length){render();return}S.d.a.form={...f,q:{...f.q}};delete S.err.form;S.ov=null;render();toast('Instant Form saved')},
  tplNew(){S.d.a.tpl={name:'Template generated '+stampDash().slice(0,16)};delete S.err.tpl;render();toast('Message template created and reviewed')},
- ff(){const L=S.launch;if(!L)return;L.day++;const r=simDay(L);L.days.push(r);if(S.view!=='glitchy')S.view='campaigns';dayAwards(L,r);
+ ff(){const L=S.launch;if(!L)return;if(S.mk==='sales'){S.mk='results';S.run=S.run||{}}L.day++;const r=simDay(L);L.days.push(r);if(S.view!=='glitchy')S.view='campaigns';dayAwards(L,r);
   if(L.m==='sales'&&r.spend>0){S.qz=mkQuiz(L);S.ov={t:'day'}}else{S.qz=null;L.qd=L.qd||{};L.qd[L.day]=1;S.ov={t:'deb'}}render()},
  ffd(){S.f.deb=true;ACT.ff()},
  deb(){if(S.launch&&S.launch.day){if(S.qz)S.qz.debSeen=true;S.ov={t:'deb'};render()}},
@@ -1775,10 +1811,10 @@ const ACT={
 function coach(){
  const el=$('#coach');document.body.classList.toggle('cmin',!!S.coachMin||S.view==='home'||!S.m);if(S.view==='home'||!S.m){el.innerHTML='';return}
  const T=tasks(),cur=T.find(t=>!t.done),dn=T.filter(t=>t.done).length,secs=[...new Set(T.map(t=>t.sec))];progAwards(T,cur);
- const QZ=S.qz,quiz=!!(QZ&&QZ.on&&S.launch&&QZ.day===S.launch.day&&(!QZ.fin||!QZ.debSeen));
- const now=quiz?qzHTML():cur?(S.hints?`<div class="csec">${esc(cur.sec)}</div><div class="ct">${esc(cur.t)}</div><div class="cp">${esc(cur.tip)}</div><button class="lnk showme" data-a="showme">Show me ${ic('right',14)}</button>`:`<div class="csec">Test mode</div><div class="ct">No hints</div><div class="cp">Build it from the brief. The debrief tells you what you missed.</div>`):`<div class="csec">Done</div><div class="ct">Mission complete</div><div class="cp">${S.m==='spark'?'Your video is authorized in Ads Manager. In a campaign, pick it under TikTok posts when you add creatives.':S.m==='proxy'?pxDoneText():'Fast-forward more days, retry in test mode, or try another mission.'}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="retry">Retry</button><button class="btn sm pri" data-a="start" data-v="${S.m==='sales'?'lead':'sales'}">${S.m==='spark'||S.m==='proxy'?'Sales mission':'Other mission'}</button></div>`;
+ const QZ=S.qz,quiz=!!(QZ&&QZ.on&&(QZ.kind==='offer'?!QZ.fin:S.launch&&QZ.day===S.launch.day&&(!QZ.fin||!QZ.debSeen)));
+ const now=quiz?qzHTML():cur?(S.hints?`<div class="csec">${esc(cur.sec)}</div><div class="ct">${esc(cur.t)}</div><div class="cp">${esc(cur.tip)}</div><button class="lnk showme" data-a="showme">Show me ${ic('right',14)}</button>`:`<div class="csec">Test mode</div><div class="ct">No hints</div><div class="cp">Build it from the brief. The debrief tells you what you missed.</div>`):`<div class="csec">Done</div><div class="ct">Mission complete</div>${doneHTML()}`;
  const list=S.hints?`<ul class="cl">${secs.map(s=>{const ts=T.filter(t=>t.sec===s),n=ts.filter(t=>t.done).length;return `<li class="gh"><span>${esc(s)}</span><span>${n}/${ts.length}</span></li>`+(cur&&s===cur.sec?ts.map(t=>`<li class="${t.done?'d':t===cur?'c':''}"><span class="dot">${t.done?ic('check',10):''}</span>${esc(t.t)}</li>`).join(''):'')}).join('')}</ul>`:'';
- el.innerHTML=`<div class="coach ${S.coachMin?'min':''}"><div class="chd" data-a="coachMin" role="button" tabindex="0"><span class="cdot"></span><b>${esc(M[S.m].title)}</b><span class="cn">${dn}/${T.length}</span>${ic(S.coachMin?'up':'down',16)}</div><div class="cpb"><i style="width:${Math.round(dn/T.length*100)}%"></i></div><div class="cbody">${now}${list}</div><div class="cft"><button class="btn sm" data-a="brief">Brief</button>${S.m==='spark'||S.f.crOpened||S.f.phone?`<button class="btn sm ${S.view==='phone'?'pri':''}" data-a="dev" data-v="phone" data-tip="dev-phone">Phone</button><button class="btn sm ${S.view!=='phone'?'pri':''}" data-a="dev" data-v="pc" data-tip="dev-pc">Computer</button>`:`<button class="btn sm" data-a="hints">Hints: ${S.hints?'on':'off'}</button>`}<span class="sp"></span><button class="btn sm" data-a="home">Missions</button></div></div>`;
+ el.innerHTML=`<div class="coach ${S.coachMin?'min':''}"><div class="chd" data-a="coachMin" role="button" tabindex="0"><span class="cdot"></span><b>${esc((M[mkey()]||M[S.m]).title)}</b><span class="cn">${dn}/${T.length}</span>${ic(S.coachMin?'up':'down',16)}</div><div class="cpb"><i style="width:${Math.round(dn/T.length*100)}%"></i></div><div class="cbody">${now}${list}</div><div class="cft"><button class="btn sm" data-a="brief">Brief</button>${S.m==='spark'||S.f.crOpened||S.f.phone?`<button class="btn sm ${S.view==='phone'?'pri':''}" data-a="dev" data-v="phone" data-tip="dev-phone">Phone</button><button class="btn sm ${S.view!=='phone'?'pri':''}" data-a="dev" data-v="pc" data-tip="dev-pc">Computer</button>`:`<button class="btn sm" data-a="hints">Hints: ${S.hints?'on':'off'}</button>`}<span class="sp"></span><button class="btn sm" data-a="home">Missions</button></div></div>`;
 }
 const vis=as=>{for(const x of as)for(const e of document.querySelectorAll(`[data-tip="${x}"]`))if(e.getClientRects().length)return e;return null};
 let lastCur=null;
@@ -2284,24 +2320,26 @@ const PROG=(()=>{let p={};try{p=JSON.parse(localStorage.getItem(PK))||{}}catch(_
 const saveProg=()=>{try{localStorage.setItem(PK,JSON.stringify(PROG))}catch(_){}};
 const RANKS=[[0,'Rookie','user'],[100,'Launcher','camp'],[250,'Tracker','target'],[450,'Optimizer','gauge'],[700,'Scaler','ff'],[1000,'Lab Pro','star']];
 const rankOf=x=>{let i=0;RANKS.forEach((r,j)=>{if(x>=r[0])i=j});return i};
-const BADGES=[['proxy','Clean profile','Finish the proxy mission','shield'],['spark','Spark','Add a Spark code in Ads Manager','link'],['launch','Launched','Publish a campaign','camp'],['solo','No training wheels','Publish a campaign in Test mode','lock'],['green','In the green','End a day in profit','check'],['eye','Sharp eye','Get every quiz question right on the first try','target'],['three','Patience','Run a campaign for 3 days','cal']];
+const BADGES=[['proxy','Clean profile','Finish the proxy mission','shield'],['spark','Spark','Add a Spark code in Ads Manager','link'],['launch','Launched','Publish a campaign','camp'],['solo','No training wheels','Publish a campaign in Test mode','lock'],['green','In the green','End a day in profit','check'],['eye','Sharp eye','Get every quiz question right on the first try','target'],['three','Patience','Run a campaign for 3 days','cal'],['path','Full path','Finish all 5 missions','star']];
 const xpQ=[];let xpBusy=false;
 function xpPop(t,big){xpQ.push([t,big]);if(!xpBusy)xpNext()}
 function xpNext(){const w=$('#xp'),it=xpQ.shift();if(!w||!it){xpBusy=false;return}xpBusy=true;const d=document.createElement('div');d.className='xpp'+(it[1]?' big':'');d.textContent=it[0];d.setAttribute('role','status');w.appendChild(d);setTimeout(()=>d.remove(),2100);setTimeout(xpNext,xpQ.length>2?650:1000)}
 function gainXP(n,why,big){if(!n)return;const r0=rankOf(PROG.xp);PROG.xp+=n;saveProg();xpPop(`+${n} XP${why?' · '+why:''}`,big);const r1=rankOf(PROG.xp);if(r1>r0)setTimeout(()=>xpPop(`Rank up: ${RANKS[r1][1]}`,true),700)}
 function badge(id){if(PROG.b[id])return;PROG.b[id]=Date.now();saveProg();const b=BADGES.find(x=>x[0]===id);gainXP(20,`Badge unlocked: ${b[1]}`,true)}
 function once(key,n,why){S.run=S.run||{};if(S.run[key])return false;S.run[key]=1;gainXP(n,why);return true}
-function mDone(k,n){S.run=S.run||{};if(S.run['m:'+k])return;const first=!PROG.done[k];PROG.done[k]=(PROG.done[k]||0)+1;saveProg();once('m:'+k,first?n:10,first?'Mission complete':'Mission replayed')}
+function mDone(k,n){S.run=S.run||{};if(S.run['m:'+k])return;const first=!PROG.done[k];PROG.done[k]=(PROG.done[k]||0)+1;saveProg();once('m:'+k,first?n:10,first?'Mission complete':'Mission replayed');if(['offer','proxy','spark','sales','results'].every(x=>PROG.done[x]))badge('path')}
 function progAwards(T,cur){
  if(!S.m||!T)return;
- if(!cur&&S.m==='proxy'){mDone('proxy',60);badge('proxy')}
- if(!cur&&S.m==='spark'){mDone('spark',40);badge('spark')}
+ if(!cur&&S.m==='proxy'){carryOut('proxy');mDone('proxy',60);badge('proxy')}
+ if(!cur&&S.m==='spark'){carryOut('spark');mDone('spark',40);badge('spark')}
+ if(!cur&&S.mk==='offer'){carryOut('offer');mDone('offer',30)}
+ if(!cur&&S.mk==='results'){mDone('results',50)}
  if(S.m!=='spark'&&S.m!=='proxy'&&T.some(t=>t.id==='a4'&&t.done))badge('spark');
 }
 function progHTML(){const x=PROG.xp,i=rankOf(x),c=RANKS[i],n=RANKS[i+1],pct=n?Math.round((x-c[0])/(n[0]-c[0])*100):100,got=BADGES.filter(b=>PROG.b[b[0]]).length;
  return `<div class="prog" aria-label="Your practice progress"><div class="pr1"><i>${pxi(c[2],22)}</i><div><small>Practice rank</small><b>${c[1]}</b><small>${fint(x)} XP${n?` · ${fint(n[0]-x)} XP to ${n[1]}`:' · top rank'}</small></div></div><div class="pbar"><i style="width:${pct}%"></i></div>
  <div class="pbdg">${BADGES.map(b=>`<span class="${PROG.b[b[0]]?'on':''}" title="${esc(b[2])}" aria-label="${esc(b[1]+': '+b[2]+(PROG.b[b[0]]?' (unlocked)':' (locked)'))}">${pxi(b[3],15)}${b[1]}</span>`).join('')}</div>
- <p class="mut rs">${got}/${BADGES.length} badges. XP comes from finishing missions, first-try quiz answers and profitable days. Saved in this browser only. ${x||got?`<span class="lnk" data-a="progReset">${S.rp?'Click again to reset':'Reset progress'}</span>`:''}</p></div>`}
+ <p class="mut rs">${got}/${BADGES.length} badges. XP comes from finishing missions, first-try quiz answers and profitable days. Progress and what you built are saved in this browser only. ${x||got?`<span class="lnk" data-a="progReset">${S.rp?'Click again to reset':'Reset progress'}</span>`:''}</p></div>`}
 
 /* ===================== Simulated Glitchy dashboard ===================== */
 const GY_OFFERS=[
@@ -2387,10 +2425,10 @@ function gyOffer(){
  <h3 style="font-size:15px;margin:16px 0 4px">Send conversions to your tools</h3><p class="gysub" style="font-size:12.5px">Optional. Send your conversions to your own Facebook pixel, or to whatever tracker you already use.</p><div class="gytr"><span class="on" data-a="toast" data-v="Pixel setup isn’t part of this mission. On TikTok, Glitchy runs without a pixel.">Glitchy Tracker</span><span data-a="toast" data-v="Pixel setup isn’t part of this mission. On TikTok, Glitchy runs without a pixel.">3rd Party Tracker</span></div></aside>`
   :`<aside class="gyrp"><h3>Interested in this offer?</h3><p class="gysub" style="font-size:13px;margin:0 0 12px">The advertiser reviews applications before handing out links.</p><button class="gybtn pri gyfull" data-a="gyApply">Apply for access</button><h3 style="font-size:15px;margin:18px 0 8px">Preview landing page</h3>${lp}</aside>`;
  return `<div class="gyofp"><div class="gyof"><span class="gyback" data-a="gyNav" data-v="offers">${ic('left',16)} Offers</span>
- <div class="gyoh"><div><div class="gyban" style="background:${f.bg};color:${f.fg}">${esc(f.bt)}<em>${ok?f.id:'Approval required'}</em></div><div class="gyav2"><small>${pxi('check',14)} Available in</small>${f.avail.map(x=>`<span>${x}</span>`).join('')}</div></div>
- <div><h1>${esc(f.name)}</h1><span class="gysub">${f.cat}</span><div class="pay">${f.pay} ${f.pt}</div></div></div>
+ <div class="gyoh"><div><div class="gyban" style="background:${f.bg};color:${f.fg}">${esc(f.bt)}<em>${ok?f.id:'Approval required'}</em></div><div class="gyav2" ${main?'data-tip="gy-avail"':''}><small>${pxi('check',14)} Available in</small>${f.avail.map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <div><h1>${esc(f.name)}</h1><span class="gysub">${f.cat}</span><div class="pay" ${main?'data-tip="gy-pay"':''}>${f.pay} ${f.pt}</div></div></div>
  <h3>About this offer</h3><p>${esc(f.about)}</p>
- <h3>Offer terms <span class="gytag">${ic('warn',12)} Important</span></h3>${terms}</div>${right}</div>`;
+ <div ${main?'data-tip="gy-terms"':''}><h3>Offer terms <span class="gytag">${ic('warn',12)} Important</span></h3>${terms}</div></div>${right}</div>`;
 }
 function gyLevels(){
  const x=PROG.xp,i=rankOf(x),n=RANKS[i+1],pct=n?Math.round((x-RANKS[i][0])/(n[0]-RANKS[i][0])*100):100;
@@ -2434,7 +2472,7 @@ function qzHTML(){
  const q=S.qz,n=q.qs.length;
  if(q.fin)return `<div class="csec">Day ${q.day} quiz</div><div class="ct">${q.first}/${n} right on the first try</div><div class="cp">${q.xp?`+${q.xp} XP. `:''}${q.first===n?'Perfect read. You know where every number lives.':'The debrief shows where every number comes from.'}</div><div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="deb">Open debrief</button></div>`;
  const Q=q.qs[q.i],st=q.st[q.i]||{w:[],ok:false};
- return `<div class="csec">Day ${q.day} quiz · ${q.i+1} of ${n}</div><div class="ct">${esc(Q.q)}</div>${S.hints||st.w.length?`<div class="qw">${ic('target',14)}<span>Where to look: ${esc(Q.where)}</span></div>`:''}
+ return `<div class="csec">${q.label||`Day ${q.day} quiz`} · ${q.i+1} of ${n}</div><div class="ct">${esc(Q.q)}</div>${S.hints||st.w.length?`<div class="qw">${ic('target',14)}<span>Where to look: ${esc(Q.where)}</span></div>`:''}
  <div class="qo">${Q.opts.map((o,j)=>`<button class="qb ${st.ok&&o.ok?'ok':''} ${st.w.includes(j)?'no':''}" data-a="qzPick" data-v="${j}" ${st.ok||st.w.includes(j)?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
  ${st.ok?`<div class="qx">${st.xp?`<b>+${st.xp} XP.</b> `:''}${esc(Q.ex)}</div>`:st.w.length?`<div class="qx no">Not quite. Look again.</div>`:''}
  <div class="qft">${st.ok?`<button class="btn sm pri" data-a="qzNext">${q.i+1<n?'Next question':'Finish quiz'}</button>`:''}<span class="sp"></span><button class="lnk sm" data-a="qzSkip">Skip quiz</button></div>`;
@@ -2454,18 +2492,17 @@ Object.assign(ACT,{
  gyNav(v){if(['home','offers','levels'].includes(v)){S.gy.page=v;if(v==='offers')S.f.gyOffers=true;render();top0()}else toast('Not in the simulator. Home, Offers and Levels work here.')},
  gyRange(v){S.gy.range=v;render()},
  gyTv(v){S.gy.tv=v;render()},
- gyOffer(v){const f=GY_OFFERS.find(x=>String(x.id)===v);if(f&&f.about){S.gy.page='offer';S.gy.oid=f.id;S.f.gyOffers=true;if(f.id===M.sales.offer.id)S.f.gyOffer=true;render();top0()}else toast('This offer’s page isn’t in the simulator. Open Shein $750, PrizeHarbor or Venmo.')},
+ gyOffer(v){const f=GY_OFFERS.find(x=>String(x.id)===v);if(f&&f.about){S.gy.page='offer';S.gy.oid=f.id;S.f.gyOffers=true;if(f.id===M.sales.offer.id){S.f.gyOffer=true;if(S.mk==='offer'&&!S.f.offerQuiz&&!S.qz){S.qz=mkOfferQuiz();S.coachMin=false;S.tipHide=null}}render();top0()}else toast('This offer’s page isn’t in the simulator. Open Shein $750, PrizeHarbor or Venmo.')},
  qzGo(){if(!S.qz)return;S.qz.on=true;S.ov=null;S.coachMin=false;S.tipHide=null;render()},
  qzPick(v){const q=S.qz;if(!q||q.fin)return;const j=+v,Q=q.qs[q.i],st=q.st[q.i]||(q.st[q.i]={w:[],ok:false,xp:0});if(st.ok||st.w.includes(j))return;
   if(Q.opts[j].ok){st.ok=true;st.xp=st.w.length===0?10:st.w.length===1?4:0;if(!st.w.length)q.first++;q.xp+=st.xp;if(st.xp)gainXP(st.xp,st.w.length?'Second try':'Right first try')}else st.w.push(j);render()},
- qzNext(){const q=S.qz;if(!q)return;if(q.i+1<q.qs.length){q.i++;S.tipHide=null;render();return}q.fin=true;const L=S.launch;if(L){L.qd=L.qd||{};L.qd[q.day]=1}if(q.first===q.qs.length)badge('eye');render()},
- qzSkip(){const q=S.qz,L=S.launch;if(q){q.on=false;q.fin=true;q.skip=true}if(L){L.qd=L.qd||{};L.qd[L.day]=1}S.ov=L&&L.day?{t:'deb'}:null;render()},
- progReset(){if(!S.rp){S.rp=true;render();setTimeout(()=>{if(S.rp){S.rp=false;if(S.view==='home')render()}},4000);return}S.rp=false;PROG.xp=0;PROG.b={};PROG.done={};saveProg();toast('Progress reset');render()}
+ qzNext(){const q=S.qz;if(!q)return;if(q.i+1<q.qs.length){q.i++;S.tipHide=null;render();return}q.fin=true;if(q.kind==='offer'){q.on=false;S.f.offerQuiz=true;if(q.first===q.qs.length)badge('eye');toast(`Offer check done: ${q.first}/${q.qs.length} right on the first try`);render();return}const L=S.launch;if(L){L.qd=L.qd||{};L.qd[q.day]=1}if(q.first===q.qs.length)badge('eye');render()},
+ qzSkip(){const q=S.qz,L=S.launch;if(q&&q.kind==='offer'){q.on=false;q.fin=true;q.skip=true;S.f.offerQuiz=true;render();return}if(q){q.on=false;q.fin=true;q.skip=true}if(L){L.qd=L.qd||{};L.qd[L.day]=1}S.ov=L&&L.day?{t:'deb'}:null;render()},
+ progReset(){if(!S.rp){S.rp=true;render();setTimeout(()=>{if(S.rp){S.rp=false;if(S.view==='home')render()}},4000);return}S.rp=false;PROG.xp=0;PROG.b={};PROG.done={};saveProg();for(const k of Object.keys(CARRY))delete CARRY[k];saveCarry();toast('Progress reset');render()}
 });
 
 /* ===================== Computer frame: TikTok in the AdsPower profile (SunBrowser), Glitchy in the normal browser ===================== */
 const PC_VIEWS=['dashboard','campaigns','create','creative','glitchy'];
-const PROF_ID='212';
 const pcOn=()=>!!S.m&&['sales','lead','spark'].includes(S.m)&&PC_VIEWS.includes(S.view);
 const clipKind=()=>!S.clip?'':S.clip.startsWith('#')?'Spark code':/^https?:/.test(S.clip)?'link':'text';
 function pcTitle(){
@@ -2475,18 +2512,18 @@ function pcTitle(){
 function pcUrl(){
  if(S.view==='glitchy'){const g=S.gy||{};return `app.glitchy.com/<em>${g.page==='offers'?'offers':g.page==='offer'?'offers/'+g.oid:g.page==='levels'?'levels':''}</em>`}
  const p={dashboard:'dashboard',campaigns:'manage/campaign',create:'creation/campaign',creative:'material/library'}[S.view]||'dashboard';
- return `ads.tiktok.com/<em>i18n/${p}?aadvid=7400213658${String(PROF_ID).padStart(4,'0')}</em>`;
+ return `ads.tiktok.com/<em>i18n/${p}?aadvid=7400213658${String(profId()).padStart(4,'0')}</em>`;
 }
 function pcFrame(){
  if(!pcOn())return'';
  const gyw=S.view==='glitchy',sales=S.m==='sales';
  const wc=`<span class="wc"><i data-a="pcWin" title="Minimise">${pxi('wmin',14,1.3)}</i><i data-a="pcWin" title="Restore">${pxi('wmax',12,1.3)}</i><i class="x" data-a="pcWin" title="Close">${pxi('wx',14,1.3)}</i></span>`;
- const tab=gyw?`<div class="btab"><span class="fav gyf">G</span><span>${esc(pcTitle())}</span>${ic('x',12)}</div>`:`<span class="pbtag" title="AdsPower profile ${PROF_ID}">${PROF_ID}</span><div class="btab"><span class="fav ttf"></span><span>${esc(pcTitle())}</span>${ic('x',12)}</div>`;
- const top=`<div class="pcwt ${gyw?'gyw':''}" aria-label="${gyw?'Browser window: Glitchy':'SunBrowser window: AdsPower profile '+PROF_ID}"><div class="wt">${tab}<span class="bplus">+</span>${gyw?'':`<span class="pbn">AdsPower profile · United States proxy</span>`}<span class="wsp"></span>${wc}</div>
+ const tab=gyw?`<div class="btab"><span class="fav gyf">G</span><span>${esc(pcTitle())}</span>${ic('x',12)}</div>`:`<span class="pbtag" title="AdsPower profile ${profId()}">${profId()}</span><div class="btab"><span class="fav ttf"></span><span>${esc(pcTitle())}</span>${ic('x',12)}</div>`;
+ const top=`<div class="pcwt ${gyw?'gyw':''}" aria-label="${gyw?'Browser window: Glitchy':'SunBrowser window: AdsPower profile '+profId()}"><div class="wt">${tab}<span class="bplus">+</span>${gyw?'':`<span class="pbn">AdsPower profile · United States proxy</span>`}<span class="wsp"></span>${wc}</div>
  <div class="btb"><span class="nb">${pxi('back',16)}</span><span class="nb">${pxi('fwd',16)}</span><span class="nb">${ic('refresh',15)}</span><div class="omni">${pxi('lock',13)}<span>${pcUrl()}</span></div><span class="nb">${pxi('star',15)}</span><span class="nb">${pxi('kebab',15)}</span></div></div>`;
  const tbi=(v,cls,n,inner,act,tip)=>`<span class="tbi run ${act?'act':''}" role="button" tabindex="0" data-a="pcDock" data-v="${v}" title="${esc(n)}" aria-label="${esc(n)}" ${tip?`data-tip="${tip}"`:''}><span class="tbg ${cls}">${inner}</span></span>`;
  const ck=clipKind(),clip=ck?`<span class="clipc" title="${esc(S.clip)}">${pxi('clip',13)} Copied: ${ck}</span>`:'';
- const bar=`<div class="tb pctb"><div class="tbc"><span class="tbi" data-a="pcDock" data-v="start" title="Start"><span class="tbg tst">${pxi('apps',20,1.6)}</span></span><span class="tbs" data-a="pcDock" data-v="search">${ic('search',15)} Search</span><span class="tbi" data-a="pcDock" data-v="files" title="File Explorer"><span class="tbg files">${pxi('fold',21,1.7)}</span></span>${sales?tbi('gy','brw','Browser · Glitchy',pxi('compass',22,1.5),gyw,'dock-gy'):''}${tbi('ap','aps','AdsPower',pxi('apl',19,1.8),false)}${tbi('tt','sun',`SunBrowser · ${PROF_ID} · TikTok Ads Manager`,pxi('globe',18,1.7),!gyw,'dock-tt')}</div>
+ const bar=`<div class="tb pctb"><div class="tbc"><span class="tbi" data-a="pcDock" data-v="start" title="Start"><span class="tbg tst">${pxi('apps',20,1.6)}</span></span><span class="tbs" data-a="pcDock" data-v="search">${ic('search',15)} Search</span><span class="tbi" data-a="pcDock" data-v="files" title="File Explorer"><span class="tbg files">${pxi('fold',21,1.7)}</span></span>${sales?tbi('gy','brw','Browser · Glitchy',pxi('compass',22,1.5),gyw,'dock-gy'):''}${tbi('ap','aps','AdsPower',pxi('apl',19,1.8),false)}${S.mk==='offer'?'':tbi('tt','sun',`SunBrowser · ${profId()} · TikTok Ads Manager`,pxi('globe',18,1.7),!gyw,'dock-tt')}</div>
  <div class="tray">${clip}<span>${pxi('wifi',16)}</span><span>${pxi('bat',19)}</span><span class="clk" id="tbclk">${pxClock()}</span></div></div>`;
  return top+bar;
 }
@@ -2495,11 +2532,11 @@ Object.assign(ACT,{
  pcDock(v){
   if(v==='gy'){if(S.view==='glitchy')return;pcScroll.tt=scrollY;S.ttLast=S.view;S.gy=S.gy||freshGY();S.view='glitchy';S.f.gy=true;render();scrollTo(0,pcScroll.gy||0);return}
   if(v==='tt'){if(S.view!=='glitchy')return;pcScroll.gy=scrollY;S.view=S.ttLast||'dashboard';if(S.view==='create'&&!S.d)S.view='campaigns';if(S.f.gyCopy)S.f.ttBack=true;render();scrollTo(0,pcScroll.tt||0);return}
-  if(v==='ap'){toast(`Your AdsPower profile ${PROF_ID} is already open. TikTok Ads Manager runs in its SunBrowser window.`);return}
+  if(v==='ap'){toast(S.mk==='offer'?'You’ll set up your AdsPower profile in step 2.':`Your AdsPower profile ${profId()} is already open. TikTok Ads Manager runs in its SunBrowser window.`);return}
   toast('Not part of this mission.')
  },
  pcWin(){toast('Keep both windows open for this mission. Switch between them with the taskbar.')},
- gyCopy(v){const f=GY_OFFERS.find(x=>String(x.id)===v);if(!f||!f.link)return;ACT.copy(f.link);if(f.id===M.sales.offer.id)S.f.gyCopy=true;render()},
+ gyCopy(v){const f=GY_OFFERS.find(x=>String(x.id)===v);if(!f||!f.link)return;ACT.copy(f.link);if(f.id===M.sales.offer.id&&(S.mk!=='offer'||S.f.offerQuiz))S.f.gyCopy=true;render()},
  pasteUrl(){if(!S.d||!S.clip)return;S.d.a.url=S.clip;delete S.err.url;render()},
  gyApply(){toast('Applying sends a request to the advertiser. Not part of this mission: run the Shein offer, it’s already approved.')}
 });
@@ -2507,6 +2544,73 @@ Object.assign(ACT,{
 document.addEventListener('keydown',e=>{if(!pcOn()||!S.clip||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='v')return;const t=e.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName)||!t.dataset||!t.dataset.b)return;
  e.preventDefault();const s=t.selectionStart??t.value.length,en=t.selectionEnd??t.value.length;t.value=t.value.slice(0,s)+S.clip+t.value.slice(en);const c=s+S.clip.length;try{t.setSelectionRange(c,c)}catch(_){}t.dispatchEvent(new Event('input',{bubbles:true}))},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest&&e.target.closest('.pctb [data-a]')){e.preventDefault();e.target.closest('[data-a]').click()}});
+
+/* ===================== Mission path: order, carry-over between missions ===================== */
+M.offer={k:'offer',title:'Pick your offer',sub:'Find the offer in Glitchy, check what it pays, where it pays and its terms, then copy your tracking link.',time:'About 3 minutes'};
+M.results={k:'results',title:'Read your results',sub:'Fast-forward day by day, compare TikTok with Glitchy, answer the quiz and decide what to do next.',time:'About 6 minutes'};
+const PATH=['offer','proxy','spark','sales','results'];
+const NEXT={offer:'proxy',proxy:'spark',spark:'sales',sales:'results'};
+const CK='gal-carry-v1';
+const CARRY=(()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(_){return{}}})();
+const saveCarry=()=>{try{localStorage.setItem(CK,JSON.stringify(CARRY))}catch(_){}};
+const profId=()=>CARRY.profile&&CARRY.profile.id?String(CARRY.profile.id):'212';
+const mkey=()=>S.mk||S.m;
+function defaultLaunch(){const o=M.sales.offer,d=freshDraft('sales'),n=new Date();
+ Object.assign(d.c,{obj:'sales',dest:'web',name:`Shein_US_${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`,nameAuto:false});
+ Object.assign(d.g,{goal:'clicks',bid:'max',budget:'50.00',btype:'Daily',locations:['United States'],targeting:'auto'});
+ Object.assign(d.a,{url:o.link,creatives:['s1'],identity:ACCT.sales[1]});d.reached={campaign:true,adgroup:true,ad:true};d.step='ad';
+ return{m:'sales',d,day:0,days:[],seed:Math.floor(Math.random()*9e5)+1e5}}
+function carryIn(v){
+ if(S.m!=='sales')return;const o=M.sales.offer;
+ if(CARRY.offer||v==='results'){S.gy.page='offer';S.gy.oid=o.id}
+ if(v==='sales'&&CARRY.spark&&M.sales.cr.some(c=>c.id===CARRY.spark.vid)){const id=CARRY.spark.vid;S.cl.posts=[id];S.cl.added=true;S.cl.at=CARRY.spark.at||S.cl.at;S.codes[id]=CARRY.spark.code||S.codes[id]}
+ if(v==='results'){S.launch=CARRY.launch?JSON.parse(JSON.stringify(CARRY.launch)):defaultLaunch();Object.assign(S.launch,{day:0,days:[],qd:{}});S.f.filled=!CARRY.launch;S.view='campaigns';S.ui.ctab='campaign'}
+}
+function carryOut(k){
+ if(k==='offer'){CARRY.offer={id:M.sales.offer.id}}
+ if(k==='proxy'&&S.px){const p=S.px.ap.list.find(x=>x.mine&&x.opened&&!pxChecks(x).some(c=>c.t==='bad'));if(p)CARRY.profile={id:String(p.id),name:p.name||''}}
+ if(k==='spark'){CARRY.spark={vid:'s1',code:S.codes.spark,at:S.cl.at}}
+ if(k==='sales'&&S.launch){const L=JSON.parse(JSON.stringify(S.launch));Object.assign(L,{day:0,days:[],qd:{}});CARRY.launch=L}
+ saveCarry();
+}
+const DONE_TXT={offer:'You picked the offer and copied your tracking link. Next, set up a US proxy profile to run it from.',spark:'Your video is authorized in Ads Manager. You’ll pick it when you build the campaign in step 4.',sales:'Your campaign is published and in review. Next, fast-forward and read your results.',results:'You read your results and made the call. Replay it in Test mode, or try the Lead Gen bonus.',lead:'Fast-forward more days, retry in Test mode, or go back to the path.'};
+function doneHTML(){const k=mkey(),n=NEXT[k];
+ const txt=k==='proxy'?pxDoneText():DONE_TXT[k]||'';
+ return `<div class="cp">${esc(txt)}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="retry">Retry</button>${n?`<button class="btn sm pri" data-a="${n==='results'&&S.launch?'goResults':'start'}" data-v="${n}">Next: ${esc(M[n].title)}</button>`:`<button class="btn sm pri" data-a="home">Missions</button>`}</div>`}
+function offerBriefHTML(){const o=M.sales.offer;
+ return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Step 1 · Mission brief</div><h2>${M.offer.title}</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ <p class="mut">Every campaign starts in Glitchy. Before you touch TikTok, you pick the offer, read what it pays, where it pays and what’s allowed, and copy your tracking link.</p>
+ <div class="offer"><div>Offer</div><div><b>${esc(o.name)}</b></div><div>Where</div><div>Glitchy → Offers. It’s open in your normal browser.</div><div>Read</div><div>Payout, the countries it pays for, and the offer terms</div><div>Goal</div><div>Answer 3 questions about the offer, then copy your tracking link</div></div>
+ <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Real offer from the Glitchy catalog (December 2026) on a practice copy of the dashboard.</p></div>`}
+function resultsBriefHTML(){const L=S.launch,d=L&&L.d;
+ return `<div class="mbg" data-a="close"></div><div class="mod" role="dialog" aria-label="Mission brief"><div class="mh"><div><div class="csec">Step 5 · Mission brief</div><h2>${M.results.title}</h2></div><button class="mx" data-a="close" aria-label="Close">${ic('x',20)}</button></div>
+ <p class="mut">Your campaign is in review. Fast-forward one day at a time. Each morning, read TikTok and Glitchy side by side and answer a few questions in the coach panel.</p>
+ <div class="offer"><div>Campaign</div><div><b>${esc(d?d.c.name:'')}</b>${S.f.filled?' · launched for you with standard settings. Build your own in step 4.':' · the one you launched in step 4'}</div><div>TikTok</div><div>Spend, clicks, CPC. No pixel, so no conversions.</div><div>Glitchy</div><div>Clicks that reached your link, conversions, earnings</div><div>Goal</div><div>Run it for 3 days, then decide: keep it, scale it or turn it off</div></div>
+ <div class="mf"><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode</span></div><span class="sp"></span><button class="btn pri big" data-a="close">${S.ov.first?'Start mission':'Back to mission'}</button></div><p class="fine">Simulated numbers from typical ranges, with some randomness.</p></div>`}
+function mkOfferQuiz(){const R=rng(Date.now()%1e6);
+ const qs=[{q:'What does this offer pay you per conversion?',where:'The green number under the offer name',at:'gy',el:'gy-pay',opts:qzShuffle([{t:'$8.00',ok:true},{t:'$750'},{t:'$3.50'},{t:'85% Revshare'}],R),ex:'$8.00 per conversion (CPA). The $750 is the gift card the visitor can win, not your payout.'},
+ {q:'Which countries does it pay for?',where:'“Available in”, under the banner',at:'gy',el:'gy-avail',opts:qzShuffle([{t:'United States, United Kingdom, Australia and Canada',ok:true},{t:'United States only'},{t:'Every country'},{t:'United Kingdom only'}],R),ex:'It pays in 4 countries. This practice runs it in the United States, so your proxy and your campaign will be US.'},
+ {q:'Which of these breaks the offer terms?',where:'Offer terms, marked Important',at:'gy',el:'gy-terms',opts:qzShuffle([{t:'A video saying everyone gets the $750',ok:true},{t:'A video that shows the steps to qualify'},{t:'A bridge page that says what the user has to do'},{t:'Real traffic from TikTok ads'}],R),ex:'Don’t imply the prize is guaranteed. TikTok rejects hooks like that, and the advertiser can pull you from the offer.'}];
+ return{kind:'offer',label:'Offer check',qs,i:0,st:{},first:0,xp:0,on:true,fin:false}}
+Object.assign(ACT,{
+ goResults(){if(!S.launch){ACT.start('results');return}S.mk='results';S.qz=null;S.ov={t:'brief',first:1};render()}
+});
+function pathHTML(){
+ const done=k=>!!PROG.done[k],nx=PATH.find(k=>!done(k));
+ const minis={
+  offer:`<div class="mini-gy"><b>Find your next winning offer.</b><i></i><i></i><i></i></div>`,
+  proxy:`<div class="mini-dk"><div class="w1"><i></i><u><span class="t"></span><span></span><span></span><span></span></u></div><div class="w2"><span></span><span></span><span></span><em></em></div><div class="dkb"></div></div>`,
+  spark:`<div style="display:grid;place-items:center;height:100%"><div class="mini-ph"><div class="r"><span>Ad authorization</span><i class="on"></i></div><div class="r"><span>Video code</span><em>Manage</em></div><div class="r"><span>Only show as ads</span><i class="on"></i></div></div></div>`,
+  sales:`<div class="mt0"><i></i><u></u></div><div class="mr"></div><div class="mw"><div class="ml">${['Reach','Traffic','Video views','Lead generation','Sales'].map(t=>`<span class="${t==='Sales'?'on':''}">${t}</span>`).join('')}</div><div class="mp"><b>Sales destination</b><u></u><u></u><u></u><em>Continue</em></div></div><svg class="cur" style="top:83%" viewBox="0 0 24 24">${IC.cursor}</svg>`,
+  results:`<div class="mini-rs"><div><span>Spent</span><b>$46.31</b></div><div><span>Earned</span><b class="g">$56.00</b></div><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 62 C30 62 40 20 60 20 S90 60 110 58 S150 10 170 14 S210 50 230 44 S270 8 300 6" fill="none" stroke="#8b6cff" stroke-width="3"/></svg></div>`,
+  lead:`<div class="mt0"><i></i><u></u></div><div class="mr"></div><div class="mw"><div class="ml">${['Reach','Traffic','Video views','Lead generation','Sales'].map(t=>`<span class="${t==='Lead generation'?'on':''}">${t}</span>`).join('')}</div><div class="mp"><b>Instant Form</b><u></u><u></u><u></u><em>Continue</em></div></div><svg class="cur" style="top:66%" viewBox="0 0 24 24">${IC.cursor}</svg>`};
+ const meta={offer:'About 3 minutes · Glitchy',proxy:`${M.proxy.time} · NodeMaven + AdsPower`,spark:`${M.spark.time} · TikTok app + Ads Manager`,sales:`${M.sales.time} · Offer: ${M.sales.offer.name} (CPA $${fmt(M.sales.offer.payout)})`,results:'About 6 minutes · TikTok + Glitchy',lead:`${M.lead.time} · Offer: ${M.lead.offer.name} (CPL $${fmt(M.lead.offer.payout)})`};
+ const carry={offer:'Your offer and link are used in steps 2 and 4.',proxy:CARRY.profile?`Profile ${CARRY.profile.id} is ready. TikTok opens in it in step 4.`:'The profile you build is where TikTok runs in step 4.',spark:CARRY.spark?'Your video is waiting in TikTok posts for step 4.':'The video you authorize shows up in step 4.',sales:`Uses ${CARRY.profile?`your profile ${CARRY.profile.id}`:'a ready-made profile'} and ${CARRY.spark?'your Spark video':'a Spark code you get on the way'}.`,results:CARRY.launch?'Uses the campaign you launched in step 4.':'Uses your step 4 campaign. If you skip it, we launch one for you.'};
+ const card=(k,i)=>{const m=M[k],d=done(k),isN=k===nx;return `<div class="mc ${isN?'nx':''}"><div class="mini" aria-hidden="true">${minis[k]}</div><div class="mcb"><div class="mstep">${i?`Step ${i}`:'Bonus'}${d?`<em class="done">${ic('check',12)} Done</em>`:isN?'<em class="next">Next up</em>':''}</div><h3>${m.title}</h3><p>${m.sub}</p><p class="sm">${meta[k]}</p>${carry[k]?`<div class="mcarry">${ic('link',14)}<span>${carry[k]}</span></div>`:''}<button class="btn ${isN||!d?'pri':''} big" data-a="start" data-v="${k}">${d?'Play again':'Start mission'}</button></div></div>`};
+ const short={offer:'Pick offer',proxy:'Proxy profile',spark:'Spark code',sales:'Launch',results:'Results'};
+ return `<div class="hpath"><h2>Your path</h2><p class="mut">Do them in order: what you build in one mission carries into the next. You can start anywhere, and we fill in what you skipped.</p><ol class="pstrip">${PATH.map((k,i)=>`<li class="${done(k)?'d':k===nx?'n':''}" data-a="start" data-v="${k}" role="button" tabindex="0"><i>${done(k)?ic('check',13):i+1}</i><span>${short[k]}</span></li>`).join('')}</ol></div>
+ <div class="mcards">${PATH.map((k,i)=>card(k,i+1)).join('')}${card('lead',0)}</div>`;
+}
 
 render();
 }
