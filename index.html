@@ -779,6 +779,14 @@ body[data-v=desktop] .coach{right:10px;left:auto;bottom:58px;z-index:85}
 @media(max-width:600px){.tbc{position:static;transform:none;margin-left:6px}.tray>span:not(.clk){display:none}.tray{padding:0 8px;font-size:11px}}
 @media(max-width:999px){body[data-v=desktop] .coach{top:8px;bottom:auto;left:8px;right:8px;width:auto;max-height:150px}body[data-v=desktop] .coach .cl{display:none}.tbs{display:none}.tray .clipc{display:none}}
 /* device switch prompts */
+/* horizontal rows: mouse support */
+.hsw{position:relative}
+.hsa{position:absolute;top:50%;transform:translateY(-62%);width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #00000040;display:grid;place-items:center;cursor:pointer;color:#161823;z-index:2}
+.hsa.l{left:4px}.hsa.r{right:4px}.hsa.r svg{animation:hsnudge 1.6s ease-in-out infinite}
+.hsa[hidden]{display:none}
+@keyframes hsnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.mrow{cursor:grab}.mrow.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}.mrow.drag *{pointer-events:none}
+@media (hover:none){.hsa{display:none}}
 .gobar{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:250px}
 .gobar .gb{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 4px 14px #0000001f;color:var(--ink)}
 .gobar .gb:hover{border-color:var(--acc);color:var(--acc)}
@@ -908,7 +916,7 @@ function phoneTasks(add,sec){
  add(sec,'p1','Open your Profile','Bottom right of the TikTok app. Your own videos live there.','ph-profile',p.seen.profile||done);
  add(sec,'p2',sp?'Open the video you want to run as an ad':'Open the video you want to run',sp?'Tap its thumbnail.':'Pick your strongest hook. Read the caption first: TikTok rejects some claims.','ph-thumb',p.seen.video||done);
  add(sec,'p3','Tap the three dots','On the right side of the video, under the bookmark.','ph-dots',p.seen.share||done);
- add(sec,'p4','Find Ad settings and tap it','Swipe the bottom row of the share menu to the left. Ad settings is near the end.','ph-adset',p.seen.adset||done);
+ add(sec,'p4','Find Ad settings and tap it','Scroll the bottom row of the share menu to the left: click the arrow, drag it with the mouse or use the scroll wheel (swipe on a phone). Ad settings is near the end.','ph-adset',p.seen.adset||done);
  add(sec,'p5','Turn on Ad authorization','This lets an ad account run your video as an ad.','ph-auth',q.auth||p.sheet==='period');
  add(sec,'p6','Pick a period and tap Authorize','When it runs out, every ad using this video stops. Pick a period that covers the whole campaign.','ph-authorize',q.auth);
  add(sec,'p7','Turn on Only show as ads','The video then only runs as an ad and stays off your public profile.','ph-only',q.only);
@@ -1266,7 +1274,7 @@ function phoneHTML(){
   const share=p.sheet==='share'?`<div class="mshade" data-a="ph" data-v="close"></div><div class="msh ${an}"><div class="mshh">${ic('search',20)}<b>Send to</b><span data-a="ph" data-v="close">${ic('x',20)}</span></div>
   <div class="mrow">${[['Maya','#c2406a'],['Jordan','#3d6fd8'],['Sam R.','#2f8a64'],['Leo','#b88300'],['Priya','#7a55c7'],['Tom','#55606e']].map(([n,c])=>`<span data-a="ph" data-v="navx"><i style="background:${c}">${n[0]}</i>${n}</span>`).join('')}</div>
   <div class="mrow">${[['Copy link','link','#3d7bfa'],['SMS','inbox','#2bbf5d'],['Messages','cmt','#25a95a'],['Email','inbox','#5a6b80'],['Status','refresh','#2bb673'],['More','more','#8a8b91']].map(([n,i,c])=>`<span data-a="ph" data-v="navx"><i style="background:${c}">${ic(i,22)}</i>${n}</span>`).join('')}</div>
-  <div class="mrow hs" data-tip="ph-actions">${[['Analytics','report'],['Download','dl'],['Increase views','ff'],['Cast','bill'],['Pin','pin'],['Create group','users'],['Captions','cols'],['Duet','cols'],['Stitch','link'],['Create sticker','bulb'],['Playback speed','refresh'],['Edit post','edit'],['Privacy settings','lock'],['Live Photo','target'],['Share as GIF','ad'],['Ad settings','adset'],['Delete','trash'],['Manage keywords','search'],['Add to Story','plus']].map(([n,i])=>`<span ${n==='Ad settings'?'data-a="ph" data-v="adset" data-tip="ph-adset"':'data-a="ph" data-v="navx"'}><i>${ic(i,22)}</i>${n}</span>`).join('')}</div></div>`:'';
+  <div class="hsw"><div class="mrow hs" data-tip="ph-actions">${[['Analytics','report'],['Download','dl'],['Increase views','ff'],['Cast','bill'],['Pin','pin'],['Create group','users'],['Captions','cols'],['Duet','cols'],['Stitch','link'],['Create sticker','bulb'],['Playback speed','refresh'],['Edit post','edit'],['Privacy settings','lock'],['Live Photo','target'],['Share as GIF','ad'],['Ad settings','adset'],['Delete','trash'],['Manage keywords','search'],['Add to Story','plus']].map(([n,i])=>`<span ${n==='Ad settings'?'data-a="ph" data-v="adset" data-tip="ph-adset"':'data-a="ph" data-v="navx"'}><i>${ic(i,22)}</i>${n}</span>`).join('')}</div><span class="hsa l" data-hs="-1" hidden aria-label="Scroll left">${ic('left',16)}</span><span class="hsa r" data-hs="1" aria-label="Scroll right">${ic('right',16)}</span></div></div>`:'';
   scr=`<div class="mscr dk">${SB}<div class="mvid" style="background:linear-gradient(170deg,${v.g[0]},${v.g[1]})"><div class="msrch"><span class="mbk" data-a="ph" data-v="back" aria-label="Back">${ic('left',22)}</span><div>${ic('search',16)} Find related content<b>Search</b></div></div><div class="mbig">${esc(v.t)}</div>
   <div class="mrail"><span><i class="mav" style="background:var(--acc)">G</i></span><span>${ic('heart',30)}13</span><span>${ic('cmt',28)}Add 1st</span><span>${ic('mark',26)}0</span><span class="mdots" data-a="ph" data-v="dots" data-tip="ph-dots" aria-label="More">${ic('more',30)}</span></div>
   <div class="mcap"><span class="mtpl">${ic('play',11)} Try template on TikTok</span><br><b>${ac[0]}</b> <span style="opacity:.6">· 1w ago</span><p>${ic('music',12).replace('class="i"','class="i" style="display:inline"')} Contains: original sound</p></div>
@@ -2021,6 +2029,17 @@ function gophoneHTML(){return `<div class="mbg" data-a="goStay"></div><div class
 function gopcHTML(){return `<div class="mbg" data-a="close"></div><div class="mod gomod" role="dialog" aria-label="Spark code copied"><div class="goart"><span class="dv">${DV_PH}</span><span class="ar">${DV_AR}</span><span class="dv">${DV_PC}</span></div><h2>Spark code copied</h2><p class="mut">Now go back to the computer and paste it into Ads Manager.</p><div class="mf"><button class="btn" data-a="close">Stay on phone</button><button class="btn pri big" data-a="dev" data-v="pc">Back to computer</button></div></div>`}
 function gobarHTML(){const hot=anyCopied();return `<div class="gobar ${hot?'hot':''}">${hot?`<div class="gn"><b>${ic('check',15)} Spark code copied</b>Paste it in Ads Manager on your computer.</div>`:''}<button class="gb" data-a="dev" data-v="pc" data-tip="go-pc">${ic('left',16)} Back to computer</button></div>`}
 ACT.goStay=()=>{S.ov=S.ov&&S.ov.back||null;render()};
+
+
+/* horizontal rows: drag, wheel and arrows for mouse users */
+function hsUpd(r){const w=r&&r.parentElement;if(!w||!w.classList.contains('hsw'))return;const l=w.querySelector('.hsa.l'),rt=w.querySelector('.hsa.r');if(l)l.hidden=r.scrollLeft<4;if(rt)rt.hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
+let hsDrag=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const r=e.target.closest&&e.target.closest('.mrow');if(!r||r.scrollWidth<=r.clientWidth+2)return;hsDrag={r,x:e.clientX,sl:r.scrollLeft,moved:false}});
+document.addEventListener('pointermove',e=>{if(!hsDrag)return;const dx=e.clientX-hsDrag.x;if(Math.abs(dx)>5)hsDrag.moved=true;if(hsDrag.moved){hsDrag.r.scrollLeft=hsDrag.sl-dx;hsDrag.r.classList.add('drag')}});
+document.addEventListener('pointerup',()=>{if(!hsDrag)return;const d=hsDrag;hsDrag=null;d.r.classList.remove('drag');if(d.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',stop,true);setTimeout(()=>document.removeEventListener('click',stop,true),60)}});
+document.addEventListener('wheel',e=>{const r=e.target.closest&&e.target.closest('.mrow');if(!r||r.scrollWidth<=r.clientWidth+2)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mrow'))hsUpd(t)},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-hs]');if(!a)return;const r=a.parentElement.querySelector('.mrow');if(r)r.scrollBy({left:+a.dataset.hs*230,behavior:'smooth'})});
 
 render();
 }
