@@ -1046,6 +1046,63 @@ body.pcw .gyrp{top:calc(var(--wt) + 70px)}
 .mini-rs span{display:block;color:#8b8b94;font-size:11px}.mini-rs b{color:#fff;font-style:italic;font-size:18px}.mini-rs b.g{color:#22c55e}
 .mini-rs svg{grid-column:1/-1;width:100%;height:78px}
 </style>
+<style>
+/* ---------- home in Glitchy's look: black, white italic headings, purple ---------- */
+#home{color-scheme:dark;color:#f4f4f6;background:
+ radial-gradient(1.2px 1.2px at 12% 18%,#ffffff55,transparent 60%),radial-gradient(1px 1px at 78% 9%,#ffffff44,transparent 60%),
+ radial-gradient(1.4px 1.4px at 64% 28%,#c4b5fd66,transparent 60%),radial-gradient(1px 1px at 33% 6%,#ffffff33,transparent 60%),
+ radial-gradient(1.2px 1.2px at 90% 34%,#ffffff33,transparent 60%),radial-gradient(1px 1px at 46% 40%,#c4b5fd44,transparent 60%),
+ radial-gradient(1100px 520px at 50% -160px,#4b2fb866,#1b1240 45%,transparent 75%),#000;background-repeat:no-repeat;background-attachment:local}
+#home .hbar{gap:10px;font-size:15px}
+#home .hbar .logo{width:30px;height:30px;border-radius:9px;background:#fff;color:#000;font-style:italic;font-weight:900;font-size:17px}
+#home .hbar b{font-style:italic;font-weight:900;font-size:20px;letter-spacing:.02em}
+#home .hlab{height:24px;padding:0 10px;border-radius:12px;background:#1b1530;color:#c4b5fd;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;box-shadow:inset 0 0 0 1px #3b2f73}
+#home .htitle{font-style:italic;font-weight:900;letter-spacing:-.04em;line-height:1.02;margin-bottom:24px;font-size:clamp(36px,5.6vw,64px);max-width:860px}
+#home .htitle u{text-decoration:underline dotted #8b8b94 3px;text-underline-offset:9px}
+#home .hsub{color:#a1a1aa;font-size:17px;line-height:1.55}
+#home .mut,#home .mcb p{color:#a1a1aa}
+#home .fine{color:#6f6f78}
+#home .lnk{color:#a78bfa}
+#home .btn{border-radius:12px;background:#1b1b20;border-color:#2c2c33;color:#fff}
+#home .btn:hover{background:#24242a}
+#home .btn.pri{background:#7c5cff;border-color:#7c5cff;color:#fff}
+#home .btn.pri:hover{background:#6d4cf0}
+#home .btn.big{height:42px;font-size:15px}
+/* progress */
+#home .prog{background:#0f0f12d9;border:1px solid #1f1f25;border-radius:18px}
+#home .prog small{color:#a1a1aa}
+#home .prog .pr1>i{background:#1b1530;color:#c4b5fd;box-shadow:inset 0 0 0 2px #7c5cff}
+#home .prog .pbar{background:#26262c}
+#home .prog .pbdg span{background:#17171b;color:#6f6f78;box-shadow:inset 0 0 0 1px #24242a}
+#home .prog .pbdg span.on{background:#1b1530;color:#c4b5fd;box-shadow:inset 0 0 0 1px #4a3a96}
+/* path */
+#home .hpath h2{font-style:italic;font-weight:900;letter-spacing:-.03em;font-size:clamp(26px,3vw,34px)}
+#home .pstrip li{background:#121215;border-color:#24242a;color:#a1a1aa}
+#home .pstrip li:hover{background:#17171b}
+#home .pstrip li i{background:#1f1f24;color:#d6d6dc}
+#home .pstrip li.d{color:#d6d6dc}#home .pstrip li.d i{background:#0f2a1a;color:#4ade80}
+#home .pstrip li.n{border-color:#7c5cff;color:#fff;background:#17132b}#home .pstrip li.n i{background:#7c5cff;color:#fff}
+#home .mc{background:#121215;border:1px solid #1f1f25;border-radius:18px}
+#home .mc.nx{border-color:#7c5cff;box-shadow:0 0 0 1px #7c5cff,0 18px 50px -18px #7c5cffaa}
+#home .mini{background:#0c0c0f;border-bottom:1px solid #1f1f25}
+#home .mcb h3{font-size:21px;font-weight:700;color:#fff}
+#home .mcb .sm{color:#8b8b94}
+#home .mstep{color:#a78bfa;letter-spacing:.01em}
+#home .mstep em.done{background:#0f2a1a;color:#4ade80}
+#home .mstep em.next{background:#2a1f57;color:#d9d0ff}
+#home .mcarry{background:#18181c;color:#a1a1aa}
+#home .mcarry svg{color:#a78bfa}
+/* mode + why */
+#home .hmode b{color:#fff}
+#home .seg{background:#151519;border:0;border-radius:14px;padding:4px;gap:2px}
+#home .seg span{border:0;border-radius:10px;color:#c9c9cf;height:34px;padding:0 14px}
+#home .seg span.on{background:#26262c;color:#fff;box-shadow:none}
+#home .mini{color:#161823}
+#home .hw>div>div{display:block}
+#home .hw svg{color:#a78bfa}
+#home .hw b{color:#fff}
+#home .hw p{color:#a1a1aa}
+</style>
 <div id="pcf"></div>
 <div id="coach"></div>
 <div class="tip" id="tip" hidden></div>
@@ -1264,8 +1321,8 @@ $('#rail').innerHTML=NAV.map(([k,i,l])=>`<div class="ri" data-a="nav" data-v="${
 function homeHTML(){
  const card=(k,hl,ptitle)=>{const m=M[k];return `<div class="mc"><div class="mini" aria-hidden="true"><div class="mt0"><i></i><u></u></div><div class="mr"></div><div class="mw"><div class="ml">${['Reach','Traffic','Video views','Lead generation','Sales'].map(t=>`<span class="${t===hl?'on':''}">${t}</span>`).join('')}</div><div class="mp"><b>${ptitle}</b><u></u><u></u><u></u><em>Continue</em></div></div><svg class="cur" style="${k==='sales'?'top:83%':'top:66%'}" viewBox="0 0 24 24">${IC.cursor}</svg></div>
  <div class="mcb"><h3>${m.title}</h3><p>${m.sub}</p><p class="sm">${m.time} · Offer: ${m.offer.name} (${m.offer.model} $${fmt(m.offer.payout)})</p><button class="btn pri big" data-a="start" data-v="${k}">Start mission</button></div></div>`};
- return `<div class="hm"><div class="hbar"><span class="logo">G</span>Glitchy Ads Lab</div>
- <h1 class="htitle">Launch your first TikTok campaign here, before you spend a dollar</h1>
+ return `<div class="hm"><div class="hbar"><span class="logo">G</span><b>GLITCHY</b><span class="hlab">Ads Lab</span></div>
+ <h1 class="htitle">Launch your first TikTok campaign here, before you <u>spend a dollar</u>.</h1>
  <p class="hsub">Every mission copies the real tools click for click: Glitchy, NodeMaven, AdsPower, the TikTok app and TikTok Ads Manager. Follow the path from picking an offer to reading your results.</p>
  ${progHTML()}${pathHTML()}
  <div class="hmode"><b>Mode</b><div class="seg"><span class="${S.hints?'on':''}" data-a="mode" data-v="on">Guided, with hints</span><span class="${S.hints?'':'on'}" data-a="mode" data-v="off">Test mode, no hints</span></div></div>
