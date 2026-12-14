@@ -299,6 +299,21 @@ li.d .dot{background:var(--ok);border-color:var(--ok);color:#fff}li.c .dot{borde
 .cft{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line);flex:none}
 body:not([data-v=create]) .coach{left:auto;right:8px}
 .coach.min .cbody,.coach.min .cft,.coach.min .cpb{display:none}
+.coach{width:280px}
+.chd{padding:0 6px 0 0;gap:2px;cursor:default}
+.chm{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:10px 4px 10px 14px;cursor:pointer}
+.chm b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chi{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;cursor:pointer;color:#c9cbd3;flex:none}
+.chi:hover,.chi.on{background:#ffffff1f;color:#fff}
+.cbody{padding:12px 14px}
+.ct{font-size:14.5px}.cp{font-size:12.5px;line-height:1.45}
+.showme{margin-top:6px}
+.cft{padding:7px 12px;gap:4px;align-items:center}
+.cft .lnk.sm{font-size:12.5px;color:var(--ink2)}.cft .lnk.sm:hover{color:var(--acc)}
+.cfd{color:var(--ink3);font-size:12px}
+.cft .btn.sm{height:28px;padding:0 10px}
+@media(min-width:601px){.coach.sl{left:8px!important;right:auto!important}.coach.sr{right:8px!important;left:auto!important}}
+
 .tip{pointer-events:none;position:fixed;z-index:70;width:290px;background:var(--ink);color:#fff;border-radius:10px;padding:12px 14px 10px;box-shadow:0 10px 30px #0004;font-size:13px}
 .tip::before{content:"";position:absolute;left:calc(var(--ax,50%) - 7px);width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
 .tip[data-side=top]::before{top:-6px}.tip[data-side=bottom]::before{bottom:-6px}
@@ -941,7 +956,7 @@ body[data-v=glitchy] main{margin-left:0;padding-top:0}
 .gybdg b{display:block;font-size:13.5px}.gybdg small{color:#a1a1aa;font-size:12px;line-height:1.35;display:block;margin-top:2px}
 .gyxp{color:#a1a1aa;line-height:1.8;padding-left:18px;margin:8px 0}
 .gyxp b{color:#fff}
-@media(min-width:901px) and (max-width:1599px){body[data-v=glitchy]:not(.cmin) .gypg{padding-right:330px}body[data-v=glitchy]:not(.cmin) .gygrid{grid-template-columns:minmax(0,1fr)}body[data-v=glitchy]:not(.cmin) .gyofp{grid-template-columns:minmax(0,1fr)}body[data-v=glitchy]:not(.cmin) .gyrp{position:static}}
+@media(min-width:901px) and (max-width:1599px){body[data-v=glitchy]:not(.cmin):not(.cleft) .gypg{padding-right:306px}body[data-v=glitchy]:not(.cmin):not(.cleft) .gygrid{grid-template-columns:minmax(0,1fr)}body[data-v=glitchy]:not(.cmin):not(.cleft) .gyofp{grid-template-columns:minmax(0,1fr)}body[data-v=glitchy]:not(.cmin):not(.cleft) .gyrp{position:static}}
 @media(max-width:1180px){.gygrid{grid-template-columns:minmax(0,1fr)}.gyofp{grid-template-columns:minmax(0,1fr)}.gyrp{position:static}.gysr{display:none}}
 @media(max-width:900px){.gy{grid-template-columns:minmax(0,1fr)}.gyside{display:none}.gylg2{display:flex!important;padding:0;font-size:16px}.gymnav{display:flex}.gypg{padding:12px 16px 260px}.gyoh{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.gytk{display:none}.gylg2{flex:1}.gychip .rk{display:none}.gytop{padding:0 12px;gap:8px}.gytiles{grid-template-columns:1fr 1fr}.gytiles .gytile:first-child{grid-column:1/-1}.gybal{font-size:16px}.gysrc{display:none}.gyrow{gap:10px}.gyth{width:56px}.gyrow .nm b,.gyrow .vl b{font-size:15px}}
@@ -1148,7 +1163,7 @@ body.pcw[data-v=lovable] main{padding-top:var(--wt);padding-bottom:var(--tb)}
 .lvsend:disabled{background:#c9c9c5;cursor:default}
 .lvpaste{margin-top:10px}
 @media(max-width:600px){body[data-v=lovable] .lv{height:calc(100vh - var(--wt) - var(--tb) - var(--ch,0px) - 12px)}}
-@media(min-width:901px) and (max-width:1599px){body[data-v=lovable]:not(.cmin) .lvhero{padding-right:330px}body[data-v=lovable]:not(.cmin) .lvproj{margin-right:330px}body[data-v=lovable]:not(.cmin) .lvpop{right:330px}}
+@media(min-width:901px) and (max-width:1599px){body[data-v=lovable]:not(.cmin):not(.cleft) .lvhero{padding-right:306px}body[data-v=lovable]:not(.cmin):not(.cleft) .lvproj{margin-right:306px}body[data-v=lovable]:not(.cmin):not(.cleft) .lvpop{right:306px}}
 .lvchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .lvchips span{height:32px;padding:0 12px;border-radius:16px;background:#ffffffb3;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:13.5px;cursor:pointer}
 .lvproj{background:#fff;border-radius:18px 18px 0 0;margin:40px 4% 0;padding:20px 24px;min-height:220px}
@@ -1339,7 +1354,7 @@ function freshDraft(k){return{step:'campaign',reached:{campaign:true},
  g:{name:'Ad group '+stamp(),optLoc:'web',goal:k==='lead'?'leads':'conversion',locs:{web:false,form:true,dm:true},bid:'target',target:'',btype:'Daily',budget:'50.00',sched:'cont',tz:'(UTC-05:00) Eastern Standard Time (United States)',targeting:'auto',locations:['United States'],ages:['all'],gender:'all',lang:'All',interests:[],spending:'all',income:'All',inter:{organic:true,comments:true,downloads:true,sharing:true,block:false}},
  a:{name:'Ad name'+stampDash(),identity:'',url:'',utm:{utm_source:'',utm_id:'',utm_campaign:'',utm_medium:''},params:[],creatives:[],ctas:k==='lead'?['Send message',...CTAS.slice(0,10)]:CTAS.slice(0,10),form:null,tpl:null,autoImg:true,product:''}}}
 
-const S={codes:{},ph:freshPhone(),cl:freshCL(),clip:'',view:'home',m:null,d:null,launch:null,f:{},hints:true,ov:null,open:null,err:{},errSteps:{},ui:freshUI(),coachMin:false,tipHide:null,gy:{page:'home',range:'today',tv:'offers'},qz:null,run:{}};
+const S={codes:{},ph:freshPhone(),cl:freshCL(),clip:'',view:'home',m:null,d:null,launch:null,f:{},hints:true,ov:null,open:null,err:{},errSteps:{},ui:freshUI(),coachMin:false,coachList:false,coachSide:(()=>{try{return localStorage.getItem('gal-coach-side')||''}catch(_){return''}})(),tipHide:null,gy:{page:'home',range:'today',tv:'offers'},qz:null,run:{}};
 const getP=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S);
 const setP=(p,v)=>{const ks=p.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],S);o[last]=v};
 const E=k=>S.err[k]?' has-err':'';
@@ -1920,6 +1935,8 @@ function gate(){if(!S.hints||!S.d)return false;const st=S.d.step,c=tasks().find(
 const ACT={
  start(v){S.qz=null;S.run={};S.rp=false;S.gy=freshGY();S.mk=v;lvTok++;S.bTab=v==='bridge'?'lovable':'glitchy';if(v==='proxy'){pxTok++;Object.assign(S,{m:'proxy',px:freshPX(),clip:'',d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:'desktop',ov:{t:'brief',first:1}});render();top0();return}
   const eng=v==='offer'||v==='results'||v==='bridge'?'sales':v;S.codes=M[eng].cr?Object.fromEntries(M[eng].cr.map(c=>[c.id,genCode()])):{spark:genCode()};S.pcState=null;Object.assign(S,{ph:freshPhone(),cl:freshCL(),clip:'',m:eng,d:null,launch:null,f:{},err:{},errSteps:{},open:null,tipHide:null,view:v==='spark'?'phone':v==='offer'?'glitchy':v==='bridge'?'lovable':'dashboard',ov:{t:'brief',first:1},ui:freshUI()});S.lv=eng==='sales'?freshLV(v):null;carryIn(v);render();top0()},
+ coachList(){S.coachList=!S.coachList;render()},
+ coachSide(){const ce=document.querySelector('#coach .coach'),r=ce&&ce.getBoundingClientRect(),onLeft=r?r.left<innerWidth/2:false;S.coachSide=onLeft?'r':'l';try{localStorage.setItem('gal-coach-side',S.coachSide)}catch(_){}render()},
  home(){S.view='home';S.ov=null;S.open=null;render();top0()},
  retry(){ACT.start(mkey())},
  mode(v){S.hints=v==='on';render()},
@@ -2033,12 +2050,13 @@ const ACT={
 
 /* ---------- coach & tips ---------- */
 function coach(){
- const el=$('#coach');document.body.classList.toggle('cmin',!!S.coachMin||S.view==='home'||!S.m);if(S.view==='home'||!S.m){el.innerHTML='';return}
+ const el=$('#coach');document.body.classList.toggle('cmin',!!S.coachMin||S.view==='home'||!S.m);document.body.classList.toggle('cleft',S.coachSide==='l'&&innerWidth>600);if(S.view==='home'||!S.m){el.innerHTML='';return}
  const T=tasks(),cur=T.find(t=>!t.done),dn=T.filter(t=>t.done).length,secs=[...new Set(T.map(t=>t.sec))];progAwards(T,cur);
  const QZ=S.qz,quiz=!!(QZ&&QZ.on&&(QZ.kind==='offer'?!QZ.fin:S.launch&&QZ.day===S.launch.day&&(!QZ.fin||!QZ.debSeen)));
  const now=quiz?qzHTML():cur?(S.hints?`<div class="csec">${esc(cur.sec)}</div><div class="ct">${esc(cur.t)}</div><div class="cp">${esc(cur.tip)}</div>${cur.x||''}<button class="lnk showme" data-a="showme">Show me ${ic('right',14)}</button>`:`<div class="csec">Test mode</div><div class="ct">No hints</div><div class="cp">Build it from the brief. The debrief tells you what you missed.</div>`):`<div class="csec">Done</div><div class="ct">Mission complete</div>${doneHTML()}`;
- const list=S.hints?`<ul class="cl">${secs.map(s=>{const ts=T.filter(t=>t.sec===s),n=ts.filter(t=>t.done).length;return `<li class="gh"><span>${esc(s)}</span><span>${n}/${ts.length}</span></li>`+(cur&&s===cur.sec?ts.map(t=>`<li class="${t.done?'d':t===cur?'c':''}"><span class="dot">${t.done?ic('check',10):''}</span>${esc(t.t)}</li>`).join(''):'')}).join('')}</ul>`:'';
- el.innerHTML=`<div class="coach ${S.coachMin?'min':''}"><div class="chd" data-a="coachMin" role="button" tabindex="0"><span class="cdot"></span><b>${esc((M[mkey()]||M[S.m]).title)}</b><span class="cn">${dn}/${T.length}</span>${ic(S.coachMin?'up':'down',16)}</div><div class="cpb"><i style="width:${Math.round(dn/T.length*100)}%"></i></div><div class="cbody">${now}${list}</div><div class="cft"><button class="btn sm" data-a="brief">Brief</button>${S.m==='spark'||S.f.crOpened||S.f.phone?`<button class="btn sm ${S.view==='phone'?'pri':''}" data-a="dev" data-v="phone" data-tip="dev-phone">Phone</button><button class="btn sm ${S.view!=='phone'?'pri':''}" data-a="dev" data-v="pc" data-tip="dev-pc">Computer</button>`:`<button class="btn sm" data-a="hints">Hints: ${S.hints?'on':'off'}</button>`}<span class="sp"></span><button class="btn sm" data-a="home">Missions</button></div></div>`;
+ const list=S.hints&&S.coachList?`<ul class="cl">${secs.map(s=>{const ts=T.filter(t=>t.sec===s),n=ts.filter(t=>t.done).length;return `<li class="gh"><span>${esc(s)}</span><span>${n}/${ts.length}</span></li>`+(cur&&s===cur.sec?ts.map(t=>`<li class="${t.done?'d':t===cur?'c':''}"><span class="dot">${t.done?ic('check',10):''}</span>${esc(t.t)}</li>`).join(''):'')}).join('')}</ul>`:'';
+ const side=S.coachSide||'',dev=S.m==='spark'||S.f.crOpened||S.f.phone;
+ el.innerHTML=`<div class="coach ${S.coachMin?'min':''} ${side?'s'+side:''}"><div class="chd"><span class="chm" data-a="coachMin" role="button" tabindex="0" aria-label="${S.coachMin?'Open the coach':'Minimise the coach'}"><span class="cdot"></span><b>${esc((M[mkey()]||M[S.m]).title)}</b><span class="cn">${dn}/${T.length}</span></span>${S.hints&&!S.coachMin?`<span class="chi ${S.coachList?'on':''}" data-a="coachList" role="button" tabindex="0" title="${S.coachList?'Hide all steps':'Show all steps'}" aria-label="${S.coachList?'Hide all steps':'Show all steps'}">${ic('camp',15)}</span>`:''}${S.coachMin?'':`<span class="chi" data-a="coachSide" role="button" tabindex="0" title="Move to the other side" aria-label="Move the coach to the other side">${ic(side==='l'?'right':'left',15)}</span>`}<span class="chi" data-a="coachMin" role="button" tabindex="0" aria-hidden="true">${ic(S.coachMin?'up':'down',16)}</span></div><div class="cpb"><i style="width:${Math.round(dn/T.length*100)}%"></i></div><div class="cbody">${now}${list}</div><div class="cft">${dev?`<button class="btn sm ${S.view==='phone'?'pri':''}" data-a="dev" data-v="phone" data-tip="dev-phone">Phone</button><button class="btn sm ${S.view!=='phone'?'pri':''}" data-a="dev" data-v="pc" data-tip="dev-pc">Computer</button><span class="sp"></span>`:''}<button class="lnk sm" data-a="brief">Brief</button><span class="cfd">·</span><button class="lnk sm" data-a="hints">Hints ${S.hints?'on':'off'}</button><span class="cfd">·</span><button class="lnk sm" data-a="home">Missions</button></div></div>`;
 }
 const vis=as=>{for(const x of as)for(const e of document.querySelectorAll(`[data-tip="${x}"]`))if(e.getClientRects().length)return e;return null};
 let lastCur=null;
